@@ -1,0 +1,1296 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{placeins}
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,patterns,calc,positioning,decorations.pathreplacing}
+
+\definecolor{priorGreenFill}{RGB}{224,246,226}
+\definecolor{priorGreenLine}{RGB}{72,142,92}
+\definecolor{priorGreenText}{RGB}{18,82,42}
+
+\definecolor{newGreenFill}{RGB}{118,202,138}
+\definecolor{newGreenHatch}{RGB}{24,108,54}
+\definecolor{newGreenLine}{RGB}{18,92,46}
+
+\definecolor{disprovedRedFill}{RGB}{182,44,42}
+\definecolor{disprovedRedHatch}{RGB}{255,228,226}
+\definecolor{disprovedRedLine}{RGB}{116,18,18}
+
+\definecolor{openGrayFill}{RGB}{246,247,250}
+\definecolor{openGrayLine}{RGB}{110,116,126}
+\definecolor{openGrayText}{RGB}{58,64,74}
+
+\definecolor{curveBlue}{RGB}{28,82,162}
+\definecolor{curveRed}{RGB}{182,42,40}
+\definecolor{curveTeal}{RGB}{20,124,110}
+\definecolor{curveAmber}{RGB}{178,98,14}
+\definecolor{curvePurple}{RGB}{112,48,148}
+\definecolor{slateBorder}{RGB}{72,78,88}
+\definecolor{softTint}{RGB}{249,250,252}
+
+
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\hypersetup{
+  pdftitle={Moreto's (2021) conjecture on character-table zeros: Part I proven, Part II disproven},
+  pdfauthor={Dave Goel},
+  pdfkeywords={character-table zeros, Fitting subgroup, Fitting index, Moreto-Sangroniz conjecture, Suzuki 2-groups, quadratic-form character sums}
+}
+
+\newcommand{\F}{\mathbf{F}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Core}{\operatorname{Core}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\dl}{\mathrm{dl}}
+\newcommand{\inn}{\operatorname{inn}}
+\newcommand{\anz}{\operatorname{anz}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\raggedbottom
+\emergencystretch=1.5em
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.88}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.55}
+
+\title[Moret\'o's (2021) conjecture on character-table zeros]{Moret\'o's (2021) conjecture on character-table zeros:\\ Part~I proven, Part~II disproven}
+\author{Dave Goel}
+\dedicatory{\upshape\footnotesize First version: December 6, 2026. This version: December 6, 2026.}
+\subjclass[2020]{Primary 20C15; Secondary 20D15, 20D25, 20D10}
+\keywords{character-table zeros, Fitting subgroup, Fitting index, Moret\'o--Sangroniz conjecture, Suzuki $2$-groups, quadratic-form character sums}
+
+\begin{document}
+
+\begin{abstract}
+For a finite group $G$, let $m(G)$ denote the maximum number of zeros in a row of its character table. Extending Landau's theorem and Burnside's zero theorem, Moret\'o and Sangroniz (2004) conjectured that for finite solvable groups, both the Fitting index $|G : \mathbf{F}(G)|$ and the derived length are bounded in terms of $m(G)$. Moret\'o (2021) proved that $|G : \mathbf{F}_8(G)|$ (where $\mathbf{F}_8(G)$ is the eighth Fitting subgroup) is bounded in terms of $m(G)$ for all finite groups, and conjectured in two parts that $|G : \mathbf{F}(G)|$ is always bounded in terms of $m(G)$ and that $|G|$ itself is bounded whenever $\mathbf{F}(G)$ is nonabelian.
+
+We completely resolve Moret\'o's (2021) conjecture---proving the first part and disproving the second---and thereby settle the Fitting-index clause of the 2004 Moret\'o--Sangroniz conjecture for all finite groups. First, we prove that $|G : \mathbf{F}(G)|$ is bounded purely in terms of $m(G)$ for every finite group, breaking past the classical $\mathbf{F}_8(G)$ large-orbit barrier via a $p$-ary tree $2$-coloring lemma and a coprime normal-closure stabilizer theorem. Second, we disprove the second part by constructing infinite families of finite solvable Frobenius groups with nonabelian Fitting subgroup, unbounded order, and constant $m(G)$ (as small as $6$). We also show that even the central index $|G : Z(\mathbf{F}(G))|$ can grow without bound at constant $m(G) = 62$, using $2$-adic ring extensions and a quadratic-form parity obstruction. Finally, we prove that bounded derived length of $\mathbf{F}(G)$ guarantees a normal abelian subgroup of index bounded in terms of $m(G)$ and $\mathrm{dl}(\mathbf{F}(G))$. We also establish a doubly logarithmic derived-length lower bound $\lceil\log_2\log_2(m(G)+2)\rceil$ along $m(G) = 2^d - 2$ ($d$ odd prime) via skew-power-series Frobenius groups, leaving as the main open question whether the derived length of $\mathbf{F}(G)$ is bounded in terms of $m(G)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For a finite group $G$, let $\Irr(G)$ denote the set of complex irreducible characters of $G$, let $\Cl(G)$ denote the set of conjugacy classes of $G$, and let
+\[
+  m(G) \;:=\; \max_{\chi \in \Irr(G)} \big|\{K \in \Cl(G) : \chi(K) = 0\}\big|
+\]
+be the maximum number of zeros in a single row of the character table of $G$. Two foundational results from 1903--1904 frame the study of $m(G)$: Landau's theorem~\cite{Lan03} states that only finitely many finite groups have a given number of conjugacy classes $|\Cl(G)|$, while Burnside's zero theorem~\cite{Bur04} implies that $m(G) = 0$ if and only if $G$ is abelian.
+
+\begin{figure}[p]
+  \centering
+  \resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Latex,
+  font=\small
+]
+
+\def\Lx{0.0}
+\def\Rx{9.3}
+
+\draw[rounded corners=5pt, draw=slateBorder!55, fill=softTint, line width=0.8pt]
+  (\Lx - 3.70, -0.50) rectangle (\Lx + 3.70, 14.30);
+\draw[rounded corners=5pt, draw=slateBorder!55, fill=softTint, line width=0.8pt]
+  (\Rx - 3.70, -0.50) rectangle (\Rx + 3.70, 14.30);
+
+\node[font=\normalsize\bfseries, text=black] at (\Lx, 13.82) {(a) Before this paper (2004--2023)};
+\node[font=\normalsize\bfseries, text=black] at (\Rx, 13.82) {(b) After this paper};
+
+\draw[->, line width=2.2pt, draw=slateBorder] (4.00, 7.15) -- (5.30, 7.15);
+\node[font=\scriptsize\bfseries, text=slateBorder, align=center] at (4.65, 7.80) {This\\paper};
+
+\foreach \px in {\Lx, \Rx} {
+  \draw[line width=0.9pt, draw=slateBorder!70] (\px - 2.65, 0.25) -- (\px - 2.65, 12.95);
+  \foreach \yy/\lbl in {12.95/$G$, 10.85/$\mathbf{F}_8(G)$, 7.45/$\mathbf{F}(G)$, 4.72/$A$, 2.48/$Z(\mathbf{F})$, 0.25/$1$} {
+    \fill[slateBorder] (\px - 2.65, \yy) circle (1.8pt);
+    \node[anchor=east, font=\scriptsize\bfseries, text=black, inner sep=2pt] at (\px - 2.74, \yy) {\lbl};
+  }
+}
+
+\foreach \px in {\Lx, \Rx} {
+  \fill[priorGreenFill, rounded corners=2.5pt] (\px - 2.40, 11.05) rectangle (\px + 3.46, 12.88);
+  \draw[priorGreenLine, line width=0.95pt, rounded corners=2.5pt] (\px - 2.40, 11.05) rectangle (\px + 3.46, 12.88);
+}
+\node[align=center, text width=5.3cm, text=priorGreenText] at (\Lx + 0.53, 11.96) {%
+  {\bfseries $|G : \mathbf{F}_8(G)| \le B_8(m)$}\\[2pt]
+  {\footnotesize Proved (Moret\'o 2021, Thm.\ A)}%
+};
+\node[align=center, text width=5.3cm, text=priorGreenText] at (\Rx + 0.53, 11.96) {%
+  {\bfseries $|G : \mathbf{F}_8(G)| \le B_8(m)$}\\[2pt]
+  {\footnotesize Proved (prior; Moret\'o 2021)}%
+};
+
+\fill[openGrayFill, rounded corners=2.5pt] (\Lx - 2.40, 7.68) rectangle (\Lx + 3.46, 10.65);
+\draw[openGrayLine, dashed, line width=0.95pt, rounded corners=2.5pt] (\Lx - 2.40, 7.68) rectangle (\Lx + 3.46, 10.65);
+\node[align=center, text width=5.3cm, text=openGrayText] at (\Lx + 0.53, 9.16) {%
+  {\bfseries ?\;\; $|\mathbf{F}_8(G) : \mathbf{F}(G)|$ bounded?}\\[3pt]
+  {\footnotesize Open (Moret\'o--Sangroniz 2004, Conj.\ F (solvable);}\\
+  {\footnotesize Moret\'o 2021, Conj.\ 3.2 Part I)}%
+};
+
+\fill[newGreenFill, rounded corners=2.5pt] (\Rx - 2.40, 7.68) rectangle (\Rx + 3.46, 10.65);
+\fill[pattern=north east lines, pattern color=newGreenHatch!70, rounded corners=2.5pt]
+  (\Rx - 2.40, 7.68) rectangle (\Rx + 3.46, 10.65);
+\draw[newGreenLine, line width=1.15pt, rounded corners=2.5pt] (\Rx - 2.40, 7.68) rectangle (\Rx + 3.46, 10.65);
+\node[fill=white, fill opacity=0.92, text opacity=1.0, rounded corners=2pt, inner sep=4pt, text width=5.00cm, align=center]
+  at (\Rx + 0.53, 9.16) {%
+  {\bfseries\color{newGreenLine} PROVED (Theorem 1.1)}\\[2pt]
+  {\footnotesize\bfseries $|G : \mathbf{F}(G)| \le f_1(m(G))$ for all finite $G$}\\[1pt]
+  {\scriptsize Collapses $\mathbf{F}_8 \to \mathbf{F}$ via tree coloring + coprime stabilizer}%
+};
+
+\foreach \px in {\Lx, \Rx} {
+  \draw[line width=0.8pt, dotted, slateBorder!80] (\px - 2.45, 7.45) -- (\px + 3.46, 7.45);
+  \node[anchor=east, font=\scriptsize\itshape, text=slateBorder] at (\px + 3.46, 7.19)
+    {Below $\mathbf{F}(G)$ (when $\mathbf{F}(G)$ is nonabelian):};
+}
+
+\fill[openGrayFill, rounded corners=2.5pt] (\Lx - 2.40, 4.88) rectangle (\Lx + 3.46, 6.88);
+\draw[openGrayLine, dashed, line width=0.95pt, rounded corners=2.5pt] (\Lx - 2.40, 4.88) rectangle (\Lx + 3.46, 6.88);
+\node[align=center, text width=5.4cm, text=openGrayText] at (\Lx + 0.53, 5.88) {%
+  {\footnotesize\bfseries ?\;\; $\mathrm{dl}(G)$ bounded?}\\[2pt]
+  {\scriptsize Open (Moret\'o--Sangroniz 2004, Conj.\ F}\\
+  {\scriptsize derived-length clause for solvable $G$)}%
+};
+
+\fill[newGreenFill, rounded corners=2.5pt] (\Rx - 2.40, 5.93) rectangle (\Rx + 3.46, 6.88);
+\fill[pattern=north east lines, pattern color=newGreenHatch!70, rounded corners=2.5pt]
+  (\Rx - 2.40, 5.93) rectangle (\Rx + 3.46, 6.88);
+\draw[newGreenLine, line width=1.05pt, rounded corners=2.5pt] (\Rx - 2.40, 5.93) rectangle (\Rx + 3.46, 6.88);
+\node[fill=white, fill opacity=0.93, text opacity=1.0, rounded corners=1.5pt, inner sep=2.2pt, text width=5.00cm, align=center]
+  at (\Rx + 0.53, 6.405) {%
+  {\scriptsize\bfseries\color{newGreenLine} PROVED (Thm.\ 1.3(a)):} {\scriptsize $\mathrm{dl}(\mathbf{F}) \le d \Rightarrow |G : A| \le f_2(m,d)$}%
+};
+
+\fill[openGrayFill, rounded corners=2.5pt] (\Rx - 2.40, 4.88) rectangle (\Rx + 3.46, 5.80);
+\draw[openGrayLine, dashed, line width=0.9pt, rounded corners=2.5pt] (\Rx - 2.40, 4.88) rectangle (\Rx + 3.46, 5.80);
+\node[align=center, text width=5.4cm, text=openGrayText] at (\Rx + 0.53, 5.34) {%
+  {\scriptsize\bfseries ?\; Open:} {\scriptsize universal $\mathrm{dl}(\mathbf{F})$ ($\ge \lceil\log_2\log_2(m{+}2)\rceil$, $m{=}2^d{-}2$)}%
+};
+
+\fill[openGrayFill, rounded corners=2.5pt] (\Lx - 2.40, 2.64) rectangle (\Lx + 3.46, 4.56);
+\draw[openGrayLine, dashed, line width=0.95pt, rounded corners=2.5pt] (\Lx - 2.40, 2.64) rectangle (\Lx + 3.46, 4.56);
+\node[align=center, text width=5.3cm, text=openGrayText] at (\Lx + 0.53, 3.60) {%
+  {\bfseries ?\;\; $|G : Z(\mathbf{F}(G))|$ bounded?}\\[2pt]
+  {\footnotesize Natural central-index variant}\\
+  {\footnotesize (if $|G|$ itself fails)}%
+};
+
+\fill[disprovedRedFill, rounded corners=2.5pt] (\Rx - 2.40, 2.60) rectangle (\Rx + 3.46, 4.58);
+\fill[pattern=crosshatch, pattern color=disprovedRedHatch!75, rounded corners=2.5pt]
+  (\Rx - 2.40, 2.60) rectangle (\Rx + 3.46, 4.58);
+\draw[disprovedRedLine, line width=1.15pt, rounded corners=2.5pt] (\Rx - 2.40, 2.60) rectangle (\Rx + 3.46, 4.58);
+\fill[disprovedRedFill!14, rounded corners=1.8pt] (\Rx - 2.16, 2.82) rectangle (\Rx + 3.22, 4.36);
+\draw[disprovedRedLine!55, line width=0.45pt, rounded corners=1.8pt] (\Rx - 2.16, 2.82) rectangle (\Rx + 3.22, 4.36);
+\node[text width=5.20cm, align=center, inner sep=1pt]
+  at (\Rx + 0.53, 3.59) {%
+  {\scriptsize\bfseries\color{disprovedRedLine} DISPROVED (Theorem 1.2(b))}\\[2pt]
+  {\scriptsize $H_n = (\mathbb{Z}_2[\zeta_{31}]/(2^n)) \rtimes C_{62}$ ($n \ge 2$)}\\[1pt]
+  {\scriptsize $m = 62$, $|Z(\mathbf{F})| = 32$, $|H_n : Z(\mathbf{F})| \to \infty$}%
+};
+
+\fill[openGrayFill, rounded corners=2.5pt] (\Lx - 2.40, 0.34) rectangle (\Lx + 3.46, 2.32);
+\draw[openGrayLine, dashed, line width=0.95pt, rounded corners=2.5pt] (\Lx - 2.40, 0.34) rectangle (\Lx + 3.46, 2.32);
+\node[align=center, text width=5.4cm, text=openGrayText] at (\Lx + 0.53, 1.33) {%
+  {\footnotesize\bfseries ?\;\; $|G|$ bounded ($\mathbf{F}(G)$ nonabelian)?}\\[2pt]
+  {\scriptsize Open (Moret\'o 2021, Conj.\ 3.2 Part II;}\\
+  {\scriptsize Moret\'o 2023, Conj.\ 10.1)}%
+};
+
+\fill[disprovedRedFill, rounded corners=2.5pt] (\Rx - 2.40, 0.34) rectangle (\Rx + 3.46, 2.32);
+\fill[pattern=crosshatch, pattern color=disprovedRedHatch!75, rounded corners=2.5pt]
+  (\Rx - 2.40, 0.34) rectangle (\Rx + 3.46, 2.32);
+\draw[disprovedRedLine, line width=1.15pt, rounded corners=2.5pt] (\Rx - 2.40, 0.34) rectangle (\Rx + 3.46, 2.32);
+\fill[disprovedRedFill!14, rounded corners=1.8pt] (\Rx - 2.16, 0.56) rectangle (\Rx + 3.22, 2.10);
+\draw[disprovedRedLine!55, line width=0.45pt, rounded corners=1.8pt] (\Rx - 2.16, 0.56) rectangle (\Rx + 3.22, 2.10);
+\node[text width=5.20cm, align=center, inner sep=1pt]
+  at (\Rx + 0.53, 1.33) {%
+  {\scriptsize\bfseries\color{disprovedRedLine} DISPROVED (Theorem 1.2(a))}\\[2pt]
+  {\scriptsize $G_n^{(d)} = (A(d,\tau) \times \mathbb{F}_{2^d}^n) \rtimes C_{2^d-1}$}\\[1pt]
+  {\scriptsize $m = 2^d{-}2$ (min $6$), $|G_n^{(d)}| \to \infty$}%
+};
+
+\begin{scope}[shift={(4.65, -1.25)}]
+  \fill[priorGreenFill] (-7.20, -0.22) rectangle (-6.55, 0.22);
+  \draw[priorGreenLine, line width=0.9pt] (-7.20, -0.22) rectangle (-6.55, 0.22);
+  \node[anchor=west, font=\footnotesize] at (-6.42, 0) {Proved (prior)};
+
+  \fill[newGreenFill] (-3.55, -0.22) rectangle (-2.90, 0.22);
+  \fill[pattern=north east lines, pattern color=newGreenHatch!75] (-3.55, -0.22) rectangle (-2.90, 0.22);
+  \draw[newGreenLine, line width=1.0pt] (-3.55, -0.22) rectangle (-2.90, 0.22);
+  \node[anchor=west, font=\footnotesize] at (-2.77, 0) {Proved (this paper)};
+
+  \fill[disprovedRedFill] (0.65, -0.22) rectangle (1.30, 0.22);
+  \fill[pattern=crosshatch, pattern color=disprovedRedHatch!75] (0.65, -0.22) rectangle (1.30, 0.22);
+  \draw[disprovedRedLine, line width=1.0pt] (0.65, -0.22) rectangle (1.30, 0.22);
+  \node[anchor=west, font=\footnotesize] at (1.43, 0) {Disproved (this paper)};
+
+  \fill[openGrayFill] (5.25, -0.22) rectangle (5.90, 0.22);
+  \draw[openGrayLine, dashed, line width=0.9pt] (5.25, -0.22) rectangle (5.90, 0.22);
+  \node[anchor=west, font=\footnotesize] at (6.03, 0) {Open};
+\end{scope}
+
+\end{tikzpicture}
+}
+  \caption{Before and after this paper along the Fitting subgroup tower $1 \le Z(\F(G)) \le A \le \F(G) \le \F_8(G) \le G$ of a finite group $G$ with maximum character-row zero count $m = m(G)$. Theorem~\ref{thm:part1} collapses Moret\'o's prior bound $|G : \F_8(G)| \le B_8(m)$ all the way to $|G : \F(G)| \le f_1(m)$ for all finite groups. Below $\F(G)$ when $\F(G)$ is nonabelian, Theorems~\ref{thm:part2}(a) and~\ref{thm:part2}(b) disprove both Part~II ($|G|$ bounded, via the Suzuki Frobenius groups $G_n^{(d)}$) and its central-index variant ($|G : Z(\F(G))|$ bounded, via the $2$-adic semidirect products $H_n$). Theorem~\ref{thm:frontier}(a) proves that $\dl(\F(G)) \le d$ yields a normal abelian subgroup $A \triangleleft G$ of bounded index $|G : A| \le f_2(m,d)$, while Theorem~\ref{thm:frontier}(b) gives the lower bound $\lceil \log_2 \log_2(m+2) \rceil$ along the odd-prime subsequence $m = 2^d - 2$ on the remaining open universal $\dl(\F(G))$ problem.}
+  \label{fig:before-after}
+\end{figure}
+
+Following initial centralizer bounds of Chillag~\cite{Chi99}, Moret\'o and Sangroniz~\cite{MS04} launched the quantitative study of how $m(G)$ controls group structure, posing Conjecture~F of~\cite{MS04}: for every finite solvable group $G$, both the Fitting index $|G : \F(G)|$ and the derived length $\dl(G)$ should be bounded purely in terms of $m(G)$. Here $\F(G)$ denotes the Fitting subgroup of $G$, and $\F_k(G)$ denotes the $k$-th term of the upper Fitting series ($\F_0(G) = 1$, $\F_1(G) = \F(G)$, $\F_k(G)/\F_{k-1}(G) = \F(G/\F_{k-1}(G))$). Using the $\F_9$ large-orbit theorem of Moret\'o and Wolf~\cite{MW04}, Moret\'o and Sangroniz~\cite{MS04} bounded $|G : \F_{10}(G)|$ for solvable $G$ and also proved that $|P|$ is bounded by $m(P)$ for any nonabelian finite $p$-group $P$ (\cite[Theorem~B]{MS04}). Yang~\cite{Yan09} subsequently sharpened the large-orbit theorem to $\F_7$---and proved that $\F_7$ is best possible---which improved the solvable bound to $|G : \F_8(G)|$ while establishing a barrier at $\F_8(G)$ for the large-orbit method.
+
+In~\cite{M21}, Moret\'o lifted the $\F_8(G)$ bound to \emph{all} finite groups (solvable or nonsolvable), proving that $|G : \F_8(G)| \le B_8(m(G))$ (\cite[Theorem~A]{M21}), and formulated a two-part all-group conjecture (\cite[Conjecture~3.2]{M21}; prominently restated in his survey~\cite[\S10, Conjecture~10.1]{M23}, where $|\F(G)|$ appears as a misprint for $\F(G)$):
+
+\begin{quote}
+\textbf{Conjecture (Moret\'o, 2021).} \emph{Let $G$ be a finite group.
+\textup{(Part~I)} $|G : \F(G)|$ is bounded in terms of $m(G)$.
+\textup{(Part~II)} Furthermore, if $\F(G)$ is not abelian, then $|G|$ is bounded in terms of $m(G)$.}
+\end{quote}
+
+In~\cite[\S10]{M23}, Moret\'o observed that because of Yang's $\F_7$-sharpness barrier, ``some ingredient other than [the large-orbit theorem] seems necessary'' to reach $\F(G)$ in Part~I, while suggesting that~\cite[Theorem~B]{MS04} for $p$-groups might drive Part~II.
+
+\subsection{Main results}\label{subsec:main-results}
+
+We completely resolve both parts of Moret\'o's (2021) conjecture---proving Part~I and disproving Part~II---and in particular settle the Fitting-index clause of Moret\'o--Sangroniz~\cite[Conjecture~F]{MS04} for all finite groups (Figure~\ref{fig:before-after}). We supply the missing coprime-action mechanism that collapses $\F_8(G)$ to $\F(G)$, while showing that~\cite[Theorem~B]{MS04} does not lift to nonabelian $\F(G)$: both $|G|$ and the central index $|G : Z(\F(G))|$ can grow without bound at constant $m(G)$.
+
+\begin{theorem}[Proof of Part~I]\label{thm:part1}
+There exists a function $f_1 : \ZZ_{\ge 0} \to \ZZ_{\ge 1}$ such that for every finite group $G$,
+\[
+  |G : \F(G)| \;\le\; f_1(m(G)).
+\]
+\end{theorem}
+
+Theorem~\ref{thm:part1} holds without any solvability hypothesis. In contrast, Part~II fails already among finite solvable Frobenius groups whose Fitting subgroup has nilpotency class~$2$, and even the central index $|G : Z(\F(G))|$ fails to stay bounded.
+
+\begin{theorem}[Double refutation of Part~II and the central-index variant]\label{thm:part2}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textup{(Disproof of Part~II.)} For every odd integer $d \ge 3$, let $\FF_{2^d}^\times = \langle \zeta \rangle$, and let $A(d,\tau)$ denote the nonabelian Suzuki $2$-group of order $2^{2d}$ over $\FF_{2^d}$ defined with the squaring Frobenius automorphism $\tau(x) = x^2$ \textup{(}explicitly $(a_1,b_1)(a_2,b_2) = (a_1+a_2,\, b_1+b_2+a_1 a_2^2)$\textup{; cf.~\cite{Hig63})}. For every integer $n \ge 0$, let a generator $\sigma$ of $C_{2^d - 1}$ act on $A(d,\tau)$ by $\sigma(a,b) = (\zeta a, \zeta^3 b)$ and diagonally on $\FF_{2^d}^n$ by $\sigma(v) = \zeta v$. Then the finite solvable Frobenius group
+  \[
+    G_n^{(d)} \;:=\; \big(A(d,\tau) \times \FF_{2^d}^n\big) \rtimes C_{2^d - 1}
+  \]
+  has nonabelian Fitting subgroup $\F(G_n^{(d)}) = A(d,\tau) \times \FF_{2^d}^n$, unbounded order $|G_n^{(d)}| = (2^d - 1)\,2^{(n+2)d} \to \infty$ as $n \to \infty$, and constant maximum row zero count
+  \[
+    m\big(G_n^{(d)}\big) \;=\; 2^d - 2.
+  \]
+  In particular, $d = 3$ yields an infinite family with nonabelian Fitting subgroup and constant $m(G_n^{(3)}) = 6$, whose $n = 0$ member is the order-$448$ group noted in~\cite[\S5]{BDS09}.
+
+  \item \textup{(Disproof of boundedness of $|G : Z(\F(G))|$.)} Let $R := \ZZ_2[\zeta_{31}]$ be the unramified degree-$5$ extension of the $2$-adic integers. For every integer $n \ge 2$, the finite solvable group
+  \[
+    H_n \;:=\; (R / 2^n R) \rtimes C_{62}
+  \]
+  \textup{(}with $C_{62} = \langle -1 \rangle \times \langle \zeta_{31} \rangle$ acting by ring multiplication\textup{)} has nonabelian Fitting subgroup $\F(H_n) = (R/2^n R) \rtimes \langle -1 \rangle$, constant center $|Z(\F(H_n))| = 32$, unbounded central index
+  \[
+    \big|H_n : Z(\F(H_n))\big| \;=\; 62 \cdot 2^{5n - 5} \;\longrightarrow\; \infty \quad (n \to \infty),
+  \]
+  and constant maximum row zero count $m(H_n) = 62$ for all $n \ge 2$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:part2} rules out both $|G|$ and $|G : Z(\F(G))|$ as bounded invariants when $\F(G)$ is nonabelian. Yet on both families, $G$ still possesses a \emph{normal abelian subgroup} $A \triangleleft G$ of constant bounded index: $Z(A(d,\tau)) \times \FF_{2^d}^n$ of index $2^d(2^d - 1)$ in $G_n^{(d)}$, and $A_n = R/2^n R$ of index $62$ in $H_n$. Our third theorem explains this dichotomy and analyzes how far the derived length of $\F(G)$ can grow inside zero-free-on-$\F(G)$ Frobenius families (Table~\ref{tab:families}).
+
+\begin{theorem}[Structural frontier beyond Part~II]\label{thm:frontier}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textup{(Normal-abelian index bound at bounded derived length.)} For every integer $d \ge 0$, there exists a function $f_2(\,\cdot\,, d)$ such that every finite group $G$ with $\dl(\F(G)) \le d$ contains a normal abelian subgroup $A \triangleleft G$ \textup{(}with $A \le \F(G)$\textup{)} of index
+  \[
+    |G : A| \;\le\; f_2(m(G), d).
+  \]
+
+  \item \textup{(Higher derived length in skew-power-series Frobenius families.)} For any odd prime $d \ge 3$, let $\mathcal{F}_{d-1}(\FF_{2^d}) := \{1 + \sum_{k=1}^{d-1} a_k F^k \in \FF_{2^d}[F]/(F^d) : a_k \in \FF_{2^d}\}$ with $F a = a^2 F$, and let $G = \mathcal{F}_{d-1}(\FF_{2^d}) \rtimes C_{2^d - 1}$ with $C_{2^d - 1} = \FF_{2^d}^\times$ acting by conjugation in the unit group of $\FF_{2^d}[F]/(F^d)$.
+  \begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+    \item At $d = 5$, the Frobenius group $\mathcal{F}_4(\FF_{32}) \rtimes C_{31}$ of order $31 \cdot 2^{20}$ \textup{(\cite[Example~1]{BDS09}; kernel characters from~\cite[\S\S3--4]{HO97})} has $\F(G) = \mathcal{F}_4(\FF_{32})$ of nilpotency class~$4$, derived length~$3$, largest irreducible character degree $b(\F(G)) = 64 > 31$, and exact $m(G) = 30$, with every nonlinear irreducible character zero-free on $\F(G)$.
+    \item For every odd prime $d \ge 3$,
+    \[
+      \dl\big(\mathcal{F}_{d-1}(\FF_{2^d})\big) \;=\; \lceil \log_2 d \rceil \qquad\text{and}\qquad m\big(\mathcal{F}_{d-1}(\FF_{2^d}) \rtimes C_{2^d - 1}\big) \;=\; 2^d - 2.
+    \]
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+  \centering
+  \caption{Comparison of structural invariants across the three families of finite solvable groups with nonabelian Fitting subgroup $Q = \F(G)$ in Theorems~\ref{thm:part2} and~\ref{thm:frontier}, where $b(Q) := \max_{\theta \in \Irr(Q)} \theta(1)$. Rows~1--2 are infinite families at constant $m(G)$ as $n \to \infty$ (showing the exact normal-abelian index $|G : A|$ achieved by the explicit subgroup $A \triangleleft G$ in Section~\ref{subsec:main-results}), whereas Row~3 consists of one group per odd prime $d$ with $m(G) = 2^d - 2$ growing in $d$. For any normal abelian $A \triangleleft G$ (necessarily $A \le Q$), every $\theta \in \Irr(Q)$ has $\theta(1) \le |Q : A|$, giving $|G : A| \ge |G : Q|\,b(Q)$.}
+  \label{tab:families}
+  \resizebox{\textwidth}{!}{%
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Family & $m(G)$ & $|G|$ & $|G : \F(G)|$ & $|G : Z(\F(G))|$ & $|G : A|$ & $\dl(\F(G))$ \\
+    \midrule
+    $G_n^{(d)}$ ($d \ge 3$ odd, $n \ge 0$) & $2^d{-}2$ & $(2^d{-}1)2^{(n+2)d} \to \infty$ & $2^d{-}1$ & $2^d(2^d{-}1)$ & $2^d(2^d{-}1)$ & $2$ \\
+    $H_n$ ($n \ge 2$) & $62$ & $62 \cdot 2^{5n} \to \infty$ & $31$ & $62 \cdot 2^{5n-5} \to \infty$ & $62$ & $2$ \\
+    $\mathcal{F}_{d-1}(\FF_{2^d}) \rtimes C_{2^d-1}$ ($d$ odd prime) & $2^d{-}2$ & $(2^d{-}1)2^{d(d-1)}$ & $2^d{-}1$ & $(2^d{-}1)2^{d(d-2)}$ & $\ge (2^d{-}1)b(Q)$ & $\lceil \log_2 d \rceil$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{remark}[Scope regarding Moret\'o--Sangroniz~\cite{MS04}]\label{rem:scope}
+Theorem~\ref{thm:part1} settles the Fitting-index clause of~\cite[Conjecture~F]{MS04} for all finite groups, and consequently bounds $\dl(G / \F(G))$ in terms of $m(G)$ for solvable $G$. The separate derived-length clause of~\cite[Conjecture~F]{MS04} (bounding $\dl(G)$ in terms of $m(G)$ for finite solvable groups) remains open. By Theorems~\ref{thm:part1} and~\ref{thm:frontier}(a), bounding $\dl(G)$ for finite solvable groups is equivalent to bounding $\dl(\F(G))$ purely in terms of $m(G)$, which for arbitrary finite groups is equivalent to the existence of a normal abelian subgroup $A \triangleleft G$ of $m(G)$-bounded index (Section~\ref{sec:discussion}).
+\end{remark}
+
+\subsection{Overview of methods and organization}\label{subsec:overview}
+
+All proofs in this paper are purely algebraic and require no computer assistance. Section~\ref{sec:prelim} records notation and the three substantive external theorems invoked in the proof of Theorem~\ref{thm:part1}: Moret\'o's $\F_8$-bound~\cite[Theorem~A]{M21}, the Shalev--Jaikin-Zapirain bounded-centralizer derived-length theorem for finite $p$-groups~\cite{Sh93,JZ00,Kh98}, and the Isaacs--Passman abelian-index bound~\cite[Theorem~12.26]{Isa76}.
+
+Section~\ref{sec:part1} proves Theorem~\ref{thm:part1} by a seven-step descent from $\F_8(G)$ to $\F(G)$ (Proposition~\ref{prop:descent}). To collapse $\F_2(\overline{G})$ onto $\F(\overline{G})$ when $|\overline{G} : \F_2(\overline{G})| \le B$, each nonabelian Sylow $p$-subgroup $P$ of $N = \F_2(\overline{G})/\F(\overline{G})$ acts faithfully on the coprime elementary abelian quotient $V = O_{p'}(\F(\overline{G}))/\Phi(O_{p'}(\F(\overline{G})))$. A short combinatorial $p$-ary tree $2$-coloring lemma (Lemma~\ref{lem:tree}) drives our Coprime Normal-Closure Stabilizer Theorem (Lemma~\ref{lem:coprime-nc}), yielding a character $\lambda \in \Irr(V)$ whose normal-closure stabilizer $K_\lambda = C_P(\lambda)^P \triangleleft P$ has derived length at most $1$ ($p$ odd) or $3$ ($p = 2$). Either $|P : K_\lambda| \le 2B$ bounds $\dl(P)$ directly, or Clifford theory forces an irreducible character of the quotient $\overline{G}/(O_p(\F(\overline{G}))\,\Phi(O_{p'}(\F(\overline{G}))))$ to vanish on the preimage of more than half of $P$, yielding an element of $P$ with bounded centralizer and hence bounding $\dl(P)$ by~\cite{Sh93,JZ00}. From bounded $\dl(P)$ we bound $b(P)$ recursively (Lemma~\ref{lem:bdl}), extract a normal abelian subgroup of bounded index in $N$ via~\cite[Theorem~12.26]{Isa76}, and collapse the resulting abelian Fitting quotient using a regular orbit (Lemma~\ref{lem:abelian-collapse}).
+
+Section~\ref{sec:part2} proves Theorem~\ref{thm:part2}. Part~(a) uses the fixed-point-free $C_{2^d - 1}$-action on $A(d,\tau) \times \FF_{2^d}^n$ to show that every nonlinear irreducible character of $G_n^{(d)}$ is zero-free on the Frobenius kernel. Part~(b) analyzes $H_n = (R/2^n R) \rtimes C_{62}$ by expressing induced character values on $R/2^n R$ as real cyclotomic cosine sums of $2$-adic traces and proving a parity obstruction: a nondegenerate quadratic form on the trace-zero hyperplane $\FF_2^4$ forces an odd count of $\pm 1 \pmod 8$ traces, whereas vanishing in the real cyclotomic field requires an even count.
+
+Section~\ref{sec:frontier} proves Theorem~\ref{thm:frontier}(a)--(b), giving both a direct, self-contained verification of $\mathcal{F}_4(\FF_{32}) \rtimes C_{31}$ across all four filtration layers and the odd-prime subsequence analysis via~\cite{HO97}. Section~\ref{sec:discussion} discusses the structural picture, notes the consequences for average-zero and minimum-threshold problems, and states the remaining open conjectures.
+
+\section{Preliminaries and published inputs}\label{sec:prelim}
+
+All groups in this paper are finite. For a group $H$, we write $b(H) := \max_{\theta \in \Irr(H)} \theta(1)$ for its largest irreducible character degree, $\supp(\theta) := \{x \in H : \theta(x) \neq 0\}$ for the support of $\theta$, $\dl(H)$ for the derived length of a solvable group $H$, $\Phi(H)$ for the Frattini subgroup, $I_G(\theta)$ for the inertia subgroup of $\theta$ in $G$, $H^P := \langle H^x : x \in P \rangle$ for the normal closure of $H$ in $P$, and $\Core_P(H) := \bigcap_{x \in P} H^x$ for its normal core. We denote by $\pi(H)$ the set of prime divisors of $|H|$, by $O_p(H)$ the largest normal $p$-subgroup of $H$, and by $O_{p'}(H)$ the largest normal $p'$-subgroup of $H$.
+
+The upper Fitting series of $G$ is defined recursively by $\F_0(G) := 1$, $\F_1(G) := \F(G)$, and $\F_k(G)/\F_{k-1}(G) := \F(G/\F_{k-1}(G))$ for $k \ge 2$. For every normal subgroup $N \triangleleft G$, each irreducible character of $G/N$ inflates to an irreducible character of $G$, and distinct conjugacy classes of $G/N$ lift to disjoint unions of conjugacy classes of $G$. Consequently,
+\begin{equation}\label{eq:quotient-mono}
+  m(G/N) \;\le\; m(G) \qquad \text{for every } N \triangleleft G.
+\end{equation}
+
+Beyond standard textbook results in finite group and representation theory (Maschke's theorem, Schur's lemma, Wedderburn's little theorem, Sylow's theorem, Schur--Zassenhaus, the Frattini argument, Clifford theory, monomiality of finite $p$-groups, and Burnside's theorem on character zeros), our proof of Theorem~\ref{thm:part1} relies on three substantive published theorems:
+
+\begin{enumerate}[label=\textup{(P\arabic*)},leftmargin=2.4em]
+  \item \textbf{Moret\'o's eighth Fitting bound~\cite[Theorem~A]{M21}.} \label{inp:M21}
+  There exists a function $B_8 : \ZZ_{\ge 0} \to \ZZ_{\ge 1}$ such that $|G : \F_8(G)| \le B_8(m(G))$ for every finite group $G$.
+
+  \item \textbf{Bounded-centralizer derived-length theorem~\cite[Theorem~A]{Sh93}, \cite[Corollary~1.3]{JZ00} (see also~\cite[Chapter~12]{Kh98}).} \label{inp:ShJZ}
+  There exists a function $D_{\mathrm{Sh}} : \ZZ_{\ge 1} \to \ZZ_{\ge 1}$ such that if a finite $p$-group $P$ (for any prime $p$, including $p = 2$) contains an element $x \in P$ with $|C_P(x)| \le M$ ($M \ge 1$), then $\dl(P) \le D_{\mathrm{Sh}}(M)$.
+
+  \emph{Deduction from~\cite[Theorem~A]{Sh93} or~\cite[Corollary~1.3]{JZ00}:} If $x \in Z(P)$, then $|P| = |C_P(x)| \le M$, so $\dl(P) \le \lfloor \log_2 M \rfloor$. Otherwise, the inner automorphism $\alpha := \inn_x$ has $p$-power order $p^n \mid |x| \mid |C_P(x)| \le M$, fixed-point order $|C_P(\alpha)| = |C_P(x)| = p^r \le M$, and $p \le |Z(P)| \le |C_P(x)| \le M$; thus $p$, $n$, and $r$ all lie in finite ranges determined by $M$. By~\cite[Theorem~A]{Sh93}, $\dl(P)$ is bounded in terms of $(p, n, r)$, hence by a uniform function $D_{\mathrm{Sh}}(M)$. Equivalently, \cite[Corollary~1.3]{JZ00} produces a subgroup $H \le P$ of index $|P : H| \le f(p, r, n)$ and derived length $\dl(H) \le g(r)$; its normal core $K := \Core_P(H) \triangleleft P$ satisfies $|P : K| \le f(p, r, n)!$ and $\dl(K) \le g(r)$, giving $\dl(P) \le g(r) + \lfloor \log_2(f(p, r, n)!) \rfloor$.
+
+  \item \textbf{Isaacs--Passman abelian-index bound~\cite[Theorem~12.26]{Isa76} (cf.~\cite{IP64}).} \label{inp:IP}
+  Applied with trivial abelian normal subgroup $U = 1$, every finite nilpotent group $P$ (in particular every finite $p$-group) contains an abelian subgroup $A \le P$ of index $|P : A| \le b(P)^4$. We write $\Phi_{\mathrm{IP}}(D) := D^4$.
+\end{enumerate}
+
+\section{Proof of Theorem~\ref{thm:part1}: collapsing \texorpdfstring{$\F_8(G)$}{F8(G)} to \texorpdfstring{$\F(G)$}{F(G)}}\label{sec:part1}
+
+\subsection{Tree \texorpdfstring{$2$}{2}-coloring and the coprime normal-closure stabilizer theorem}\label{subsec:coprime-nc}
+
+We begin with a short combinatorial lemma on Sylow $p$-subgroups of symmetric groups, illustrated in Figure~\ref{fig:tree-coloring}. Note that for $p = 2$ and $k = 2$, every subset of $\{1,2,3,4\}$ is stabilized by a nontrivial element of $W_2 = D_8$, which explains why the $p = 2$ case naturally relaxes from trivial stabilizer to the normal elementary abelian leaf-swap subgroup $E_k \triangleleft W_k$.
+
+\begin{lemma}[$p$-ary tree $2$-coloring]\label{lem:tree}
+Let $p$ be a prime and $k \ge 1$. Let $W_k := C_p \wr C_p \wr \dots \wr C_p \le S_{p^k}$ \textup{(}$k$ wreath factors\textup{)} be a Sylow $p$-subgroup of $S_{p^k}$ acting faithfully on the leaf set $\Omega_k := \{1, \dots, p^k\}$ of the rooted $p$-ary tree of depth $k$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item If $p$ is odd \textup{(}$p \ge 3$\textup{)}, then for every $k \ge 1$ there exist two subsets $S_k^{(1)}, S_k^{(2)} \subseteq \Omega_k$ of strictly unequal cardinalities $|S_k^{(1)}| < |S_k^{(2)}|$ such that
+  \[
+    \Stab_{W_k}\big(S_k^{(1)}\big) \;=\; \Stab_{W_k}\big(S_k^{(2)}\big) \;=\; 1.
+  \]
+  \item If $p = 2$, let $E_k \cong C_2^{2^{k-1}} \triangleleft W_k$ be the elementary abelian normal subgroup generated by the $2^{k-1}$ transpositions swapping sibling leaf pairs at depth $k$. Then for every $k \ge 2$ there exist three subsets $S_k^{(1)}, S_k^{(2)}, S_k^{(3)} \subseteq \Omega_k$ of strictly increasing cardinalities $|S_k^{(1)}| < |S_k^{(2)}| < |S_k^{(3)}|$ such that
+  \[
+    \Stab_{W_k}\big(S_k^{(j)}\big) \;\le\; E_k \qquad (j = 1, 2, 3).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Latex,
+  font=\footnotesize,
+  treenode/.style={circle, draw=slateBorder, fill=white, inner sep=1.8pt, line width=0.75pt},
+  leafin/.style={circle, draw=newGreenLine, fill=newGreenFill, inner sep=2.7pt, line width=0.95pt},
+  leafout/.style={circle, draw=slateBorder, fill=white, inner sep=2.7pt, line width=0.8pt},
+  edge/.style={draw=slateBorder!80, line width=0.75pt}
+]
+
+\begin{scope}[shift={(0,0)}]
+  \draw[rounded corners=4pt, draw=slateBorder!45, fill=softTint, line width=0.7pt]
+    (-3.60, -2.05) rectangle (3.60, 4.15);
+  \node[font=\small\bfseries] at (0, 3.74) {(a) Odd prime $p = 3$, depth $k = 2$};
+  \node[font=\scriptsize, text=slateBorder] at (0, 3.30)
+    {$S_2^{(1)}$ (size $4$):\; $\operatorname{Stab}_{W_2}(S_2^{(1)}) = 1$};
+
+  \node[treenode, fill=slateBorder!20] (r3) at (0, 2.38) {};
+  \node[above=2pt of r3, font=\scriptsize, text=slateBorder] {$C_3$ permutes depth-1 blocks};
+
+  \node[treenode] (b1) at (-2.15, 1.25) {};
+  \node[treenode] (b2) at (0.00, 1.25) {};
+  \node[treenode] (b3) at (2.15, 1.25) {};
+
+  \draw[edge] (r3) -- (b1);
+  \draw[edge] (r3) -- (b2);
+  \draw[edge] (r3) -- (b3);
+
+  \draw[->, bend right=18, draw=curveBlue, line width=0.8pt, dashed] (-1.85, 1.18) to (-0.30, 1.18);
+  \draw[->, bend right=18, draw=curveBlue, line width=0.8pt, dashed] (0.30, 1.18) to (1.85, 1.18);
+
+  \node[leafin]  (l1) at (-2.78, 0.12) {};
+  \node[leafin]  (l2) at (-2.15, 0.12) {};
+  \node[leafout] (l3) at (-1.52, 0.12) {};
+  \node[leafin]  (l4) at (-0.63, 0.12) {};
+  \node[leafout] (l5) at (0.00, 0.12) {};
+  \node[leafout] (l6) at (0.63, 0.12) {};
+  \node[leafin]  (l7) at (1.52, 0.12) {};
+  \node[leafout] (l8) at (2.15, 0.12) {};
+  \node[leafout] (l9) at (2.78, 0.12) {};
+
+  \foreach \x in {l1,l2,l3} { \draw[edge] (b1) -- (\x); }
+  \foreach \x in {l4,l5,l6} { \draw[edge] (b2) -- (\x); }
+  \foreach \x in {l7,l8,l9} { \draw[edge] (b3) -- (\x); }
+
+  \draw[decorate, decoration={brace, amplitude=3.5pt, mirror}, draw=newGreenLine, line width=0.75pt]
+    (-2.95, -0.22) -- (-1.35, -0.22)
+    node[midway, below=4pt, font=\scriptsize, align=center] {$S_1^{(2)}$\\{\bfseries size 2}};
+  \draw[decorate, decoration={brace, amplitude=3.5pt, mirror}, draw=slateBorder, line width=0.75pt]
+    (-0.80, -0.22) -- (0.80, -0.22)
+    node[midway, below=4pt, font=\scriptsize, align=center] {$S_1^{(1)}$\\size 1};
+  \draw[decorate, decoration={brace, amplitude=3.5pt, mirror}, draw=slateBorder, line width=0.75pt]
+    (1.35, -0.22) -- (2.95, -0.22)
+    node[midway, below=4pt, font=\scriptsize, align=center] {$S_1^{(1)}$\\size 1};
+
+  \node[font=\scriptsize, text=newGreenLine, align=center] at (0, -1.68)
+    {Block counts $(2,1,1)$ break $C_3$; recursion kills $W_1^3$.};
+\end{scope}
+
+\begin{scope}[shift={(7.80, 0)}]
+  \draw[rounded corners=4pt, draw=slateBorder!45, fill=softTint, line width=0.7pt]
+    (-3.60, -2.05) rectangle (3.60, 4.15);
+  \node[font=\small\bfseries] at (0, 3.74) {(b) Prime $p = 2$, depth $k = 3$};
+  \node[font=\scriptsize, text=slateBorder] at (0, 3.30)
+    {$S_3^{(1)} = S_2^{(1)} \sqcup S_2^{(2)}$ (size $3$):\; $\operatorname{Stab}_{W_3}(S_3^{(1)}) \le E_3$};
+
+  \node[treenode, fill=slateBorder!20] (r2) at (0, 2.38) {};
+  \node[above=2pt of r2, font=\scriptsize, text=slateBorder] {unequal halves ($1 \neq 2$)};
+
+  \node[treenode] (hL) at (-1.70, 1.62) {};
+  \node[treenode] (hR) at (1.70, 1.62) {};
+  \draw[edge] (r2) -- (hL);
+  \draw[edge] (r2) -- (hR);
+
+  \node[treenode] (p1) at (-2.55, 0.88) {};
+  \node[treenode] (p2) at (-0.85, 0.88) {};
+  \node[treenode] (p3) at (0.85, 0.88) {};
+  \node[treenode] (p4) at (2.55, 0.88) {};
+  \draw[edge] (hL) -- (p1);
+  \draw[edge] (hL) -- (p2);
+  \draw[edge] (hR) -- (p3);
+  \draw[edge] (hR) -- (p4);
+
+  \node[leafin]  (q1) at (-2.94, 0.12) {};
+  \node[leafout] (q2) at (-2.16, 0.12) {};
+  \node[leafout] (q3) at (-1.24, 0.12) {};
+  \node[leafout] (q4) at (-0.46, 0.12) {};
+  \node[leafin]  (q5) at (0.46, 0.12) {};
+  \node[leafin]  (q6) at (1.24, 0.12) {};
+  \node[leafout] (q7) at (2.16, 0.12) {};
+  \node[leafout] (q8) at (2.94, 0.12) {};
+
+  \draw[edge] (p1) -- (q1); \draw[edge] (p1) -- (q2);
+  \draw[edge] (p2) -- (q3); \draw[edge] (p2) -- (q4);
+  \draw[edge] (p3) -- (q5); \draw[edge] (p3) -- (q6);
+  \draw[edge] (p4) -- (q7); \draw[edge] (p4) -- (q8);
+
+  \draw[<->, draw=curveAmber, line width=0.85pt] (-1.16, -0.14) -- (-0.54, -0.14);
+  \draw[<->, draw=curveAmber, line width=0.85pt] (0.54, -0.14) -- (1.16, -0.14);
+  \draw[<->, draw=curveAmber, line width=0.85pt] (2.24, -0.14) -- (2.86, -0.14);
+
+  \draw[decorate, decoration={brace, amplitude=3.5pt, mirror}, draw=slateBorder, line width=0.75pt]
+    (-3.08, -0.36) -- (-0.32, -0.36)
+    node[midway, below=4pt, font=\scriptsize, align=center] {$S_2^{(1)}$: pair sizes $(1,0)$\\total 1};
+  \draw[decorate, decoration={brace, amplitude=3.5pt, mirror}, draw=newGreenLine, line width=0.75pt]
+    (0.32, -0.36) -- (3.08, -0.36)
+    node[midway, below=4pt, font=\scriptsize, align=center] {$S_2^{(2)}$: pair sizes $(2,0)$\\{\bfseries total 2}};
+
+  \node[font=\scriptsize, text=curveAmber!85!black, align=center] at (0, -1.68)
+    {Only sibling leaf swaps $E_3 \triangleleft W_3$ can survive.};
+\end{scope}
+
+\begin{scope}[shift={(3.90, -2.55)}]
+  \node[leafin] at (-4.30, 0) {};
+  \node[anchor=west, font=\scriptsize] at (-4.05, 0) {Leaf in $S_k^{(j)}$ (nonzero summand $w_\omega$)};
+  \node[leafout] at (1.85, 0) {};
+  \node[anchor=west, font=\scriptsize] at (2.10, 0) {Leaf outside $S_k^{(j)}$ ($0$)};
+\end{scope}
+
+\end{tikzpicture}
+}
+  \caption{The inductive $p$-ary tree $2$-coloring of Lemma~\ref{lem:tree}. \textup{(a)} For odd $p$ (shown at $p = 3$, $k = 2$), placing $S_1^{(2)}$ in the first block and $S_1^{(1)}$ in the remaining $p - 1$ blocks gives unequal block counts $(2,1,1)$, breaking the cyclic block permutation $C_3$ and recursively forcing trivial stabilizer. \textup{(b)} For $p = 2$ (shown at $k = 3$), pairing distinct sizes $(1,2)$ across the two halves and distinct sibling-pair sizes inside each half forces every stabilizing element into the normal elementary abelian leaf-swap subgroup $E_k \triangleleft W_k$.}
+  \label{fig:tree-coloring}
+\end{figure}
+
+\begin{proof}
+(1) We induct on $k \ge 1$ for odd $p \ge 3$. For $k = 1$, $W_1 = C_p$ acts regularly on $\{1,\dots,p\}$; set $S_1^{(1)} := \{1\}$ (size $1$) and $S_1^{(2)} := \{1,2\}$ (size $2 < p$). Every non-identity element of $C_p$ is a $p$-cycle whose only invariant subsets have size $0$ or $p$, so $\Stab_{W_1}(S_1^{(1)}) = \Stab_{W_1}(S_1^{(2)}) = 1$.
+
+For $k \to k + 1$, write $W_{k+1} = W_k^p \rtimes C_p$, where $C_p$ cyclically permutes the $p$ disjoint depth-$k$ blocks $\Omega_k^{(1)}, \dots, \Omega_k^{(p)}$ of $\Omega_{k+1}$. Put $a := |S_k^{(1)}| < b := |S_k^{(2)}|$, and define:
+\begin{itemize}[leftmargin=1.8em]
+  \item $S_{k+1}^{(1)}$ by placing $S_k^{(2)}$ in $\Omega_k^{(1)}$ and $S_k^{(1)}$ in $\Omega_k^{(2)}, \dots, \Omega_k^{(p)}$ (cardinality $(p-1)a + b$);
+  \item $S_{k+1}^{(2)}$ by placing $S_k^{(2)}$ in $\Omega_k^{(1)}, \Omega_k^{(2)}$ and $S_k^{(1)}$ in $\Omega_k^{(3)}, \dots, \Omega_k^{(p)}$ (cardinality $(p-2)a + 2b$).
+\end{itemize}
+Because $a < b$, any $g \in \Stab_{W_{k+1}}(S_{k+1}^{(j)})$ ($j \in \{1,2\}$) must preserve the set of blocks receiving $b$ colored leaves, a nonempty proper subset of $\{1,\dots,p\}$ of size $j \in \{1,2\} \subset \{1,\dots,p-1\}$. Since $C_p$ acts regularly on $\{1,\dots,p\}$, no non-identity element of $C_p$ preserves a nonempty proper subset; hence $g \in W_k^p$ fixes each block $\Omega_k^{(i)}$ setwise and stabilizes the copy of $S_k^{(1)}$ or $S_k^{(2)}$ inside it. By induction, $g = 1$. Clearly $(p-1)a + b < (p-2)a + 2b$.
+
+(2) For $p = 2$, we induct on $k \ge 2$. At $k = 2$, $\Omega_2 = \{1,2\} \sqcup \{3,4\}$, $W_2 = D_8 = \langle (12), (34) \rangle \rtimes \langle (13)(24) \rangle$, and $E_2 = \langle (12), (34) \rangle \cong C_2^2 \triangleleft W_2$. Put $S_2^{(1)} := \{1\}$ (block counts $(1,0)$), $S_2^{(2)} := \{1,2\}$ (block counts $(2,0)$), and $S_2^{(3)} := \{1,2,3\}$ (block counts $(2,1)$). In all three cases the two blocks have distinct cardinalities, so no element of $\Stab_{W_2}(S_2^{(j)})$ can swap $\{1,2\}$ and $\{3,4\}$; thus $\Stab_{W_2}(S_2^{(j)}) \le E_2$, with $1 < 2 < 3$.
+
+For $k \to k + 1$, write $W_{k+1} = (W_k \times W_k) \rtimes C_2$ permuting the two depth-$k$ halves $\Omega_k^L, \Omega_k^R$, so $E_{k+1} = E_k \times E_k \triangleleft W_{k+1}$. Put $a := |S_k^{(1)}| < b := |S_k^{(2)}| < c := |S_k^{(3)}|$, and define
+\[
+  S_{k+1}^{(1)} := S_k^{(1)} \sqcup S_k^{(2)}, \qquad
+  S_{k+1}^{(2)} := S_k^{(1)} \sqcup S_k^{(3)}, \qquad
+  S_{k+1}^{(3)} := S_k^{(2)} \sqcup S_k^{(3)}
+\]
+(placed on $\Omega_k^L, \Omega_k^R$ respectively). In each case the two halves have strictly unequal cardinalities, so every $g \in \Stab_{W_{k+1}}(S_{k+1}^{(j)})$ lies in $W_k \times W_k$ and stabilizes each half separately. By induction, $g \in E_k \times E_k = E_{k+1}$, and $a + b < a + c < b + c$.
+\end{proof}
+
+\begin{lemma}[Coprime normal-closure stabilizer theorem]\label{lem:coprime-nc}
+Let $P$ be a finite $p$-group acting faithfully on a finite abelian $p'$-group $V$ that is a direct product of elementary abelian $r$-groups \textup{(}$r \neq p$\textup{)}. Then there exists $\lambda \in \Irr(V)$ such that the normal closure $C_P(\lambda)^P \triangleleft P$ satisfies
+\[
+  \dl\big(C_P(\lambda)^P\big) \;\le\;
+  \begin{cases}
+    1 & \text{if } p \text{ is odd \textup{(}i.e., } C_P(\lambda)^P \text{ is abelian\textup{)},} \\
+    3 & \text{if } p = 2.
+  \end{cases}
+\]
+Moreover, if $P$ itself is abelian, then there exists $\lambda \in \Irr(V)$ with $C_P(\lambda) = 1$ \textup{(}for every prime $p$\textup{)}.
+\end{lemma}
+
+\begin{proof}
+If $V = 1$, faithfulness gives $P = 1$ and $\lambda = 1_V$ suffices. Otherwise, write $V = \prod_{r \neq p} V^{(r)}$ where $V^{(r)} = O_r(V)$ is a finite $\FF_r$-vector space. Because the Pontryagin dual $\Irr(V) \cong \bigoplus_{r \neq p} (V^{(r)})^*$ separates points of $V$, the induced action of $P$ on this direct sum of coprime $\FF_r[P]$-modules is faithful. By Maschke's theorem, decompose
+\[
+  \Irr(V) \;=\; W_1 \oplus W_2 \oplus \dots \oplus W_t,
+\]
+where each $W_i$ is an irreducible $\FF_{r_i}[P]$-module ($r_i \neq p$). Set $K_i := C_P(W_i) \triangleleft P$, so $\bigcap_{i=1}^t K_i = 1$ by faithfulness.
+
+We construct, for each $i \in \{1,\dots,t\}$, a vector $\lambda_i \in W_i$ whose normal-closure stabilizer $M_i := C_P(\lambda_i)^P \triangleleft P$ satisfies $\dl(M_i/K_i) \le 1$ ($p$ odd) or $\le 3$ ($p = 2$), and $M_i = K_i$ when $P$ is abelian. Pass to $\widetilde{P} := P/K_i$, acting faithfully and irreducibly on $W := W_i$ over $\FF_r$ ($r := r_i \neq p$).
+
+\emph{Special case \textup{(}$P$ abelian\textup{)}.} By Schur's lemma and Wedderburn's little theorem, $\End_{\FF_r[\widetilde{P}]}(W)$ is a finite field into whose multiplicative group $\widetilde{P}$ embeds; hence $\widetilde{P}$ acts fixed-point-freely on $W \setminus \{0\}$. Any $\lambda_i \in W_i \setminus \{0\}$ gives $C_P(\lambda_i) = K_i = M_i$.
+
+\emph{General case.} Choose a minimal subgroup $H \le \widetilde{P}$ such that $W \cong \Ind_H^{\widetilde{P}}(W_0)$ for an $\FF_r[H]$-module $W_0$. By exactness and transitivity of induction, $W_0$ is an irreducible, \emph{primitive} $\FF_r[H]$-module. Let $K := C_H(W_0) \triangleleft H$, so $\overline{H} := H/K$ acts faithfully, irreducibly, and primitively on $W_0$.
+
+\smallskip
+\noindent\emph{Step 1: Structure of $\overline{H} = H/K$ \textup{(}cf.~\cite[Satz~III.7.6]{Hup67}\textup{)}.}
+For any normal abelian subgroup $A \triangleleft \overline{H}$, Clifford's theorem over $\FF_r$ together with primitivity of $W_0$ implies $W_0|_A \cong U^{\oplus e}$ is homogeneous for a single irreducible $\FF_r[A]$-module $U$. By Schur's lemma and Wedderburn's theorem, $E := \End_{\FF_r[A]}(U)$ is a finite field and $A$ embeds faithfully into the cyclic group $E^\times$. Thus every normal abelian subgroup of $\overline{H}$ is cyclic.
+
+Let $A \triangleleft \overline{H}$ be a maximal normal abelian subgroup. Since $\overline{H}$ is a finite $p$-group, $C_{\overline{H}}(A) = A$ (otherwise choosing $x \in C_{\overline{H}}(A) \setminus A$ with $x A \in Z(\overline{H}/A)$ of order $p$ yields a strictly larger normal abelian subgroup $\langle A, x \rangle \triangleleft \overline{H}$). Hence $\overline{H}/A = N_{\overline{H}}(A)/C_{\overline{H}}(A) \hookrightarrow \Aut(A)$. Since $A \cong C_{p^n}$ is cyclic, $\Aut(A)$ is abelian for every prime $p$; thus $\overline{H}/A$ is abelian and $\dl(\overline{H}) \le 2$.
+
+Moreover, if $p$ is odd and $\overline{H} > A$, then $\overline{H}/A \hookrightarrow \Aut(C_{p^n}) \cong C_{p^{n-1}(p-1)}$ is a nontrivial cyclic $p$-group. Let $L/A \triangleleft \overline{H}/A$ be its unique subgroup of order $p$, write $A = \langle a \rangle$, and choose $b \in L \setminus A$. Conjugation by $b$ acts on $A$ via $a \mapsto a^{1 + \ell p^{n-1}}$ ($p \nmid \ell$), so $L$ has nilpotency class $2$ with $L' = \langle a^{p^{n-1}} \rangle \le Z(L)$ of order $p$, and $b^p \in C_A(b) = \langle a^p \rangle$, say $b^p = a^{pm}$. Because $p$ is odd, $L$ has class $2$, and $(L')^p = 1$, we have $(xy)^p = x^p y^p [y,x]^{\binom{p}{2}} = x^p y^p$ for all $x, y \in L$. Thus $\Omega_1(L) := \{x \in L : x^p = 1\} = \langle a^{p^{n-1}}, b a^{-m} \rangle \cong C_p \times C_p$ is a characteristic (hence $\overline{H}$-normal) noncyclic abelian subgroup of $\overline{H}$, a contradiction. Therefore $\overline{H} = A$ is cyclic ($\dl(\overline{H}) \le 1$) when $p$ is odd, and $\dl(\overline{H}) \le 2$ when $p = 2$.
+
+\smallskip
+\noindent\emph{Step 2: Structure of $\Core_{\widetilde{P}}(H)$.}
+Write $W = \bigoplus_{x \in \widetilde{P}/H} x W_0$. Every $g \in \Core_{\widetilde{P}}(K) = \bigcap_{x \in \widetilde{P}} x K x^{-1}$ acts trivially on every summand $x W_0$, hence on all of $W$; faithfulness of $\widetilde{P}$ gives $\Core_{\widetilde{P}}(K) = 1$. Therefore $\Core_{\widetilde{P}}(H)$ embeds into $\prod_{x \in \widetilde{P}/H} (x H x^{-1}/x K x^{-1}) \cong \overline{H}^{|\widetilde{P} : H|}$, yielding $\dl(\Core_{\widetilde{P}}(H)) \le 1$ ($p$ odd) and $\le 2$ ($p = 2$).
+
+\smallskip
+\noindent\emph{Step 3: Permutation action on $\Omega := \widetilde{P}/H$.}
+Let $|\Omega| = p^k$ ($k \ge 0$) and $\overline{P} := \widetilde{P}/\Core_{\widetilde{P}}(H) \hookrightarrow S_{p^k}$.
+\begin{itemize}[leftmargin=1.8em]
+  \item If $k = 0$, then $\widetilde{P} = \Core_{\widetilde{P}}(H)$ already satisfies $\dl(\widetilde{P}) \le 1$ ($p$ odd) or $\le 2$ ($p = 2$); set $\lambda_i := 0$.
+  \item If $p = 2$ and $k = 1$, then $|\overline{P}| = 2$ is abelian, so $\dl(\widetilde{P}) \le 1 + 2 = 3$; set $\lambda_i := 0$.
+  \item Otherwise ($k \ge 1$ for $p$ odd; $k \ge 2$ for $p = 2$), by Sylow's theorem in $S_{p^k}$, $\overline{P}$ embeds into $W_k \in \mathrm{Syl}_p(S_{p^k})$. Let $S := S_k^{(1)} \subseteq \Omega$ be the subset from Lemma~\ref{lem:tree}. Choose a nonzero vector $w_\omega \in W_\omega \setminus \{0\}$ in each summand $W_\omega$ for $\omega \in S$, and put
+  \[
+    \lambda_i \;:=\; \sum_{\omega \in S} w_\omega \;\in\; \bigoplus_{\omega \in \Omega} W_\omega \;=\; W.
+  \]
+  Because $W = \bigoplus_{\omega \in \Omega} W_\omega$ is a direct sum and $g(W_\omega) = W_{g \cdot \omega}$, every $g \in C_{\widetilde{P}}(\lambda_i)$ preserves the support $S$, so its image in $\overline{P}$ lies in $\Stab_{\overline{P}}(S)$.
+  If $p$ is odd, Lemma~\ref{lem:tree}(1) gives $\Stab_{\overline{P}}(S) = 1$, so $C_{\widetilde{P}}(\lambda_i) \le \Core_{\widetilde{P}}(H) \triangleleft \widetilde{P}$, whence $C_{\widetilde{P}}(\lambda_i)^{\widetilde{P}} \le \Core_{\widetilde{P}}(H)$ is abelian ($\dl \le 1$).
+  If $p = 2$, Lemma~\ref{lem:tree}(2) gives $\Stab_{\overline{P}}(S) \le \overline{P} \cap E_k \triangleleft \overline{P}$ (elementary abelian and normal in $\overline{P}$). Thus $C_{\widetilde{P}}(\lambda_i)^{\widetilde{P}}$ maps into the abelian group $\overline{P} \cap E_k$ with kernel inside the metabelian group $\Core_{\widetilde{P}}(H)$, giving $\dl(C_{\widetilde{P}}(\lambda_i)^{\widetilde{P}}) \le 1 + 2 = 3$.
+\end{itemize}
+
+Finally, set $\lambda := (\lambda_1, \dots, \lambda_t) \in W_1 \oplus \dots \oplus W_t = \Irr(V)$ and $M := \bigcap_{i=1}^t M_i \triangleleft P$. Since $C_P(\lambda) = \bigcap_{i=1}^t C_P(\lambda_i) \le M$ and $M \triangleleft P$, we have $C_P(\lambda)^P \le M$. Putting $d_0 := 1$ for odd $p$ and $d_0 := 3$ for $p = 2$, we have $M^{(d_0)} \le M_i^{(d_0)} \le K_i$ for every $i$, so
+\[
+  M^{(d_0)} \;\le\; \bigcap_{i=1}^t K_i \;=\; 1,
+\]
+whence $\dl(C_P(\lambda)^P) \le \dl(M) \le d_0$. When $P$ is abelian, $C_P(\lambda) = \bigcap_{i=1}^t K_i = 1$.
+\end{proof}
+
+\subsection{Character-degree, prime, and abelian-quotient bounds}\label{subsec:auxiliary-lemmas}
+
+\begin{lemma}[Metabelian support density and centralizer-to-degree bound]\label{lem:metabelian}
+Let $P$ be a finite metabelian group \textup{(}$P'' = 1$\textup{)}. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item For every $\theta \in \Irr(P)$, $|\supp(\theta)| / |P| \le \theta(1)^{-2/3}$.
+  \item For every $x \in P$, $b(P) \le |P : P'| \le |C_P(x)|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Set $A := P' \triangleleft P$ (abelian), let $\lambda \in \Irr(A)$ be a constituent of $\theta|_A$, and put $T := I_P(\lambda)$. Since $P' = A \le T$, we have $T \triangleleft P$ and $\theta = \Ind_T^P(\eta)$ for some $\eta \in \Irr(T \mid \lambda)$ with $\theta(1) = |P : T|\,\eta(1)$. First, $\supp(\theta) \subseteq T$ gives $|\supp(\theta)|/|P| \le |P : T|^{-1}$. Second, $\eta|_A = \eta(1)\lambda$ implies $[A, T] \le \ker(\lambda) \le \ker(\eta)$ and $\eta(ta) = \lambda(a)\eta(t)$ for all $t \in T$ and $a \in A$. In $\overline{T} := T/\ker(\lambda)$, we have $\overline{T}' \le A/\ker(\lambda) \le Z(\overline{T})$ (nilpotency class $\le 2$). Let $Z_0 \triangleleft T$ be the preimage of $Z(\overline{T})$. For any $t \in T \setminus Z_0$, there exists $s \in T$ with $\lambda([t, s]) \neq 1$, giving $\eta(t) = \eta(t[t, s]) = \lambda([t, s])\eta(t)$ and hence $\eta(t) = 0$; conversely, $|\eta(z)| = \eta(1)$ on $Z_0$ by Schur's lemma. Character orthogonality on $T$ yields $|T : Z_0| = \eta(1)^2$. Since $T \triangleleft P$ and $Z_0 \triangleleft T$, we have $\supp(\theta) \subseteq \bigcup_{x \in P/T} Z_0^x$, which has cardinality at most $|P : T|\cdot |Z_0| = |P|/\eta(1)^2$. Taking a weighted geometric mean gives
+\[
+  \frac{|\supp(\theta)|}{|P|} \;\le\; \min\!\big(|P : T|^{-1},\; \eta(1)^{-2}\big) \;\le\; \big(|P : T|^{-1}\big)^{2/3}\big(\eta(1)^{-2}\big)^{1/3} \;=\; \theta(1)^{-2/3}.
+\]
+(2) For every $g \in P$, $x^g = x[x,g] \in x P'$, so $|P : C_P(x)| = |x^P| \le |P'|$, i.e., $|P : P'| \le |C_P(x)|$. Because $P'$ is abelian, every $\psi \in \Irr(P)$ lies over a linear character of $P'$, whence $\psi(1) \le |P : P'|$.
+\end{proof}
+
+\begin{lemma}[Bounded-derived-length character-degree bound]\label{lem:bdl}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item \textup{(Metabelian case.)} If $P \triangleleft H$ is a normal metabelian subgroup with $|H : P| \le B$ and $m(H) \le m$, then
+  \[
+    b(P) \;\le\; F_2(B, m) \;:=\; \max\!\big((2B)^{3/2},\; 2 B m\big).
+  \]
+  \item \textup{(General bounded derived length.)} For every integer $d \ge 1$, there exists a recursively defined function $F_d(B, m)$ such that if $P \triangleleft H$ is a normal $p$-subgroup of derived length $\dl(P) \le d$ with $|H : P| \le B$ and $m(H) \le m$, then $b(P) \le F_d(B, m)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Assume $b(P) > (2B)^{3/2}$. Pick $\theta \in \Irr(P)$ with $\theta(1) = b(P)$ and $\chi \in \Irr(H \mid \theta)$. By Clifford's theorem, $\chi|_P = e \sum_{j=1}^t \theta^{h_j}$ with $1 \le t \le |H : P| \le B$. Lemma~\ref{lem:metabelian}(1) gives $|\supp(\theta^{h_j})| < |P|/(2B)$ for each $j$, so $S := P \setminus \bigcup_{j=1}^t \supp(\theta^{h_j}) \subseteq \{y \in P : \chi(y) = 0\}$ satisfies
+\[
+  |S| \;>\; \left(1 - \frac{t}{2B}\right)|P| \;\ge\; \frac{1}{2}|P| \;>\; 0.
+\]
+Since $\chi$ vanishes on at most $m$ conjugacy classes of $H$ and each $H$-class contained in $P$ splits into at most $|H : P| \le B$ conjugacy classes of $P$, the set $S$ is covered by at most $B m$ conjugacy classes of $P$. Because $|S| > 0$, this forces $m \ge 1$ (an immediate contradiction when $m = 0$), and by pigeonhole some $x \in S$ has class size $|x^P| > |P|/(2 B m)$, i.e., $|C_P(x)| < 2 B m$. Lemma~\ref{lem:metabelian}(2) then yields $b(P) \le |C_P(x)| < 2 B m$.
+
+(2) Induct on $d \ge 1$, with $F_1(B, m) := 1$ and $F_2(B, m)$ from~(1). For $d \ge 3$, set $A := P^{(d-1)} \triangleleft H$ (abelian). By equation~\eqref{eq:quotient-mono}, $P/A \triangleleft H/A$ satisfies $\dl(P/A) \le d - 1$, $|H/A : P/A| \le B$, and $m(H/A) \le m$, so by induction $b(P/A) \le F_{d-1}(B, m) =: D_0$. By~\ref{inp:IP}, $P/A$ contains an abelian subgroup $L/A$ of index $|P : L| \le \Phi_{\mathrm{IP}}(D_0)$. Set $M := \Core_H(L) \triangleleft H$ ($A \le M \le P$). Since $|H : L| \le B\,\Phi_{\mathrm{IP}}(D_0)$, we have $|H : M| \le (B\,\Phi_{\mathrm{IP}}(D_0))! =: B_1$. Because $M/A \le L/A$ and $A$ are abelian, $M \triangleleft H$ is metabelian of index at most $B_1$. Applying~(1) to $M \triangleleft H$ yields $b(M) \le F_2(B_1, m)$, and Clifford's theorem on $M \triangleleft P$ gives $b(P) \le |P : M|\,b(M) \le B_1\,F_2(B_1, m) =: F_d(B, m)$.
+\end{proof}
+
+\begin{lemma}[Nonabelian prime bound]\label{lem:prime-bound}
+Let $P \triangleleft H$ be a normal nonabelian $p$-subgroup with $|H : P| \le B$ and $m(H) \le m$. Then
+\[
+  p \;\le\; \max(2B,\; 2 B m).
+\]
+\end{lemma}
+
+\begin{proof}
+Assume $p > 2B$. Since $P$ is a nonabelian finite $p$-group (hence monomial), choose $\theta \in \Irr(P)$ with $\theta(1) \ge p$; then $\theta$ is induced from a maximal (hence normal) subgroup $L \triangleleft P$ of index $p$, so $\supp(\theta) \subseteq L$. Pick $\chi \in \Irr(H \mid \theta)$; by Clifford's theorem, $\supp(\chi) \cap P \subseteq \bigcup_{j=1}^t L^{h_j}$ ($1 \le t \le B$), leaving $S := P \setminus \bigcup_{j=1}^t L^{h_j} \subseteq \{y \in P : \chi(y) = 0\}$ of cardinality
+\[
+  |S| \;\ge\; \left(1 - \frac{t}{p}\right)|P| \;>\; \left(1 - \frac{t}{2B}\right)|P| \;\ge\; \frac{1}{2}|P| \;>\; 0.
+\]
+As in Lemma~\ref{lem:bdl}(1), $S$ is covered by at most $B m$ conjugacy classes of $P$, forcing $m \ge 1$ and yielding $x \in S$ with $|C_P(x)| < 2 B m$. Since $P$ is a nontrivial $p$-group, $p \le |Z(P)| \le |C_P(x)| < 2 B m$.
+\end{proof}
+
+\begin{lemma}[Abelian Fitting-quotient collapse]\label{lem:abelian-collapse}
+Let $\overline{G}$ be a finite group with $m(\overline{G}) \le m$, let $F := \F(\overline{G})$, and let $M \triangleleft \overline{G}$ satisfy $F \le M$, $|\overline{G} : M| \le B'$, and $M/F$ abelian. Then
+\[
+  |M : F| \;\le\; (B' m + 1)^{B' m + 1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write the finite abelian group $M/F = \prod_{p \in \pi(M/F)} P_p$ as the direct product of its Sylow subgroups. Fix any prime $p \in \pi(M/F)$ and set $K_0 := O_p(F)\,\Phi(O_{p'}(F)) \triangleleft \overline{G}$, $\widehat{G} := \overline{G}/K_0$ (so $m(\widehat{G}) \le m$ by equation~\eqref{eq:quotient-mono}), $V := F/K_0 \cong O_{p'}(F)/\Phi(O_{p'}(F)) = \prod_{r \neq p} O_r(F)/\Phi(O_r(F))$, and $\widehat{M} := M/K_0 \triangleleft \widehat{G}$ (index $\le B'$, $\widehat{M}/V \cong M/F = P_p \times O_{p'}(M/F)$).
+
+\smallskip
+\noindent\emph{Step 1: Faithfulness of $P_p$ on $V$.}
+Let $C \triangleleft \overline{G}$ be the preimage in $M$ of $C_{P_p}(V)$. Then $O_{p'}(F)$ is a normal Hall $p'$-subgroup of $C$ with $p$-group quotient $C/O_{p'}(F)$; by Schur--Zassenhaus, $C = O_{p'}(F) \rtimes S$ for $S \in \mathrm{Syl}_p(C)$. By definition of $C$, $[O_{p'}(F), S] \le \Phi(O_{p'}(F))$, so $L := \Phi(O_{p'}(F))\,S \triangleleft C$ with $S \in \mathrm{Syl}_p(L)$. By the Frattini argument, $C = N_C(S) L = N_C(S)\,\Phi(O_{p'}(F))$ (since $S \le N_C(S)$). Intersecting with $O_{p'}(F)$ via the Dedekind modular law gives $O_{p'}(F) = N_{O_{p'}(F)}(S)\,\Phi(O_{p'}(F))$, whence $O_{p'}(F) = N_{O_{p'}(F)}(S)$ by the non-generator property of $\Phi(O_{p'}(F))$. Thus $[S, O_{p'}(F)] \le S \cap O_{p'}(F) = 1$, so $C = O_{p'}(F) \times S$ is a normal nilpotent subgroup of $\overline{G}$, forcing $C \le \F(\overline{G}) = F$, i.e., $C_{P_p}(V) = 1$.
+
+\smallskip
+\noindent\emph{Step 2: Regular orbit and zero count.}
+Since $P_p$ is abelian and acts faithfully on $V$, Lemma~\ref{lem:coprime-nc} yields $\lambda \in \Irr(V)$ with $C_{P_p}(\lambda) = 1$. Because $\widehat{M}/V = P_p \times O_{p'}(M/F)$ is a commuting product of coprime-order groups, the $p$-part and $p'$-part of any element of $I_{\widehat{M}}(\lambda)/V$ are powers of it and therefore separately stabilize $\lambda$; hence
+\[
+  I_{\widehat{M}}(\lambda)/V \;=\; C_{P_p}(\lambda) \times C_{O_{p'}(M/F)}(\lambda) \;=\; 1 \times C_{O_{p'}(M/F)}(\lambda) \;\le\; O_{p'}(M/F) \;=\; \ker(\pi_p)/V,
+\]
+where $\pi_p : \widehat{M} \twoheadrightarrow P_p$ is the canonical projection (whose kernel is the preimage of the characteristic subgroup $O_{p'}(M/F)$, hence normal in $\widehat{G}$, making $\pi_p$ $\widehat{G}$-equivariant under the induced conjugation action of $\widehat{G}/\widehat{M}$ on $P_p$). Pick $\theta \in \Irr(\widehat{M} \mid \lambda)$ and $\chi \in \Irr(\widehat{G} \mid \theta)$. By Clifford's theorem, $\supp(\theta) \subseteq I_{\widehat{M}}(\lambda) \le \ker(\pi_p) \triangleleft \widehat{G}$, so $\supp(\chi) \cap \widehat{M} \subseteq \ker(\pi_p)$. Thus $\chi$ vanishes on $\pi_p^{-1}(x)$ for every $x \in P_p \setminus \{1\}$. Since $\pi_p$ is $\widehat{G}$-equivariant and $P_p$ is abelian, each $\widehat{G}$-conjugacy class in $\widehat{M}$ maps to at most $|\widehat{G} : \widehat{M}| \le B'$ elements of $P_p$. Hence $|P_p| - 1 \le B' m(\widehat{G}) \le B' m$, i.e., $|P_p| \le B' m + 1$.
+
+\smallskip
+\noindent\emph{Step 3: Product bound.}
+Every prime $p \in \pi(M/F)$ satisfies $p \le |P_p| \le B' m + 1$, so $|\pi(M/F)| \le B' m + 1$ and $|M : F| = \prod_p |P_p| \le (B' m + 1)^{B' m + 1}$.
+\end{proof}
+
+\subsection{One-step Fitting descent and completion of Theorem~\ref{thm:part1}}\label{subsec:descent}
+
+\begin{proposition}[One-step Fitting descent]\label{prop:descent}
+For all integers $B \ge 1$ and $m \ge 0$, there exists an integer $B'(B, m)$ such that if $\overline{G}$ is any finite group with $m(\overline{G}) \le m$ and $|\overline{G} : \F_2(\overline{G})| \le B$, then $|\overline{G} : \F(\overline{G})| \le B'(B, m)$.
+\end{proposition}
+
+\begin{proof}
+If $m = 0$, then Burnside's theorem forces $\overline{G}$ to be abelian, so $|\overline{G} : \F(\overline{G})| = 1$. Assume $m \ge 1$. Set $F := \F(\overline{G})$ and $N := \F_2(\overline{G})/F \triangleleft \overline{G}/F$. Then $N = \prod_{p \in \pi(N)} P_p$ is nilpotent of index $|\overline{G}/F : N| = |\overline{G} : \F_2(\overline{G})| \le B$.
+
+Fix any prime $p \in \pi(N)$ for which $P := P_p = O_p(N)$ is \emph{nonabelian}.
+
+\smallskip
+\noindent\emph{Step 1: Prime bound.}
+Applying Lemma~\ref{lem:prime-bound} to $P \triangleleft (\overline{G}/F)/O_{p'}(N)$ (index $\le B$, zero bound $\le m$ by equation~\eqref{eq:quotient-mono}) gives
+\[
+  p \;\le\; p_{\max}(B, m) \;:=\; \max(2B,\; 2 B m).
+\]
+
+\smallskip
+\noindent\emph{Step 2: Faithful coprime quotient.}
+Set $K_0 := O_p(F)\,\Phi(O_{p'}(F)) \triangleleft \overline{G}$, $\widehat{G} := \overline{G}/K_0$ (with $m(\widehat{G}) \le m$), $V := F/K_0 \cong O_{p'}(F)/\Phi(O_{p'}(F))$, and $M_0 := \F_2(\overline{G})/K_0 \triangleleft \widehat{G}$ (so $|\widehat{G} : M_0| = |\overline{G} : \F_2(\overline{G})| \le B$ and $M_0/V \cong N = P \times O_{p'}(N)$). By the exact Schur--Zassenhaus and Frattini argument of Step~1 of Lemma~\ref{lem:abelian-collapse} (which uses only that $P$ is a $p$-group), $P$ acts faithfully on $V$.
+
+\smallskip
+\noindent\emph{Step 3: Bounding $\dl(P)$ via Lemma~\ref{lem:coprime-nc} and~\ref{inp:ShJZ}.}
+Apply Lemma~\ref{lem:coprime-nc} to the faithful action of $P$ on $V$ to obtain $\lambda \in \Irr(V)$ whose normal-closure stabilizer $K_\lambda := C_P(\lambda)^P \triangleleft P$ satisfies $\dl(K_\lambda) \le 3$.
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{Case 1: $|P : K_\lambda| \le 2B$.} Since $P/K_\lambda$ is a $p$-group of order at most $2B$, we have $\dl(P/K_\lambda) \le \lfloor \log_2(2B) \rfloor$, and hence $\dl(P) \le 3 + \lfloor \log_2(2B) \rfloor$.
+
+  \item \emph{Case 2: $|P : K_\lambda| > 2B$.} Because $M_0/V \cong P \times O_{p'}(N)$ is a commuting direct product of coprime-order groups, the $p$-part and $p'$-part of every element of $I_{M_0}(\lambda)/V$ separately stabilize $\lambda$, giving
+  \[
+    I_{M_0}(\lambda)/V \;=\; C_P(\lambda) \times C_{O_{p'}(N)}(\lambda), \qquad
+    I_{M_0}(\lambda)^{M_0}/V \;=\; K_\lambda \times C_{O_{p'}(N)}(\lambda)^{O_{p'}(N)}.
+  \]
+  Let $\pi_P : M_0 \twoheadrightarrow N \twoheadrightarrow P$ be the canonical projection; its kernel is the preimage in $M_0$ of the characteristic subgroup $O_{p'}(N)$, so $\ker(\pi_P) \triangleleft \widehat{G}$, $\pi_P$ is $\widehat{G}$-equivariant, $|(\widehat{G}/\ker\pi_P) : P| = |\widehat{G} : M_0| \le B$, and $\pi_P(I_{M_0}(\lambda)^{M_0}) = K_\lambda \triangleleft P$.
+
+  Choose $\theta \in \Irr(M_0 \mid \lambda)$ and $\chi \in \Irr(\widehat{G} \mid \theta)$. By Clifford's theorem on $V \triangleleft M_0$, $\supp(\theta) \subseteq \bigcup_{y \in M_0} I_{M_0}(\lambda)^y \subseteq I_{M_0}(\lambda)^{M_0}$, so $\pi_P(\supp(\theta)) \subseteq K_\lambda$. By Clifford's theorem on $M_0 \triangleleft \widehat{G}$, $\chi|_{M_0} = e \sum_{j=1}^t \theta^{g_j}$ ($1 \le t \le |\widehat{G} : M_0| \le B$), whence
+  \[
+    \pi_P\big(\supp(\chi) \cap M_0\big) \;\subseteq\; \bigcup_{j=1}^t K_\lambda^{g_j}.
+  \]
+  Set $S := P \setminus \bigcup_{j=1}^t K_\lambda^{g_j}$. Since $|P : K_\lambda| > 2B$ and $1 \le t \le B$, we have
+  \[
+    |S| \;\ge\; |P| - t |K_\lambda| \;>\; \left(1 - \frac{t}{2B}\right)|P| \;\ge\; \frac{1}{2}|P| \;>\; 0,
+  \]
+  and $\chi$ vanishes on $\pi_P^{-1}(x)$ for every $x \in S$. Because $\chi$ vanishes on at most $m(\widehat{G}) \le m$ conjugacy classes of $\widehat{G}$ and $\pi_P$ is $\widehat{G}$-equivariant, each $\widehat{G}$-class in $M_0$ projects into a single $(\widehat{G}/\ker\pi_P)$-class of $P$, which splits into at most $|(\widehat{G}/\ker\pi_P) : P| \le B$ conjugacy classes of $P$. Hence $S$ is covered by at most $B m$ conjugacy classes of $P$. By pigeonhole, some $x \in S$ satisfies $|C_P(x)| < 2 B m$, and~\ref{inp:ShJZ} yields $\dl(P) \le D_{\mathrm{Sh}}(2 B m)$.
+\end{itemize}
+Combining both cases gives $\dl(P) \le D_*(B, m) := \max\!\big(3 + \lfloor \log_2(2B) \rfloor,\; D_{\mathrm{Sh}}(2 B m)\big)$.
+
+\smallskip
+\noindent\emph{Step 4: Normal abelian subgroup of bounded index in $N$.}
+Applying Lemma~\ref{lem:bdl}(2) to $P \triangleleft (\overline{G}/F)/O_{p'}(N)$ yields $b(P) \le F_{D_*(B,m)}(B, m) =: \beta(B, m)$. By~\ref{inp:IP}, $P$ contains an abelian subgroup $L_p \le P$ of index $|P : L_p| \le \Phi_{\mathrm{IP}}(\beta(B, m))$. Put $A_p := \Core_{\overline{G}/F}(L_p) \triangleleft \overline{G}/F$. Since $O_{p'}(N)$ centralizes $P$ and $L_p \cap O_{p'}(N) = 1$, the subgroup $L_p O_{p'}(N)/O_{p'}(N) \cong L_p$ has index at most $B\,\Phi_{\mathrm{IP}}(\beta)$ in $(\overline{G}/F)/O_{p'}(N)$, and its normal core corresponds precisely to $A_p$; hence $A_p \triangleleft \overline{G}/F$ is abelian of index $|P : A_p| \le (B\,\Phi_{\mathrm{IP}}(\beta))! =: \Psi(B, m)$.
+
+For every prime $p \in \pi(N)$ with $P_p$ abelian, set $A_p := P_p$. Define $A := \prod_{p \in \pi(N)} A_p \triangleleft \overline{G}/F$. Then $A$ is abelian, and since at most $p_{\max}(B, m)$ Sylow subgroups $P_p$ of $N$ are nonabelian,
+\[
+  |N : A| \;=\; \prod_{P_p \text{ nonab.}} |P_p : A_p| \;\le\; \Psi(B, m)^{p_{\max}(B, m)}.
+\]
+
+\smallskip
+\noindent\emph{Step 5: Collapse via Lemma~\ref{lem:abelian-collapse}.}
+Let $M \triangleleft \overline{G}$ be the preimage of $A$ in $\F_2(\overline{G})$. Then $F \le M \triangleleft \overline{G}$, $M/F \cong A$ is abelian, and $|\overline{G} : M| = |\overline{G}/F : A| \le B\,\Psi(B, m)^{p_{\max}(B, m)} =: B_0$. By Lemma~\ref{lem:abelian-collapse}, $|M : F| \le (B_0 m + 1)^{B_0 m + 1}$, whence
+\[
+  |\overline{G} : F| \;=\; |\overline{G} : M|\cdot |M : F| \;\le\; B_0\,(B_0 m + 1)^{B_0 m + 1} \;=:\; B'(B, m). \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:part1}]
+Let $G$ be any finite group with $m(G) = m$. By~\ref{inp:M21}, $|G : \F_8(G)| \le B_8(m)$. Inductively for $k = 8, 7, \dots, 2$, given $|G : \F_k(G)| \le B_k(m)$, set $\overline{G} := G/\F_{k-2}(G)$ (where $\F_0(G) = 1$). Then $m(\overline{G}) \le m$ by equation~\eqref{eq:quotient-mono}, $\F(\overline{G}) = \F_{k-1}(G)/\F_{k-2}(G)$, and $\F_2(\overline{G}) = \F_k(G)/\F_{k-2}(G)$ satisfies $|\overline{G} : \F_2(\overline{G})| = |G : \F_k(G)| \le B_k(m)$. Proposition~\ref{prop:descent} yields
+\[
+  |G : \F_{k-1}(G)| \;=\; |\overline{G} : \F(\overline{G})| \;\le\; B'\big(B_k(m),\, m\big) \;=:\; B_{k-1}(m).
+\]
+At $k = 2$, this gives $|G : \F(G)| \le B_1(m) =: f_1(m(G))$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:part2}: double refutation beyond \texorpdfstring{$\F(G)$}{F(G)}}\label{sec:part2}
+
+\subsection{Disproof of Part~II via Suzuki \texorpdfstring{$2$}{2}-group Frobenius families}\label{subsec:part2a}
+
+Fix any odd integer $d \ge 3$, put $q := 2^d$, let $\FF_q^\times = \langle \zeta \rangle$, and let $\tau : \FF_q \to \FF_q$ be the squaring Frobenius automorphism $\tau(x) := x^2$. Recall from Theorem~\ref{thm:part2}(a) the Suzuki $2$-group $A(d, \tau)$ on $\FF_q \times \FF_q$ with $(a_1, b_1)(a_2, b_2) = (a_1 + a_2,\; b_1 + b_2 + a_1 a_2^2)$ (\cite{Hig63}, Type~A with $\theta = \tau$). Direct calculation verifies $(a, b)^{-1} = (a, b + a^3)$, $[(a_1, b_1), (a_2, b_2)] = (0, a_1 a_2^2 + a_1^2 a_2)$, and $Z(A(d, \tau)) = A(d, \tau)' = \{(0, b) : b \in \FF_q\} \cong \FF_q$. With $C_{q-1} = \langle \sigma \rangle$ acting via $\sigma(a, b) = (\zeta a, \zeta^3 b)$ on $A(d, \tau)$ and $\sigma(v) = \zeta v$ on $\FF_q^n$, we have $G_n^{(d)} = (A(d, \tau) \times \FF_q^n) \rtimes C_{q-1}$ ($n \ge 0$).
+
+\begin{proof}[Proof of Theorem~\ref{thm:part2}\textup{(a)}]
+Set $Q := A(d, \tau) \times \FF_q^n \triangleleft G_n^{(d)}$.
+
+\smallskip
+\noindent\emph{Step 1: Nonabelian Fitting subgroup and Frobenius conjugacy classes.}
+Because $d$ is odd, $\gcd(3, 2^d - 1) = 1$, so every non-identity element of $C_{q-1}$ acts fixed-point-freely on $Q \setminus \{1\}$. Hence $G_n^{(d)}$ is a Frobenius group with nonabelian $2$-group kernel $Q = \F(G_n^{(d)})$ of order $2^{(n+2)d}$ and abelian complement $C_{q-1}$ of order $q - 1 = 2^d - 1$. Every $g \in G_n^{(d)} \setminus Q$ lies in a unique conjugate $C_{q-1}^x$ and satisfies $C_{G_n^{(d)}}(g) = C_{q-1}^x$, so each of the $q - 2$ non-identity cosets $\sigma^r Q$ ($1 \le r \le q - 2$) is a single conjugacy class of size $|Q|$. Thus $G_n^{(d)} \setminus Q$ consists of exactly $q - 2 = 2^d - 2$ conjugacy classes of $G_n^{(d)}$.
+
+\smallskip
+\noindent\emph{Step 2: Non-vanishing of irreducible characters on $Q$.}
+By Frobenius group character theory, every $\chi \in \Irr(G_n^{(d)})$ is either inflated from $G_n^{(d)}/Q \cong C_{q-1}$ (linear, $0$ zeros) or of the form $\chi = \Ind_Q^{G_n^{(d)}}(\psi \otimes \mu)$ for a nonprincipal $\psi \otimes \mu \in \Irr(A(d, \tau) \times \FF_q^n)$ (vanishing on all $q - 2$ classes of $G_n^{(d)} \setminus Q$). We show $\chi(x, v) \neq 0$ for every $(x, v) \in Q$.
+
+\emph{Case 1: $\psi$ is linear on $A(d, \tau)$.}
+Since $A(d, \tau)/A(d, \tau)' \cong \FF_q$ and $\FF_q^n$ are elementary abelian $2$-groups, both $\psi$ and $\mu$ take values in $\{\pm 1\}$. Thus
+\[
+  \chi(x, v) \;=\; \sum_{j=0}^{q-2} \psi(\sigma^j x)\,\mu(\sigma^j v)
+\]
+is a sum of $q - 1$ (odd) numbers in $\{\pm 1\}$, hence an odd integer and never~$0$.
+
+\emph{Case 2: $\psi$ is nonlinear on $A(d, \tau)$.}
+Then $\psi$ lies over a nontrivial central character $\lambda_u(0, b) = (-1)^{\Tr(ub)}$ ($u \in \FF_q^\times$, where $\Tr = \Tr_{\FF_q/\FF_2}$). The alternating commutator pairing $(a_1, a_2) \mapsto \Tr(u(a_1 a_2^2 + a_1^2 a_2)) = \Tr\!\big(a_2(u a_1^2 + u^{2^{d-1}} a_1^{2^{d-1}})\big)$ has radical $\{a \in \FF_q : u a^2 = u^{2^{d-1}} a^{2^{d-1}}\}$. Squaring both sides yields $u^2 a^4 = u a$, i.e., $a = 0$ or $a^3 = u^{-1}$. Since $d$ is odd, $\gcd(3, 2^d - 1) = 1$, so there is a unique nonzero root $a_u := u^{(2^d - 2)/3} \in \FF_q^\times$ (checking $a_u^3 = u^{2^d - 2} = u^{-1}$). Hence the character center $Z(\psi) = \{(a, b) : a \in \{0, a_u\}\}$ has index $q/2 = 2^{d-1}$ in $A(d, \tau)$, so $\psi(1) = 2^{(d-1)/2}$, $|\psi| = 2^{(d-1)/2}$ on $Z(\psi)$, and $\psi = 0$ outside $Z(\psi)$.
+\begin{itemize}[leftmargin=1.8em]
+  \item For $x = (0, b) \in Z(A(d, \tau))$: $\chi(x, v) = 2^{(d-1)/2} \sum_{j=0}^{q-2} \lambda_u(\sigma^j x)\,\mu(\sigma^j v) \in 2^{(d-1)/2}(2\ZZ + 1)$, never~$0$.
+  \item For $x = (a, b)$ with $a \neq 0$: $\sigma^j(x) \in Z(\psi)$ if and only if $\zeta^j a = a_u$, which holds for a unique $j_0 \in \{0, \dots, q - 2\}$; hence $|\chi(x, v)| = |\psi(\sigma^{j_0} x)\,\mu(\sigma^{j_0} v)| = 2^{(d-1)/2} \neq 0$.
+\end{itemize}
+
+Therefore every nonlinear $\chi \in \Irr(G_n^{(d)})$ vanishes on precisely the $q - 2 = 2^d - 2$ conjugacy classes of $G_n^{(d)} \setminus Q$, proving $m(G_n^{(d)}) = 2^d - 2$ for all $n \ge 0$. At $d = 3$, this gives $m(G_n^{(3)}) = 6$ with $|G_n^{(3)}| = 7 \cdot 2^{3n+6} \to \infty$, where $G_0^{(3)}$ is the order-$448$ group noted in~\cite[\S5]{BDS09}.
+\end{proof}
+
+\subsection{Disproof of the central-index bound via quadratic-form parity}\label{subsec:part2b}
+
+We first record the elementary evaluation of a nondegenerate quadratic character sum over $\FF_2^{2k}$, which we use here and again in Section~\ref{sec:frontier}: if $Q : V \to \FF_2$ is a quadratic form on $V \cong \FF_2^{2k}$ whose alternating polarization $B(x, y) := Q(x+y) + Q(x) + Q(y)$ is nondegenerate, and $L : V \to \FF_2$ is any linear functional, then squaring $W := \sum_{x \in V} (-1)^{Q(x) + L(x)}$ via $y = x + z$ gives
+\begin{equation}\label{eq:quad-sum}
+  W^2 \;=\; \sum_{z \in V} (-1)^{Q(z) + L(z)} \sum_{x \in V} (-1)^{B(x, z)} \;=\; |V| \;=\; 2^{2k}, \qquad\text{so}\qquad W \;=\; \pm 2^k,
+\end{equation}
+because the inner sum vanishes for every $z \neq 0$ by nondegeneracy of $B$.
+
+Now let $R := \ZZ_2[\zeta_{31}]$ be the unramified degree-$5$ extension of $\ZZ_2$ ($\zeta_{31}^{31} = 1$, $R/2R \cong \FF_{32}$, trace $\Tr = \Tr_{R/\ZZ_2}$). For every integer $n \ge 2$, set $A_n := R / 2^n R \cong (\ZZ/2^n\ZZ)^5$, let $C_{62} = \langle -1 \rangle \times \langle \zeta_{31} \rangle$ act on $A_n$ by ring multiplication, and define $H_n := A_n \rtimes C_{62}$.
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize]
+
+\begin{axis}[
+  name=axA,
+  width=6.9cm,
+  height=6.2cm,
+  xlabel={Family parameter $n$},
+  ylabel={$\log_2(\text{invariant})$},
+  title={\small\bfseries (a) Blow-up vs.\ constant invariants},
+  title style={yshift=2pt},
+  xmin=-0.3, xmax=7.3,
+  ymin=0, ymax=64,
+  xtick={0,1,2,3,4,5,6,7},
+  ytick={0,10,20,30,40,50,60},
+  grid=major,
+  grid style={draw=slateBorder!18},
+  legend style={
+    at={(0.03,0.97)}, anchor=north west,
+    font=\scriptsize,
+    fill=white, fill opacity=0.95,
+    draw=slateBorder!50,
+    inner sep=2.2pt,
+    row sep=0.5pt,
+    cells={anchor=west}
+  }
+]
+  \addplot[color=curveRed, line width=1.25pt, mark=square*, mark size=2.1pt]
+    coordinates {(2,10.954) (3,15.954) (4,20.954) (5,25.954) (6,30.954) (7,35.954)};
+  \addlegendentry{$|H_n : Z(\mathbf{F})|$ (Thm.\ 1.2(b))}
+
+  \addplot[color=curveBlue, line width=1.25pt, mark=*, mark size=2.1pt]
+    coordinates {(0,8.807) (1,11.807) (2,14.807) (3,17.807) (4,20.807) (5,23.807) (6,26.807) (7,29.807)};
+  \addlegendentry{$|G_n^{(3)}|$ (Thm.\ 1.2(a))}
+
+  \addplot[color=curveTeal, line width=1.2pt, dashed]
+    coordinates {(2,5.954) (7,5.954)};
+  \addlegendentry{$m(H_n) = |H_n : A_n| = 62$}
+
+  \addplot[color=curveAmber, line width=1.25pt, densely dotted]
+    coordinates {(0,2.585) (7,2.585)};
+  \addlegendentry{$m(G_n^{(3)}) = 6$}
+\end{axis}
+
+\begin{axis}[
+  name=axB,
+  at={($(axA.east)+(1.90cm,0)$)},
+  anchor=west,
+  width=6.8cm,
+  height=6.2cm,
+  ybar=3.5pt,
+  bar width=11pt,
+  ymin=0, ymax=17.5,
+  ylabel={Count among $31$ values $T_r$},
+  title={\small\bfseries (b) Trace parity in $H_n$},
+  title style={yshift=2pt},
+  symbolic x coords={c0, c2, a1, b3},
+  xtick=data,
+  xticklabels={{$0$\\$\text{mod } 4$}, {$2$\\$\text{mod } 4$}, {$\pm 1$\\$\text{mod } 8$}, {$\pm 3$\\$\text{mod } 8$}},
+  x tick label style={font=\scriptsize, align=center},
+  ytick={0,3,6,9,12,15},
+  grid=major,
+  ymajorgrids=true,
+  xmajorgrids=false,
+  grid style={draw=slateBorder!18},
+  enlarge x limits=0.22,
+  legend style={
+    at={(0.50,0.97)}, anchor=north,
+    font=\scriptsize,
+    fill=white, fill opacity=0.95,
+    draw=slateBorder!50,
+    inner sep=2.2pt,
+    cells={anchor=west}
+  },
+  nodes near coords,
+  nodes near coords style={font=\scriptsize\bfseries, yshift=1pt}
+]
+  \addplot[fill=newGreenFill!85, draw=newGreenLine, line width=0.85pt]
+    coordinates {(c0,5) (c2,10) (a1,5) (b3,11)};
+  \addlegendentry{$u = 1$ ($W=-4,\,C=10$)}
+
+  \addplot[fill=curveBlue!45, draw=curveBlue, postaction={pattern=north east lines, pattern color=curveBlue!85}, line width=0.85pt]
+    coordinates {(c0,9) (c2,6) (a1,11) (b3,5)};
+  \addlegendentry{$u = 1+2\zeta_{31}^3$ ($W=+4,\,C=6$)}
+\end{axis}
+
+\end{tikzpicture}
+}
+  \caption{Quantitative behavior of the two counterexample families in Theorem~\ref{thm:part2}. \textup{(a)} Exponential blow-up of $|G_n^{(3)}|$ and $|H_n : Z(\F(H_n))|$ on a $\log_2$ scale alongside the constant plotted invariants $m(G_n^{(3)}) = 6$ and $m(H_n) = |H_n : A_n| = 62$ (for $G_n^{(3)}$, $|G_n^{(3)} : A| = 56$ is likewise constant). \textup{(b)} Exact residue counts among the $31$ traces $T_r = \Tr(\zeta_{31}^r u)$ in $H_n$ for both quadratic-sum regimes ($W = -4$ at $u = 1$, and $W = +4$ at $u = 1 + 2\zeta_{31}^3$ where $\zeta_{31} \bmod 2$ satisfies $\zeta_{31}^5 + \zeta_{31}^2 + 1 = 0$): $C(u) \in \{6,10\} \equiv 2\pmod 4$ forces both $15 - C(u)$ and $A(u)$ to be odd, preventing cancellation in $\chi(a)$ for all $t' \ge 3$.}
+  \label{fig:counterexamples}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:part2}\textup{(b)}]
+\noindent\emph{Step 1: Structure of $\F(H_n)$ and $Z(\F(H_n))$.}
+Since $A_n \rtimes \langle -1 \rangle$ is a normal $2$-subgroup of prime index $31$ in $H_n$ and $\zeta_{31}$ acts nontrivially on $A_n$, we have $\F(H_n) = A_n \rtimes \langle -1 \rangle$. For $n \ge 2$, $[-1, a] = 2a \neq 0$ for $a \in A_n \setminus 2^{n-1} A_n$, so $\F(H_n)$ is nonabelian. An element $a \in A_n$ commutes with $-1$ if and only if $2a \equiv 0 \pmod{2^n}$, i.e., $a \in 2^{n-1} A_n$, while $-1$ does not centralize $A_n$. Thus $Z(\F(H_n)) = 2^{n-1} A_n \cong (\ZZ/2\ZZ)^5$ has constant order $32$, and $|H_n : Z(\F(H_n))| = 62 \cdot 2^{5n - 5} \to \infty$ as $n \to \infty$ (Figure~\ref{fig:counterexamples}(a)).
+
+\smallskip
+\noindent\emph{Step 2: Exact conjugacy class count in $H_n \setminus A_n$.}
+For every $1 \le r \le 30$, $\zeta_{31}^r \not\equiv 1 \pmod 2$, so both $\zeta_{31}^r - 1$ and $-\zeta_{31}^r - 1$ are units in $R$; hence $[A_n, \pm\zeta_{31}^r] = A_n$, yielding exactly one conjugacy class in each of the $60$ cosets $(\pm\zeta_{31}^r) A_n$. For $h = -1$, $[A_n, -1] = 2 A_n$ has index $32$ in $A_n$, so the coset $(-1) A_n$ consists of $32$ $A_n$-conjugacy classes; under $C_{31}$, these fuse into $1 + 31/31 = 2$ conjugacy classes of $H_n$. Hence $H_n \setminus A_n$ contains exactly $60 + 2 = 62$ conjugacy classes.
+
+\smallskip
+\noindent\emph{Step 3: Classification of $\Irr(H_n)$.}
+The $62$ linear characters of $H_n/A_n$ have $0$ zeros. If $\lambda \in \Irr(A_n)$ has order~$2$, then $I_{H_n}(\lambda) = A_n \rtimes \langle -1 \rangle$ (index $31$); its two induced characters of degree $31$ vanish on the $60$ classes outside $A_n \rtimes \langle -1 \rangle$, and on elements $a \in A_n$ and $(-1)a \in (-1)A_n$ take values $\pm \sum_{r=0}^{30} \lambda(\zeta_{31}^r a) \in 2\ZZ + 1$ (since $\lambda$ extends to $\tilde\lambda_\pm$ with $\tilde\lambda_\pm((-1)a) = \pm\lambda(a)$, odd and never~$0$).
+
+Now let $\lambda \in \Irr(A_n)$ have order $2^t$ ($2 \le t \le n$). Since $\pm\zeta_{31}^r - 1 \in R^\times$ ($1 \le r \le 30$) and $-1$ sends $\lambda \mapsto \lambda^{-1} \neq \lambda$, we have $I_{H_n}(\lambda) = A_n$. Thus $\chi := \Ind_{A_n}^{H_n}(\lambda)$ vanishes on all $62$ classes of $H_n \setminus A_n$. It remains to prove $\chi(a) \neq 0$ for every $a \in A_n$.
+
+\smallskip
+\noindent\emph{Step 4: Non-vanishing of $\chi$ on $A_n$ via quadratic-form parity.}
+Since $R/\ZZ_2$ is unramified, $(x, y) \mapsto \Tr(xy)$ is unimodular over $\ZZ_2$, so $\lambda(x) = \exp(2\pi i \Tr(bx)/2^t)$ for some $b \in R^\times$. If $ba \equiv 0 \pmod{2^t}$, then $\chi(a) = 62 \neq 0$. Otherwise, write $ba = 2^v u$ ($0 \le v \le t - 1$, $u \in R^\times$) and put $t' := t - v \in \{1, \dots, t\}$. By $C_{31}$-transitivity on $(R/2R)^\times = \FF_{32}^\times$, replace $u$ by $\zeta_{31}^s u = 1 + 2w$ ($w \in R$). Setting $T_r := \Tr(\zeta_{31}^r u) \in \ZZ_2$ ($0 \le r \le 30$), we obtain
+\[
+  \chi(a) \;=\; 2 \sum_{r=0}^{30} \cos\!\left(\frac{2\pi T_r}{2^{t'}}\right).
+\]
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{$t' = 1$:} $\chi(a) = 2 \sum_{r=0}^{30} (-1)^{T_r} \in 2(2\ZZ + 1) \neq 0$.
+  \item \emph{$t' = 2$:} $\tfrac{1}{2}\chi(a) = \sum_{r : 2 \mid T_r} (-1)^{T_r/2}$. Since $\Tr(x) = 0$ has $16$ solutions in $\FF_{32}$ (including $0$), the set $S_0 := \{r \in \{0, \dots, 30\} : 2 \mid T_r\}$ has odd cardinality $15$, so $\tfrac{1}{2}\chi(a) \in 2\ZZ + 1 \neq 0$.
+  \item \emph{$t' \ge 3$:} Let $V := \{x \in \FF_{32} : \Tr_{\FF_{32}/\FF_2}(x) = 0\} \cong \FF_2^4$. In $R$, $T_r(1) := \sum_{j=0}^4 \zeta_{31}^{2^j r}$ satisfies
+  \[
+    T_r(1)^2 \;=\; \sum_{j=0}^4 \zeta_{31}^{2^{j+1} r} + 2 \sum_{0 \le i < j < 5} \zeta_{31}^{(2^i + 2^j)r} \;=\; T_r(1) + 2\,e_2(\zeta_{31}^r),
+  \]
+  where $e_2$ is the second elementary symmetric polynomial in the Galois conjugates. Writing $\bar{w} := w \bmod 2 \in \FF_{32}$, whenever $x = \zeta_{31}^r \bmod 2 \in V \setminus \{0\}$, $T_r(1)$ is even (hence $T_r(1) - 1$ is odd), so $\tfrac{1}{2}T_r(1) \equiv Q(x) \pmod 2$ where $Q(x) := e_2(x) \bmod 2$ on $V$. Consequently,
+  \[
+    T_r \;=\; \Tr(\zeta_{31}^r(1 + 2w)) \;\equiv\; 2\big(Q(x) + \Tr_{\FF_{32}/\FF_2}(\bar{w}x)\big) \pmod 4.
+  \]
+  On $V$, $Q$ is a quadratic form whose alternating polarization is
+  \[
+    B(x, y) \;=\; Q(x + y) + Q(x) + Q(y) \;=\; \Tr_{\FF_{32}/\FF_2}(x)\Tr_{\FF_{32}/\FF_2}(y) + \Tr_{\FF_{32}/\FF_2}(xy) \;=\; \Tr_{\FF_{32}/\FF_2}(xy).
+  \]
+  Since $5$ is odd, $\Tr_{\FF_{32}/\FF_2}(1) = 1$, so $1 \notin V$ and $\rad(B) = (\FF_2 \cdot 1) \cap V = \{0\}$: $Q$ is nondegenerate on $V \cong \FF_2^4$. By~\eqref{eq:quad-sum} at $k = 2$, every $\bar{w} \in \FF_{32}$ satisfies $W := \sum_{x \in V} (-1)^{Q(x) + \Tr_{\FF_{32}/\FF_2}(\bar{w}x)} = \pm 4$. Since $x = 0$ satisfies $Q(0) + \Tr_{\FF_{32}/\FF_2}(0) = 0$, it follows that
+  \[
+    C(u) \;:=\; \#\{r \in S_0 : T_r \equiv 2 \pmod 4\} \;=\; \frac{16 - W}{2} \;\in\; \{6, 10\},
+  \]
+  so $C(u) \equiv 2 \pmod 4$ unconditionally (Figure~\ref{fig:counterexamples}(b)). In particular, $\#\{r \in S_0 : 4 \mid T_r\} = 15 - C(u) \in \{5, 9\}$ is odd.
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{Subcase $t' = 3$:} $\tfrac{1}{2}\chi(a) = (\#\{T_r \equiv 0 \bmod 8\} - \#\{T_r \equiv 4 \bmod 8\}) + \tfrac{\sqrt{2}}{2}(\#\{T_r \equiv \pm 1 \bmod 8\} - \#\{T_r \equiv \pm 3 \bmod 8\})$. Because $\{1, \sqrt{2}\}$ is $\QQ$-linearly independent and the rational part has the same parity as $\#\{4 \mid T_r\} = 15 - C(u)$ (odd), we have $\chi(a) \neq 0$.
+    \item \emph{Subcase $t' \ge 4$:} Let $\phi \in \mathrm{Gal}(\mathrm{Frac}(R)/\QQ_2)$ be the Frobenius lift ($\phi(\zeta_{31}) = \zeta_{31}^2$), so $T_r = \sum_{i=0}^4 \phi^i(u)\,\zeta_{31}^{2^i r}$. Since $2 \le 2^i + 2^j \le 32$ and $2^i + 2^j \neq 31$ for all $0 \le i, j \le 4$, we have $\sum_{r=0}^{30} \zeta_{31}^{(2^i + 2^j)r} = 0$, whence $\sum_{r=0}^{30} T_r^2 = 0$ in $\ZZ_2$. Set $A(u) := \#\{r : T_r \equiv \pm 1 \pmod 8\}$ and $B(u) := \#\{r : T_r \equiv \pm 3 \pmod 8\}$, so $A(u) + B(u) = 31 - 15 = 16$. Reducing $\sum_{r=0}^{30} T_r^2 = 0$ modulo $16$ gives
+    \[
+      0 \;\equiv\; A(u)\cdot 1 + B(u)\cdot 9 + C(u)\cdot 4 \;=\; 16 + 8 B(u) + 4 C(u) \;\equiv\; 8 B(u) + 8 \pmod{16},
+    \]
+    forcing both $B(u)$ and $A(u) = 16 - B(u)$ to be \emph{odd}.
+
+    In the real cyclotomic field $\QQ(\cos(2\pi/2^{t'}))$, the elements $\{\cos(2\pi k/2^{t'}) : 0 \le k < 2^{t'-2}\}$ form a $\QQ$-basis, with $\cos(2\pi(k + 2^{t'-1})/2^{t'}) = -\cos(2\pi k/2^{t'})$ and $\cos(2\pi(-k)/2^{t'}) = \cos(2\pi k/2^{t'})$. Putting $N_k := \#\{r : T_r \equiv \pm k \pmod{2^{t'}}\}$, the vanishing $\chi(a) = 0$ requires $N_k = N_{k + 2^{t'-1}}$ for every $k \in \{1, \dots, 2^{t'-2} - 1\}$. Because $t' \ge 4$, we have $8 \mid 2^{t'-1}$, so as $k$ runs over $\{1 \le k < 2^{t'-2} : k \equiv \pm 1 \pmod 8\}$, the four-element residue sets $\{k, -k, k + 2^{t'-1}, -(k + 2^{t'-1})\} \pmod{2^{t'}}$ partition $\{x \bmod 2^{t'} : x \equiv \pm 1 \pmod 8\}$. Therefore
+    \[
+      A(u) \;=\; \sum_{\substack{1 \le k < 2^{t'-2} \\ k \equiv \pm 1 \pmod 8}} \big(N_k + N_{k + 2^{t'-1}}\big) \;=\; 2 \sum_{\substack{1 \le k < 2^{t'-2} \\ k \equiv \pm 1 \pmod 8}} N_k \;\in\; 2\ZZ,
+    \]
+    contradicting that $A(u)$ is odd.
+  \end{itemize}
+\end{itemize}
+Hence every character of degree $62$ vanishes on precisely the $62$ classes of $H_n \setminus A_n$, proving $m(H_n) = 62$ for all $n \ge 2$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:frontier}: bounded derived length and skew-power-series families}\label{sec:frontier}
+
+\subsection{Normal-abelian index bound at bounded derived length}\label{subsec:frontier-a}
+
+\begin{proof}[Proof of Theorem~\ref{thm:frontier}\textup{(a)}]
+Let $G$ be a finite group with $m(G) = m$ and $\dl(\F(G)) \le d$. By Theorem~\ref{thm:part1}, $|G : \F(G)| \le f_1(m) =: B$. If $d = 0$, then $\F(G) = 1$, so $A := 1 \triangleleft G$ satisfies $|G : A| = |G| \le B =: f_2(m, 0)$.
+
+Assume $d \ge 1$ and write $\F(G) = \prod_{p} O_p(G)$. For each prime $p$ with $O_p(G)$ nonabelian, applying Lemma~\ref{lem:prime-bound} to $O_p(G) \triangleleft G / O_{p'}(\F(G))$ (index $\le B$, zero bound $\le m$ by equation~\eqref{eq:quotient-mono}) yields $p \le \max(2B, 2Bm) =: p_{\max}(m)$, so at most $p_{\max}(m)$ nonabelian Sylow subgroups occur in $\F(G)$. Applying Lemma~\ref{lem:bdl}(2) to $O_p(G) \triangleleft G / O_{p'}(\F(G))$ gives $b(O_p(G)) \le F_d(B, m)$. By~\ref{inp:IP} and taking the $G$-core inside $G/O_{p'}(\F(G))$, $O_p(G)$ contains a $G$-normal abelian subgroup $A_p \triangleleft G$ of index
+\[
+  |O_p(G) : A_p| \;\le\; \big(B\,\Phi_{\mathrm{IP}}(F_d(B, m))\big)!.
+\]
+Setting $A_p := O_p(G)$ whenever $O_p(G)$ is abelian and $A := \prod_p A_p \triangleleft G$ produces a normal abelian subgroup $A \triangleleft G$ ($A \le \F(G)$) of index
+\[
+  |G : A| \;\le\; B \cdot \Big(\big(B\,\Phi_{\mathrm{IP}}(F_d(B, m))\big)!\Big)^{p_{\max}(m)} \;=:\; f_2(m, d). \qedhere
+\]
+\end{proof}
+
+\subsection{Skew-power-series Frobenius families}\label{subsec:frontier-b}
+
+For any odd prime $d \ge 3$, recall the skew-power-series $2$-group $Q = \mathcal{F}_{d-1}(\FF_{2^d}) := \{1 + \sum_{k=1}^{d-1} a_k F^k \in \FF_{2^d}[F]/(F^d) : a_k \in \FF_{2^d}\}$ with $F a = a^2 F$, equipped with its normal congruence filtration $K_t := 1 + F^t \FF_{2^d}[F]/(F^d)$ ($1 \le t < d$) and $K_t := 1$ ($t \ge d$), so $K_1 = Q$ and $K_d = 1$. The group $C_{2^d - 1} = \langle \zeta \rangle = \FF_{2^d}^\times$ acts on $Q$ by conjugation (sending $a_k F^k \mapsto \zeta^{2^k - 1} a_k F^k$ after replacing $\zeta$ by $\zeta^{-1}$). For $d = 5$, direct evaluation shows $K_t = \gamma_t(Q)$ for $1 \le t \le 4$ (Figure~\ref{fig:frontier}(a)).
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize]
+
+\begin{axis}[
+  name=ax4A,
+  width=6.9cm,
+  height=6.0cm,
+  xbar,
+  bar width=15pt,
+  xmin=0, xmax=108,
+  xlabel={Share of Parseval total $\sum |\theta|^2 = |Q| = 2^{20}$ (\%)},
+  title={\small\bfseries (a) Layers of $Q = \mathcal{F}_4(\mathbb{F}_{32})$ ($\theta(1)=64$)},
+  title style={yshift=2pt},
+  symbolic y coords={$K_4 = Q''$, $K_3 \setminus K_4$, $K_2 \setminus K_3$, $K_1 \setminus K_2$},
+  ytick=data,
+  yticklabel style={font=\scriptsize},
+  xtick={0,25,50,75,100},
+  xticklabels={0\%, 25\%, 50\%, 75\%, 100\%},
+  grid=major,
+  xmajorgrids=true,
+  ymajorgrids=false,
+  grid style={draw=slateBorder!18},
+  enlarge y limits=0.22
+]
+  \addplot[
+    fill=newGreenFill!85,
+    draw=newGreenLine,
+    postaction={pattern=north east lines, pattern color=newGreenHatch!60},
+    line width=0.85pt
+  ] coordinates {
+    (12.5,{$K_4 = Q''$})
+    (12.5,{$K_3 \setminus K_4$})
+    (25.0,{$K_2 \setminus K_3$})
+    (50.0,{$K_1 \setminus K_2$})
+  };
+
+  \node[anchor=west, font=\scriptsize] at (axis cs:14.5,{$K_4 = Q''$}) {$|\theta|=64$ ($32$ elts)};
+  \node[anchor=west, font=\scriptsize] at (axis cs:14.5,{$K_3 \setminus K_4$}) {$|\theta|=64$ ($32$ elts)};
+  \node[anchor=west, font=\scriptsize] at (axis cs:27.0,{$K_2 \setminus K_3$}) {$|\theta|=16$ ($1{,}024$ elts)};
+  \node[anchor=west, font=\scriptsize] at (axis cs:52.0,{$K_1 \setminus K_2$}) {$|\theta|=4$ ($32{,}768$ elts)};
+\end{axis}
+
+\begin{axis}[
+  name=ax4B,
+  at={($(ax4A.east)+(1.75cm,0)$)},
+  anchor=west,
+  width=6.9cm,
+  height=6.0cm,
+  xlabel={$\log_2(B + 1)$},
+  ylabel={Derived length $\mathrm{dl}(\mathbf{F}(G))$},
+  title={\small\bfseries (b) Lower bound $D_0(2^d - 1) \ge \lceil\log_2 d\rceil$},
+  title style={yshift=2pt},
+  xmin=0, xmax=33.5,
+  ymin=0.5, ymax=7.2,
+  xtick={3,5,7,11,17,23,31},
+  xticklabels={3,5,7,11,17,23,31},
+  xticklabel style={font=\scriptsize},
+  ytick={1,2,3,4,5,6},
+  grid=major,
+  grid style={draw=slateBorder!18},
+  legend style={
+    at={(0.03,0.97)}, anchor=north west,
+    font=\scriptsize,
+    fill=white, fill opacity=0.95,
+    draw=slateBorder!50,
+    inner sep=2.2pt,
+    cells={anchor=west}
+  }
+]
+  \addplot[domain=1.5:32.5, samples=80, color=slateBorder!70, dashed, line width=0.9pt]
+    {ln(x)/ln(2)};
+  \addlegendentry{$\log_2\log_2(B+1)$}
+
+  \addplot[color=curveBlue, line width=1.25pt, mark=*, mark size=2.3pt]
+    coordinates {(3,2) (5,3) (7,3) (11,4) (13,4) (17,5) (19,5) (23,5) (29,5) (31,5)};
+  \addlegendentry{$\mathcal{F}_{d-1}(\mathbb{F}_{2^d})\rtimes C_{2^d-1}$}
+
+  \addplot[only marks, mark=square*, mark size=3.3pt, color=curveRed]
+    coordinates {(5,3)};
+  \node[anchor=north west, font=\scriptsize\bfseries, text=curveRed, fill=white, fill opacity=0.90, text opacity=1.0, inner sep=1.5pt]
+    at (axis cs:6.4,2.85)
+    {$d=5$: $\mathcal{F}_4(\mathbb{F}_{32})$, $m=30$};
+
+  \addplot[only marks, mark=diamond*, mark size=3.3pt, color=newGreenLine]
+    coordinates {(2.322,1)};
+  \node[anchor=west, font=\scriptsize, text=newGreenLine, fill=white, fill opacity=0.90, text opacity=1.0, inner sep=1.5pt]
+    at (axis cs:3.6,1.0)
+    {$B \le 4 \Rightarrow D_0(B) = 1$};
+\end{axis}
+
+\end{tikzpicture}
+}
+  \caption{The skew-power-series frontier of Theorem~\ref{thm:frontier}(b). \textup{(a)} Parseval distribution across the four congruence layers $K_t = \gamma_t(Q)$ of $Q = \mathcal{F}_4(\FF_{32})$ for a top-level character $\theta \in \Irr(Q)$ of degree $64 > 31$: every nonzero layer supports a single $C_{31}$-active coordinate, making $\Ind_Q^G(\theta)$ zero-free on $Q$. \textup{(b)} Derived length $\dl(\mathcal{F}_{d-1}(\FF_{2^d})) = \lceil \log_2 d \rceil$ along odd primes $d = \log_2(B + 1)$, yielding $D_0(2^d - 1) \ge \lceil \log_2 \log_2(B + 1) \rceil$ alongside the abelian threshold $B \le 4 \Rightarrow D_0(B) = 1$ (Section~\ref{sec:discussion}).}
+  \label{fig:frontier}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:frontier}\textup{(b)}]
+\noindent\textbf{Part (i): Direct, self-contained verification at $d = 5$ ($G = \mathcal{F}_4(\FF_{32}) \rtimes C_{31}$, \cite[Example~1]{BDS09}).}
+Set $Q := \mathcal{F}_4(\FF_{32})$ (order $32^4 = 2^{20} = 1{,}048{,}576$), written in coordinates $(x, y, z, w) \in \FF_{32}^4$ with exact multiplication
+\begin{align*}
+  (x_1, y_1, z_1, w_1)&(x_2, y_2, z_2, w_2) \\
+  &= \big(x_1 + x_2,\; y_1 + y_2 + x_1 x_2^2,\\
+  &\qquad z_1 + z_2 + x_1 y_2^2 + y_1 x_2^4,\; w_1 + w_2 + x_1 z_2^2 + y_1 y_2^4 + z_1 x_2^8\big)
+\end{align*}
+and fixed-point-free $C_{31}$-action $\zeta \cdot (x, y, z, w) = (\zeta x, \zeta^3 y, \zeta^7 z, \zeta^{15} w)$, giving a Frobenius group $G := Q \rtimes C_{31}$ of order $31 \cdot 2^{20}$ with $30$ conjugacy classes in $G \setminus Q$.
+
+Direct commutator evaluation gives $K_2 = \gamma_2(Q) = \{(0,y,z,w)\}$ (which is nonabelian because $[(0,y_1,0,0),\, (0,y_2,0,0)] = (0,0,0, y_1 y_2^4 + y_1^4 y_2)$), $K_3 = \gamma_3(Q) = \{(0,0,z,w)\}$ (abelian), and $K_4 = \gamma_4(Q) = Q'' = Z(Q) = \{(0,0,0,w)\} \neq 1$. Hence $Q = \F(G)$ has nilpotency class $4$ and derived length $3$.
+
+Characters of $Q$ trivial on $\gamma_3(Q)$ inflate from $A(5,\tau)$ and are handled by Theorem~\ref{thm:part2}(a). We treat the remaining two levels in turn, writing $\Tr := \Tr_{\FF_{32}/\FF_2}$.
+
+\smallskip
+\noindent\emph{Level 3 characters (trivial on $\gamma_4(Q)$, nontrivial on $\gamma_3(Q)$).}
+These inflate from $\overline{Q} := Q/\gamma_4(Q)$ (order $32^3 = 32{,}768$, class $3$, $\dl = 2$). Fix a nontrivial central character $\nu_c(0,0,z) = (-1)^{\Tr(cz)}$ ($c \in \FF_{32}^\times$; normalize $c = 1$ by $C_{31}$-transitivity) and an extension $\mu_3(0,y,z) = (-1)^{\Tr(by + z)} \in \Irr(\gamma_2(\overline{Q}) \mid \nu_1)$ ($b \in \FF_{32}$). Conjugating $(0,y,z)$ by $(x,0,0)$ shifts $z$ by $x y^2 + y x^4$; hence $(x,0,0) \in I_{\overline{Q}}(\mu_3)$ if and only if $\Tr(y(x^4 + x^{16})) = 0$ for all $y \in \FF_{32}$, i.e., $x \in \{0, 1\}$. Thus $H_3 := I_{\overline{Q}}(\mu_3) = \{(x,y,z) : x \in \{0,1\}\}$ has index $16$ in $\overline{Q}$. Since $|H_3 : \gamma_2(\overline{Q})| = 2$ is cyclic, $\mu_3$ extends to two linear characters $\tilde\mu_{3,\pm} \in \Irr(H_3)$, whose inductions $\theta_3 = \Ind_{H_3}^{\overline{Q}}(\tilde\mu_{3,\pm})$ have degree $16$ and (by Clifford correspondence across $c \in \FF_{32}^\times$, $b \in \FF_{32}$) exhaust all $124$ irreducibles of $\overline{Q}$ nontrivial on $\gamma_3(\overline{Q})$. Direct evaluation shows:
+\begin{itemize}[leftmargin=1.8em]
+  \item $|\theta_3(0,0,z)| = 16$ ($32$ elements, Parseval contribution $8{,}192$);
+  \item for $y \neq 0$, conjugating $(0,y,z)$ by $(a,0,0)$ ($a \in \FF_{32}/\{0,1\}$) multiplies $\mu_3(0,y,z)$ by $(-1)^{\Tr(a(y^2 + y^8))}$ (since $\Tr(y a^4) = \Tr((y a^4)^8) = \Tr(a y^8)$); this linear character on $\FF_{32}/\{0,1\}$ is trivial if and only if $y^2 + y^8 = 0$, i.e., $y = 1$, so $|\theta_3(0,y,z)| = 16$ for $y = 1$ ($32$ elements, Parseval $8{,}192$) and $\theta_3(0,y,z) = 0$ for $y \notin \{0, 1\}$;
+  \item on $x = 1$, conjugating $(1,y,z)$ by $(a,0,0)$ ($a \in \FF_{32}/\{0,1\} \cong \FF_2^4$) yields
+  \[
+    (a,0,0)(1,y,z)(a,a^3,a^7) \;=\; \big(1,\; y + a + a^2,\; z + a^6 + a^5 + a y^2 + y a^4\big).
+  \]
+  Factoring $(1,y',z') = (1,0,0)(0,y',z' + (y')^2)$ inside $H_3$ adds $(y')^2 = y^2 + a^2 + a^4$ to the $z$-coordinate; since $\Tr(a^2 + a^4) = 0$, the quadratic part of the phase in $a$ is $Q_1(a) = \Tr(a^6 + a^5) = \Tr(a^5 + a^3)$ (using $\Tr(a^6) = \Tr(a^3)$), whose polarization is $B_1(a_1, a_2) = \Tr\!\big(a_2(a_1 + \Tr(a_1))\big)$ with exact radical $\{0, 1\}$. By~\eqref{eq:quad-sum} on $\FF_2^4$, $|\theta_3(1,y,z)| = 4$ on all $1{,}024$ elements (Parseval $16{,}384$; total $8{,}192 + 8{,}192 + 16{,}384 = 32{,}768 = |\overline{Q}|$).
+\end{itemize}
+Thus $\Ind_{\overline{Q}}^{\overline{Q}\rtimes C_{31}}(\theta_3)$ is zero-free on $\overline{Q}$.
+
+\smallskip
+\noindent\emph{Level 4 characters (nontrivial on $\gamma_4(Q)$).}
+Fix a nontrivial $\lambda_c(0,0,0,w) = (-1)^{\Tr(cw)}$ ($c \in \FF_{32}^\times$; normalize $c = 1$ by $C_{31}$-transitivity) and an extension $\mu(0,0,z,w) = (-1)^{\Tr(ez + w)} \in \Irr(\gamma_3(Q) \mid \lambda_1)$ ($e \in \FF_{32}$).
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item From $[(x,0,0,0), (0,0,z,w)] = (0,0,0, x z^2 + z x^8)$, we have $H := I_Q(\mu) = \{(x,y,z,w) : x \in \{0,1\}\} \triangleleft Q$ of index $16$. On $\gamma_2(Q)/\ker(\lambda_1)$, the alternating form $\Tr(y_1 y_2^4 + y_1^4 y_2) = \Tr(y_2(y_1^8 + y_1^4))$ has radical $\{0, 1\}$, so $\mu$ lies under two irreducibles $\psi \in \Irr(\gamma_2(Q) \mid \mu)$ of degree $4$, supported on $y \in \{0, 1\}$. Because $(0,1,z,w)(1,0,0,0)$ and $(1,0,0,0)(0,1,z,w)$ differ by $(0,0,0, z + z^2) \in \ker(\lambda_1)$, the element $(1,0,0,0)$ centralizes $\gamma_2(Q)/\ker(\lambda_1)$ on the support of $\psi$ and therefore fixes $\psi$. Since $|H : \gamma_2(Q)| = 2$ is cyclic, $\psi$ extends to two degree-$4$ characters $\tilde\psi_\pm \in \Irr(H)$, and by Clifford correspondence the induced characters $\theta := \Ind_H^Q(\tilde\psi_\pm) \in \Irr(Q)$ of degree $\theta(1) = 64 > 31$ exhaust all $248$ irreducibles of $Q$ nontrivial on $\gamma_4(Q)$ (degree check: $32 \cdot 1^2 + 62 \cdot 4^2 + 124 \cdot 16^2 + 248 \cdot 64^2 = 1{,}048{,}576 = |Q|$).
+
+  \item Exact moduli of $\theta$ on all four layers (Figure~\ref{fig:frontier}(a)):
+  \begin{itemize}[leftmargin=1.6em]
+    \item $|\theta(0,0,0,w)| = 64$ ($32$ elements, Parseval $131{,}072$);
+    \item for $z \neq 0$, conjugating $(0,0,z,w)$ by $(a,0,0,0)$ ($a \in \FF_{32}/\{0,1\}$) multiplies $\mu(0,0,z,w)$ by $(-1)^{\Tr(a(z^2 + z^4))}$; this linear character on $\FF_{32}/\{0,1\}$ is trivial if and only if $z^2 + z^4 = 0$, i.e., $z = 1$, so $|\theta(0,0,z,w)| = 64$ for $z = 1$ ($32$ elements, Parseval $131{,}072$) and $\theta(0,0,z,w) = 0$ for $z \notin \{0, 1\}$;
+    \item for $y \neq 0$, $\theta(0,y,z,w) = 0$ unless $y = 1$ (since $\psi$ is supported on $y \in \{0,1\}$). On $(0,1,z,w)$, conjugating by $(a,0,0,0)$ ($a \in \FF_{32}/\{0,1\} \cong \FF_2^4$) yields
+    \[
+      (a,0,0,0)(0,1,z,w)(a,a^3,a^7,a^{15}) \;=\; \big(0, 1, z + a + a^4, w + a^9 + a^{12} + \text{linear in } a\big).
+    \]
+    Since $(0,1,z',w') = (0,1,0,0)(0,0,z',w')$ introduces no cross-term in $w$, evaluating $\psi$ gives quadratic phase $Q_2(a) = \Tr(a^9 + a^{12}) = \Tr(a^9 + a^3)$ with polarization $B_2(a_1, a_2) = \Tr\!\big(a_2(a_1 + \Tr(a_1))\big)$ and exact radical $\{0, 1\}$. By~\eqref{eq:quad-sum} on $\FF_2^4$, $|\theta(0,1,z,w)| = 4 \cdot 4 = 16$ on all $1{,}024$ elements (Parseval $262{,}144$);
+    \item on $x = 1$: inside $H$, $\tilde\psi|_{\gamma_3(Q)} = 4\mu$ is scalar. Conjugating $(1,y,z,w)$ by $(0,b,0,0) \in \gamma_2(Q)$ multiplies on the right by $(0,0,\Delta z,\Delta w) \in \gamma_3(Q)$ (after right-factoring $(1,y,z,w)(0,0,\Delta z,\Delta w)$) with $\Delta z = b^2 + b$ and $\Delta w = y b^4 + b y^4 + b^4 + b^2$, yielding the scalar commutator factor
+    \[
+      \mu(0,0,\Delta z,\Delta w) \;=\; (-1)^{\Tr(e(b^2+b) + y b^4 + b y^4 + b^4 + b^2)} \;=\; (-1)^{\Tr(b(e^{16} + e + y^8 + y^4))}.
+    \]
+    Hence $\tilde\psi(1,y,z,w) = 0$ unless $y^8 + y^4 = e^{16} + e$, which has exactly two solutions $\{y_e, y_e + 1\} \subset \FF_{32}$ (since $y \mapsto y^8 + y^4$ has kernel $\FF_2$ and image $\ker(\Tr) \ni e^{16} + e$). Because $|\tilde\psi| \le 4$ on $H$ and orthogonality on $H \setminus \gamma_2(Q)$ requires $\sum |\tilde\psi(1,y,z,w)|^2 = \tfrac{1}{2}|H| = 32{,}768 = 2{,}048 \cdot 4^2$, we have $|\tilde\psi(1,y,z,w)| = 4$ on all $2{,}048$ elements with $y \in \{y_e, y_e + 1\}$. Conjugating $(1,y,z,w)$ by $(a,0,0,0) \in Q/H$ shifts $y \mapsto y + a^2 + a$, which sweeps $y + \ker(\Tr)$ bijectively. Since $\Tr(1) = 1$, $y_e$ and $y_e + 1$ lie in opposite trace cosets; hence for every $(y,z,w) \in \FF_{32}^3$ there is a unique $a \in \FF_{32}/\{0,1\}$ landing in $\{y_e, y_e + 1\}$, giving $|\theta(1,y,z,w)| = 4 \neq 0$ on all $32{,}768$ elements (Parseval $524{,}288$; grand total $131{,}072 + 131{,}072 + 262{,}144 + 524{,}288 = 1{,}048{,}576 = |Q|$).
+  \end{itemize}
+
+  \item As $g = \zeta^j$ varies over $C_{31}$, the unique active coordinates partition each nonzero layer $x \neq 0$, $y \neq 0$, $z \neq 0$ bijectively, while on $\gamma_4(Q)$ the sum lies in $64(2\ZZ + 1) \neq 0$. Thus $\chi = \Ind_Q^G(\theta)$ has no zeros on $Q$, giving $m(G) = 30$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Part (ii): Odd-prime subsequence $d \ge 3$ via~\cite[\S\S3--4]{HO97}.}
+Let $d \ge 3$ be any odd prime, put $Q := \mathcal{F}_{d-1}(\FF_{2^d})$ and $G := Q \rtimes C_{2^d - 1}$, and let $H := 1 + F\,\FF_2[F]/(F^d) \le Q$ be the binary-coordinate subgroup. Because $d$ is prime, $\gcd(2^k - 1, 2^d - 1) = 2^{\gcd(k,d)} - 1 = 1$ for every $1 \le k \le d - 1$, so $C_{2^d - 1}$ acts regularly on each nonzero graded layer $K_k/K_{k+1} \setminus \{1\}$, making $G$ a Frobenius group with $2^d - 2$ conjugacy classes in $G \setminus Q$.
+
+\smallskip
+\noindent\emph{Zero-freeness on $Q$ \textup{(}$m(G) = 2^d - 2$\textup{)}.}
+Say that a nonprincipal character $\theta \in \Irr(Q)$ has \emph{level $k$} ($1 \le k \le d - 1$) if $K_{k+1} \le \ker(\theta)$ and $K_k \not\le \ker(\theta)$. Every nonlinear $\chi \in \Irr(G)$ is induced from a nonprincipal $\theta \in \Irr(Q)$ and vanishes on all $2^d - 2$ classes of $G \setminus Q$. If $k = 1$, then $\theta$ is linear, factors through $Q/K_2 \cong \FF_{2^d}$, and takes values in $\{\pm 1\}$, so $(\Ind_Q^G \theta)(g)$ is an odd sum of $2^d - 1$ signs $\pm 1$, never~$0$ on $Q$.
+
+For $2 \le k \le d - 1$, we apply the skew-power-series character theory of Hanaki and Okuyama~\cite[\S\S3--4]{HO97} with base field $\FF_2$, extension degree $d$, and length $l = d - 1 < d$ (noting $\gcd(d, 2) = 1$). Specifically:
+(a) \cite[Theorem~4.1]{HO97} shows that every element $g \in K_i \setminus K_{i+1}$ ($1 \le i \le d - 1$) is $Q$-conjugate to the $C_{2^d - 1}$-conjugate $u^c$ of some $u \in H \cap (K_i \setminus K_{i+1})$ by some $c \in C_{2^d - 1}$;
+(b) \cite[Theorem~4.8]{HO97} shows that every $C_{2^d - 1}$-orbit of level-$k$ characters of $Q$ contains a \emph{normalized} representative $\theta$ (with support aligned to $H K_k$); and
+(c) \cite[Proposition~4.7]{HO97} shows that for such a normalized $\theta$, an element $x \in Q$ satisfies $\theta(x) \neq 0$ if and only if $x$ is $Q$-conjugate into $H K_k$.
+
+Replacing $\theta$ by its normalized $C_{2^d - 1}$-conjugate (which leaves $\Ind_Q^G \theta$ unchanged), fix any $g \in Q$:
+\begin{itemize}[leftmargin=1.8em]
+  \item If $g \in K_i \setminus K_{i+1}$ with $1 \le i < k$: by~(a), $g$ is $Q$-conjugate to $u^c$ for some $c \in C_{2^d - 1}$ and $u \in H \cap (K_i \setminus K_{i+1})$, and~(c) gives $\theta(u) \neq 0$. Moreover, $Q$-conjugation preserves the leading coefficient in $K_i/K_{i+1}$ and $K_k$ contributes $0$ at depth $i < k$, so by~(c) a $C_{2^d - 1}$-conjugate $g^{c'}$ lies in $\supp(\theta)$ if and only if its leading coefficient in $K_i/K_{i+1}$ equals $1$. Since $C_{2^d - 1}$ acts regularly on the nonzero coefficients at depth $i$, precisely one translate $\theta^{c'}$ is nonzero at $g$, so $(\Ind_Q^G \theta)(g) \neq 0$.
+  \item If $g \in K_k \setminus K_{k+1}$: since $K_k/K_{k+1} \le Z(Q/K_{k+1})$ has exponent $2$, every $C_{2^d - 1}$-translate evaluates at $g$ to $\pm\theta(1)$, so $(\Ind_Q^G \theta)(g) \in \theta(1)(2\ZZ + 1) \neq 0$.
+  \item If $g \in K_{k+1}$: $g \in \ker(\theta)$, so $(\Ind_Q^G \theta)(g) = (2^d - 1)\theta(1) \neq 0$.
+\end{itemize}
+Hence every nonlinear $\chi \in \Irr(G)$ vanishes on precisely the $2^d - 2$ classes of $G \setminus Q$, proving $m(G) = 2^d - 2$ for every odd prime $d$ (including when $2^d - 1$ is composite).
+
+\smallskip
+\noindent\emph{Exact derived length \textup{(}$\dl(Q) = \lceil \log_2 d \rceil$\textup{)}.}
+Multiplication in $\FF_{2^d}[F]/(F^d)$ immediately gives $[K_t, K_t] \le K_{2t}$ for all $t \ge 1$. Conversely, fix any $j$ with $2t \le j < d$. Commuting $1 + a F^t \in K_t$ with $1 + F^{j-t} \in K_t$ (valid since $j - t \ge t$) yields
+\[
+  \big[1 + a F^t,\; 1 + F^{j-t}\big] \;\equiv\; 1 + \big(a + a^{2^{j-t}}\big) F^j \pmod{F^{j+1}}.
+\]
+Because $d$ is prime and $1 \le j - t < d$, the fixed field of $a \mapsto a^{2^{j-t}}$ in $\FF_{2^d}$ is $\FF_2 \subsetneq \FF_{2^d}$; choosing $a \in \FF_{2^d} \setminus \FF_2$ yields a nonzero leading coefficient at degree $j$. Conjugating by $C_{2^d - 1}$ (which acts transitively on $\FF_{2^d}^\times$ at weight $2^j - 1$) produces every nonzero leading coefficient in $K_j/K_{j+1}$. Since $[K_t, K_t] \cap K_j$ surjects onto $K_j/K_{j+1}$ for every $2t \le j < d$ (with $[K_t, K_t] \le K_{2t}$) and $K_d = 1$, descending induction on $j$ from $d - 1$ down to $2t$ gives $K_{2t} \le [K_t, K_t]$. Thus $[K_t, K_t] = K_{2t}$, so by induction $Q^{(r)} = K_{2^r}$ for all $r \ge 0$, whence $\dl(Q) = \lceil \log_2 d \rceil$ (Figure~\ref{fig:frontier}(b)). Note also that for any $g = 1 + a_t F^t + \cdots \in K_t \setminus K_{t+1}$ with $1 \le t \le d - 2$, commuting $g$ with $1 + b F \in K_1$ gives leading commutator coefficient $a_t b^{2^t} + a_t^2 b$ at degree $t + 1$, a nonzero polynomial in $b$ of degree $2^t < 2^d$; hence $Z(Q) = K_{d-1} \cong \FF_{2^d}$ has order $2^d$ and $|G : Z(Q)| = (2^d - 1)\,2^{d(d-2)}$ (Table~\ref{tab:families}).
+\end{proof}
+
+\section{Discussion and open questions}\label{sec:discussion}
+
+Theorems~\ref{thm:part1} and~\ref{thm:part2} redraw the landscape of character-table zero bounds. Above the Fitting subgroup, $m(G)$ exerts complete control: $|G : \F(G)| \le f_1(m(G))$ holds for every finite group, breaking past the large-orbit $\F_8(G)$ barrier of~\cite{Yan09,M21} and settling both Part~I of Moret\'o's (2021) conjecture and the Fitting-index half of Moret\'o--Sangroniz~\cite[Conjecture~F]{MS04}. Below the Fitting subgroup, however, Landau-type finiteness fails even when $\F(G)$ is nonabelian: neither $|G|$ nor the central index $|G : Z(\F(G))|$ can be bounded by $m(G)$. Moreover, since every nonlinear irreducible character of $G_n^{(d)}$ vanishes on \emph{precisely} $2^d - 2$ conjugacy classes, the average number of zeros $\anz(\Irr_1(G_n^{(d)}))$ among nonlinear irreducibles also equals $2^d - 2$, simultaneously answering in the negative the stronger average-zeros variant of Part~II raised in~\cite[\S5]{M22}.
+
+What survives across both counterexample families is a normal abelian subgroup $A \triangleleft G$ of bounded index---and by Theorems~\ref{thm:part1} and~\ref{thm:frontier}(a), the existence of such a subgroup is \emph{equivalent} to bounding $\dl(\F(G))$ purely in terms of $m(G)$ (which, for finite solvable groups, is precisely the remaining derived-length clause of~\cite[Conjecture~F]{MS04}). Guided by the stability of $|G : A|$ across $G_n^{(d)}$ and $H_n$, together with the doubly logarithmic growth $\lceil \log_2 \log_2(m + 2) \rceil$ exhibited by the skew-power-series Frobenius groups in Theorem~\ref{thm:frontier}(b), we propose that the normal-abelian index is the true invariant controlled by $m(G)$:
+
+\medskip
+\noindent\textbf{Conjecture 6.1 (Fitting derived length and normal-abelian index).}
+\emph{There exists a function $f : \ZZ_{\ge 0} \to \ZZ_{\ge 1}$ such that every finite group $G$ satisfies $\dl(\F(G)) \le f(m(G))$. Equivalently \textup{(}by Theorems~\ref{thm:part1} and~\ref{thm:frontier}\textup{(a))}, every finite group $G$ contains a normal abelian subgroup $A \triangleleft G$ of index $|G : A|$ bounded purely in terms of $m(G)$.}
+
+\medskip
+A natural test case isolates a central obstacle behind Conjecture~6.1 inside normal $p$-subgroups whose characters have full orbit coverage. For each integer $B \ge 1$, define
+\begin{align*}
+  D_0(B) \;:=\; \sup\Big\{\dl(Q) :\; &Q \triangleleft G \text{ is a finite } p\text{-group with } |G : Q| \le B \\
+  &\text{and } \bigcup_{g \in G} \supp(\theta^g) = Q \text{ for all } \theta \in \Irr(Q)\Big\}
+\end{align*}
+(taking values in $\ZZ_{\ge 1} \cup \{\infty\}$).
+
+\medskip
+\noindent\textbf{Open Problem 6.2 (Full-covering derived-length problem).}
+\emph{Is $D_0(B) < \infty$ for every integer $B \ge 1$?}
+
+\medskip
+At $B \le 4$, full covering forces $Q$ to be abelian, so $D_0(4) = 1$: if $Q$ were nonabelian, inflating any nonlinear $\theta \in \Irr(Q/\gamma_3(Q))$ would produce a support subgroup of index $\theta(1)^2 \ge p^2 \ge 4$, and at most four conjugates all containing $1$ cannot cover $Q$. Along the odd-prime subsequence $B = 2^d - 1$, Theorem~\ref{thm:frontier}(b) yields $D_0(2^d - 1) \ge \lceil \log_2 d \rceil = \lceil \log_2 \log_2(B + 1) \rceil$. Finally, Chillag~\cite[Proposition~2.7]{Chi99} (see also~\cite[Lemma~3.1(i)]{M22}) implies that $m(G) = 1$ forces $\F(G)$ to be abelian, while Theorem~\ref{thm:part2}(a) produces infinite families with nonabelian Fitting subgroup at $m(G) = 6$; determining the exact minimum threshold $m_{\min} \in \{2, 3, 4, 5, 6\}$ at which such infinite families first appear remains an inviting concrete question.
+
+\section*{Acknowledgments}
+
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+
+{\footnotesize
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt}
+
+\bibitem{BDS09}
+D.~Bubboloni, S.~Dolfi, and P.~Spiga,
+\emph{Finite groups whose irreducible characters vanish only on $p$-elements},
+J.~Pure Appl.\ Algebra \textbf{213} (2009), no.~3, 370--376.
+
+\bibitem{Bur04}
+W.~Burnside,
+\emph{On an arithmetical theorem connected with roots of unity, and its application to group-characteristics},
+Proc.\ London Math.\ Soc.\ (2) \textbf{1} (1904), 112--116.
+
+\bibitem{Chi99}
+D.~Chillag,
+\emph{On zeros of characters of finite groups},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{127} (1999), no.~4, 977--983.
+
+\bibitem{HO97}
+A.~Hanaki and T.~Okuyama,
+\emph{Groups with some combinatorial properties},
+Osaka J.~Math.\ \textbf{34} (1997), no.~2, 337--356.
+
+\bibitem{Hig63}
+G.~Higman,
+\emph{Suzuki $2$-groups},
+Illinois J.~Math.\ \textbf{7} (1963), 79--96.
+
+\bibitem{Hup67}
+B.~Huppert,
+\emph{Endliche Gruppen~I},
+Grundlehren Math.\ Wiss., vol.~134, Springer, Berlin, 1967.
+
+\bibitem{Isa76}
+I.~M.~Isaacs,
+\emph{Character Theory of Finite Groups},
+Pure Appl.\ Math., vol.~69, Academic Press, New York, 1976.
+
+\bibitem{IP64}
+I.~M.~Isaacs and D.~S.~Passman,
+\emph{Groups with representations of bounded degree},
+Canad.\ J.~Math.\ \textbf{16} (1964), 299--309.
+
+\bibitem{JZ00}
+A.~Jaikin-Zapirain,
+\emph{On almost regular automorphisms of finite $p$-groups},
+Adv.\ Math.\ \textbf{153} (2000), no.~2, 391--402.
+
+\bibitem{Kh98}
+E.~I.~Khukhro,
+\emph{$p$-Automorphisms of Finite $p$-Groups},
+London Math.\ Soc.\ Lecture Note Ser., vol.~246, Cambridge Univ.\ Press, Cambridge, 1998.
+
+\bibitem{Lan03}
+E.~Landau,
+\emph{\"Uber die Klassenzahl der bin\"aren quadratischen Formen von negativer Discriminante},
+Math.\ Ann.\ \textbf{56} (1903), 671--676.
+
+\bibitem{M21}
+A.~Moret\'o,
+\emph{Landau's theorem and the number of conjugacy classes of zeros of characters},
+J.~Algebra \textbf{577} (2021), 203--209.
+
+\bibitem{M22}
+A.~Moret\'o,
+\emph{Groups with a small average number of zeros in the character table},
+J.~Algebra \textbf{589} (2022), 159--172.
+
+\bibitem{M23}
+A.~Moret\'o,
+\emph{Methods and questions in character degrees of finite groups},
+Vietnam J.~Math.\ \textbf{51} (2023), no.~3, 685--701 (arXiv:2209.09221).
+
+\bibitem{MS04}
+A.~Moret\'o and J.~Sangroniz,
+\emph{On the number of conjugacy classes of zeros of characters},
+Israel J.~Math.\ \textbf{142} (2004), 163--187.
+
+\bibitem{MW04}
+A.~Moret\'o and T.~R.~Wolf,
+\emph{Orbit sizes, character degrees and Sylow subgroups},
+Adv.\ Math.\ \textbf{184} (2004), no.~1, 18--36.
+
+\bibitem{Sh93}
+A.~Shalev,
+\emph{On almost fixed point free automorphisms},
+J.~Algebra \textbf{157} (1993), no.~1, 271--282.
+
+\bibitem{Yan09}
+Y.~Yang,
+\emph{Orbits of the actions of finite solvable groups},
+J.~Algebra \textbf{321} (2009), no.~7, 2012--2021.
+
+\end{thebibliography}}
+
+\end{document}
