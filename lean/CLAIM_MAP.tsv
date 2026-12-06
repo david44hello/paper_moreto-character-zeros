@@ -1,0 +1,28 @@
+claim_id	paper_ref	tex_location	status	lean_declaration	notes
+C01	Theorem 1.1 (Part I)	moreto_sangroniz_zeros.tex:282-287	PROVED-GIVEN	MoretoZeros.Paper.thm_1_1_part1	Fitting index |G : F(G)| <= f_1(m(G)) given published inputs (P1) M21, (P2) Sh93/JZ00, (P3) Isa76
+C02	Theorem 1.2(a) (Part II disproof)	moreto_sangroniz_zeros.tex:294-302	PROVED	MoretoZeros.Paper.thm_1_2a_disproof_part2	Suzuki 2-group Frobenius family G_n^(d): solvable, nonabelian F(G), |G|=(2^d-1)2^((n+2)d), m=2^d-2, dl(F)=2, |G:A|=2^d(2^d-1)
+C03	Theorem 1.2(a) (negation of Part II)	moreto_sangroniz_zeros.tex:294-302	PROVED	MoretoZeros.Paper.thm_1_2a_part2_false	Direct negation of Moreto (2021) Conjecture 3.2 Part II
+C04	Theorem 1.2(b) (central-index disproof)	moreto_sangroniz_zeros.tex:304-312	PROVED	MoretoZeros.Paper.thm_1_2b_disproof_central_index	2-adic family H_n=(R/2^n R) rtimes C_62: solvable, nonabelian F(H_n), |Z(F)|=32, |H_n:Z(F)|=62*2^(5n-5), m=62, dl(F)=2, |H_n:A|=62
+C05	Theorem 1.2(b) (central-index unbounded)	moreto_sangroniz_zeros.tex:304-312	PROVED	MoretoZeros.Paper.thm_1_2b_central_index_unbounded	Direct negation of bounded |G : Z(F(G))| for nonabelian F(G)
+C06	Theorem 1.3(a) (normal-abelian index)	moreto_sangroniz_zeros.tex:321-324	PROVED-GIVEN	MoretoZeros.Paper.thm_1_3a_normal_abelian_index	Bounded dl(F(G)) <= d gives normal abelian A <= F(G) of index <= f_2(m(G), d) given (P1)-(P3)
+C07	Theorem 1.3(b)(i) (d = 5 benchmark)	moreto_sangroniz_zeros.tex:328	PROVED	MoretoZeros.Paper.thm_1_3bi_d5_benchmark	F_4(F_32) rtimes C_31: order 31*2^20, class 4, dl 3, b(F)=64, m(G)=30, nonlinear characters zero-free on F(G)
+C08	Theorem 1.3(b)(ii) (derived length)	moreto_sangroniz_zeros.tex:329-332,1163-1168	PROVED	MoretoZeros.Paper.thm_1_3bii_derived_length	Odd prime d >= 3: dl(F_{d-1}(F_{2^d})) = ceil(log_2 d), |Z(Q)|=2^d, |G:Z(Q)|=(2^d-1)2^(d(d-2))
+C09	Theorem 1.3(b)(ii) (max zeros)	moreto_sangroniz_zeros.tex:329-332,1146-1160	PROVED-GIVEN	MoretoZeros.Paper.thm_1_3bii_max_zeros	Odd prime d >= 3: m(F_{d-1}(F_{2^d}) rtimes C_{2^d-1}) = 2^d - 2 given Hanaki-Okuyama (1997) Prop hypothesis
+C10	Eq. (2.1) (quotient monotonicity)	moreto_sangroniz_zeros.tex:373-376	PROVED	MoretoZeros.Paper.eq_2_1_quotient_mono	m(G / N) <= m(G) for every normal subgroup N of finite G
+C11	Lemma 3.1(1) (odd p-ary tree coloring)	moreto_sangroniz_zeros.tex:399-405	PROVED	MoretoZeros.Paper.lem_3_1_tree_odd	Sylow p-subgroup W_k of S_{p^k} (p >= 3 odd, k >= 1): two unequal-size subsets with trivial stabilizer
+C12	Lemma 3.1(2) (binary tree coloring)	moreto_sangroniz_zeros.tex:406-410	PROVED	MoretoZeros.Paper.lem_3_1_tree_two	Sylow 2-subgroup W_k of S_{2^k} (k >= 2): three strictly increasing subsets with stabilizers in E_k
+C13	Lemma 3.2 (coprime normal-closure stab)	moreto_sangroniz_zeros.tex:561-571	PROVED	MoretoZeros.Paper.lem_3_2_coprime_nc	Faithful coprime p-group action on V: exists lambda with dl(C_P(lambda)^P) <= 1 (p odd) or 3 (p=2), and C_P(lambda)=1 if P abelian
+C14	Lemma 3.3(1) (metabelian support)	moreto_sangroniz_zeros.tex:622-625	PROVED	MoretoZeros.Paper.lem_3_3_metabelian_supp	Metabelian P: |supp(theta)| / |P| <= theta(1)^(-2/3)
+C15	Lemma 3.3(2) (metabelian centralizer)	moreto_sangroniz_zeros.tex:626	PROVED	MoretoZeros.Paper.lem_3_3_metabelian_cent	Metabelian P: b(P) <= |P : P'| <= |C_P(x)|
+C16	Lemma 3.4(1) (metabelian degree bound)	moreto_sangroniz_zeros.tex:641-644	PROVED	MoretoZeros.Paper.lem_3_4_bdl_metabelian	Normal metabelian P <= H with |H:P| <= B, m(H) <= m: b(P) <= max((2B)^(3/2), 2Bm)
+C17	Lemma 3.4(2) (general bdl degree bound)	moreto_sangroniz_zeros.tex:645	PROVED-GIVEN	MoretoZeros.Paper.lem_3_4_bdl_general	Normal p-subgroup P <= H with dl(P) <= d: b(P) <= F_d(B, m) given (P3) Isaacs-Passman
+C18	Lemma 3.5 (nonabelian prime bound)	moreto_sangroniz_zeros.tex:659-664	PROVED	MoretoZeros.Paper.lem_3_5_prime_bound	Normal nonabelian p-subgroup P <= H with |H:P| <= B, m(H) <= m: p <= max(2B, 2Bm)
+C19	Lemma 3.6 (abelian Fitting collapse)	moreto_sangroniz_zeros.tex:674-679	PROVED	MoretoZeros.Paper.lem_3_6_abelian_collapse	F(G) <= M <= G, M/F abelian, |G:M| <= B', m(G) <= m: |M:F| <= (B'm + 1)^(B'm + 1)
+C20	Proposition 3.7 (one-step descent)	moreto_sangroniz_zeros.tex:703-705	PROVED-GIVEN	MoretoZeros.Paper.prop_3_7_descent	|G : F_2(G)| <= B and m(G) <= m imply |G : F(G)| <= B'(B, m) given (P2)-(P3)
+C21	Eq. (4.1) (quadratic character sum)	moreto_sangroniz_zeros.tex:809-813	PROVED	MoretoZeros.Paper.eq_4_1_quad_sum	Nondegenerate quadratic form Q on F_2^(2k): (sum (-1)^(Q(x)+L(x)))^2 = 2^(2k)
+C22	Section 6 (D_0(4) = 1)	moreto_sangroniz_zeros.tex:1194	PROVED	MoretoZeros.Paper.sec_6_D0_le_4	Full orbit covering with |G : Q| <= 4 forces normal p-subgroup Q abelian
+C23	Section 6 (average zeros on G_n^(d))	moreto_sangroniz_zeros.tex:1173	PROVED	MoretoZeros.Paper.sec_6_anz_part2a	Every nonlinear irreducible character of G_n^(d) vanishes on exactly 2^d - 2 classes
+C24	Remark 1.4 / Conj. 6.1 equivalence	moreto_sangroniz_zeros.tex:356,1179	PROVED-GIVEN	MoretoZeros.Paper.rem_1_4_conj_6_1_equiv	Equivalence of bounded dl(F(G)) with normal-abelian index (all G) and with bounded dl(G) (solvable G) given (P1)-(P3)
+C25	Table 1 caption (normal-abelian bound)	moreto_sangroniz_zeros.tex:339	PROVED	MoretoZeros.Paper.tab_1_normal_abelian_lower_bound	For normal abelian A <= G: A <= F(G) and |G : F(G)| * b(F(G)) <= |G : A|
+NC01	Conjecture 6.1	moreto_sangroniz_zeros.tex:1178-1179	NOT_COUNTED	-	Open conjecture on Fitting derived length and normal-abelian index
+NC02	Open Problem 6.2	moreto_sangroniz_zeros.tex:1190-1191	NOT_COUNTED	-	Open problem on finiteness of D_0(B)
