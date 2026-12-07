@@ -20,7 +20,7 @@ We completely resolve Moretó's (2021) conjecture—proving the first part and d
 
 ## Contents
 
-- `Goel_moreto_sangroniz_zeros.pdf` — standalone focused paper (version 2.00, 20 pages; Hexagon https://hexagonmath.org/2612.00628, Zenodo https://doi.org/10.5281/zenodo.24889286).
+- `Goel_moreto_sangroniz_zeros.pdf` — standalone focused paper (version 2.00, 20 pages; Hexagon https://hexagonmath.org/2612.00628, Zenodo v2.00 https://doi.org/10.5281/zenodo.24946696, all versions https://doi.org/10.5281/zenodo.24889286).
 - `moreto_sangroniz_zeros.tex` — self-contained LaTeX source (version 2.00; all TikZ/pgfplots figures inlined).
 - `lean/` — Lean 4 formalization, Palomar registry challenge/solution pair (`RegistryChallenge.lean`, `RegistrySolution.lean`, `formalization.yaml`), and verification scripts.
 - `comparator/` — full 25-target `lake comparator` challenge and configuration.
