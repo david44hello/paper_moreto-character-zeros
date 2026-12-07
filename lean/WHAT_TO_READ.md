@@ -25,7 +25,8 @@ claim of the paper (**25 mapped declarations** in `MoretoZeros/Paper/Statements.
     disproving any bound on $|G : Z(\mathbf{F}(G))|$ in terms of $m(G)$ (already at $m(H_n) = 62$).
   - **Theorem 1.3(b)(i)** (`thm_1_3bi_d5_benchmark`): self-contained $d = 5$ skew-power-series
     benchmark $\mathcal{F}_4(\mathbb{F}_{32}) \rtimes C_{31}$ (order $31 \cdot 2^{20}$,
-    nilpotency class $4$, derived length $3$, $b(\mathbf{F}(G)) = 64$, $m(G) = 30$, every
+    Fitting subgroup $\mathbf{F}(G)$ of index $31$, nilpotency class $4$, derived length $3$,
+    and $b(\mathbf{F}(G)) = 64$, with $m(G) = 30$ and every
     nonlinear irreducible character zero-free on $\mathbf{F}(G)$).
   - **Theorem 1.3(b)(ii) derived length & center index** (`thm_1_3bii_derived_length`):
     $\operatorname{dl}(\mathcal{F}_{d-1}(\mathbb{F}_{2^d})) = \lceil \log_2 d \rceil$,
