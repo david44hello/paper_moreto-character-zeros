@@ -82,7 +82,7 @@
 
 \title[Moret\'o's (2021) conjecture on character-table zeros]{Moret\'o's (2021) conjecture on character-table zeros:\\ Part~I proven, Part~II disproven}
 \author{Dave Goel}
-\dedicatory{\upshape\footnotesize First version: December 6, 2026. This version: December 6, 2026.}
+\dedicatory{\upshape\footnotesize First version: December 6, 2026. This version: December 7, 2026.}
 \subjclass[2020]{Primary 20C15; Secondary 20D15, 20D25, 20D10}
 \keywords{character-table zeros, Fitting subgroup, Fitting index, Moret\'o--Sangroniz conjecture, Suzuki $2$-groups, quadratic-form character sums}
 
@@ -91,10 +91,13 @@
 \begin{abstract}
 For a finite group $G$, let $m(G)$ denote the maximum number of zeros in a row of its character table. Extending Landau's theorem and Burnside's zero theorem, Moret\'o and Sangroniz (2004) conjectured that for finite solvable groups, both the Fitting index $|G : \mathbf{F}(G)|$ and the derived length are bounded in terms of $m(G)$. Moret\'o (2021) proved that $|G : \mathbf{F}_8(G)|$ (where $\mathbf{F}_8(G)$ is the eighth Fitting subgroup) is bounded in terms of $m(G)$ for all finite groups, and conjectured in two parts that $|G : \mathbf{F}(G)|$ is always bounded in terms of $m(G)$ and that $|G|$ itself is bounded whenever $\mathbf{F}(G)$ is nonabelian.
 
-We completely resolve Moret\'o's (2021) conjecture---proving the first part and disproving the second---and thereby settle the Fitting-index clause of the 2004 Moret\'o--Sangroniz conjecture for all finite groups. First, we prove that $|G : \mathbf{F}(G)|$ is bounded purely in terms of $m(G)$ for every finite group, breaking past the classical $\mathbf{F}_8(G)$ large-orbit barrier via a $p$-ary tree $2$-coloring lemma and a coprime normal-closure stabilizer theorem. Second, we disprove the second part by constructing infinite families of finite solvable Frobenius groups with nonabelian Fitting subgroup, unbounded order, and constant $m(G)$ (as small as $6$). We also show that even the central index $|G : Z(\mathbf{F}(G))|$ can grow without bound at constant $m(G) = 62$, using $2$-adic ring extensions and a quadratic-form parity obstruction. Finally, we prove that bounded derived length of $\mathbf{F}(G)$ guarantees a normal abelian subgroup of index bounded in terms of $m(G)$ and $\mathrm{dl}(\mathbf{F}(G))$. We also establish a doubly logarithmic derived-length lower bound $\lceil\log_2\log_2(m(G)+2)\rceil$ along $m(G) = 2^d - 2$ ($d$ odd prime) via skew-power-series Frobenius groups, leaving as the main open question whether the derived length of $\mathbf{F}(G)$ is bounded in terms of $m(G)$.
+We completely resolve Moret\'o's (2021) conjecture---proving the first part and disproving the second---and thereby settle the Fitting-index clause of the 2004 Moret\'o--Sangroniz conjecture for all finite groups. First, we prove that $|G : \mathbf{F}(G)|$ is bounded purely in terms of $m(G)$ for every finite group, breaking past the classical $\mathbf{F}_8(G)$ large-orbit barrier via a $p$-ary tree $2$-coloring lemma and a coprime normal-closure stabilizer theorem. Second, we disprove the second part by constructing infinite families of finite solvable Frobenius groups with nonabelian Fitting subgroup, unbounded order, and constant $m(G)$ (as small as $6$). We also show that even the central index $|G : Z(\mathbf{F}(G))|$ can grow without bound at constant $m(G) = 62$, using $2$-adic ring extensions and a quadratic-form parity obstruction. Finally, we prove that bounded derived length of $\mathbf{F}(G)$ guarantees a normal abelian subgroup of index bounded in terms of $m(G)$ and $\mathrm{dl}(\mathbf{F}(G))$. We also establish a doubly logarithmic derived-length lower bound $\lceil\log_2\log_2(m(G)+2)\rceil$ along $m(G) = 2^d - 2$ ($d$ odd prime) via skew-power-series Frobenius groups, leaving as the main open question whether the derived length of $\mathbf{F}(G)$ is bounded in terms of $m(G)$. These results are verified in Lean.\footnotemark[1]
 \end{abstract}
 
 \maketitle
+\enlargethispage{-4pt}
+\setcounter{footnote}{1}
+\footnotetext[1]{Theorems~1.2(a), 1.2(b), 1.3(b)(i), the derived-length and center-index formulas of Theorem~1.3(b)(ii), and Lemma~3.2 are proved in Lean~4 from Lean's three standard axioms alone, checked with lake comparator using \mbox{nanoda} 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-07-000021&version=1} \quad Theorems~1.1, 1.3(a), and the general odd-prime zero count of Theorem~1.3(b)(ii) are verified in the companion library given the cited published inputs as explicit hypotheses; Lean source: \url{https://github.com/david44hello/paper_moreto-character-zeros/tree/v2.00/lean}}
 
 \section{Introduction}\label{sec:intro}
 
@@ -368,7 +371,7 @@ Section~\ref{sec:frontier} proves Theorem~\ref{thm:frontier}(a)--(b), giving bot
 
 \section{Preliminaries and published inputs}\label{sec:prelim}
 
-All groups in this paper are finite. For a group $H$, we write $b(H) := \max_{\theta \in \Irr(H)} \theta(1)$ for its largest irreducible character degree, $\supp(\theta) := \{x \in H : \theta(x) \neq 0\}$ for the support of $\theta$, $\dl(H)$ for the derived length of a solvable group $H$, $\Phi(H)$ for the Frattini subgroup, $I_G(\theta)$ for the inertia subgroup of $\theta$ in $G$, $H^P := \langle H^x : x \in P \rangle$ for the normal closure of $H$ in $P$, and $\Core_P(H) := \bigcap_{x \in P} H^x$ for its normal core. We denote by $\pi(H)$ the set of prime divisors of $|H|$, by $O_p(H)$ the largest normal $p$-subgroup of $H$, and by $O_{p'}(H)$ the largest normal $p'$-subgroup of $H$.
+All groups in this paper are finite. For a group $H$, we write $\Irr_1(H) := \{\theta \in \Irr(H) : \theta(1) > 1\}$ for its set of nonlinear irreducible characters, $b(H) := \max_{\theta \in \Irr(H)} \theta(1)$ for its largest irreducible character degree, $\supp(\theta) := \{x \in H : \theta(x) \neq 0\}$ for the support of $\theta$, $\dl(H)$ for the derived length of a solvable group $H$, $\Phi(H)$ for the Frattini subgroup, $I_G(\theta)$ for the inertia subgroup of $\theta$ in $G$, $H^P := \langle H^x : x \in P \rangle$ for the normal closure of $H$ in $P$, and $\Core_P(H) := \bigcap_{x \in P} H^x$ for its normal core. We denote by $\pi(H)$ the set of prime divisors of $|H|$, by $O_p(H)$ the largest normal $p$-subgroup of $H$, and by $O_{p'}(H)$ the largest normal $p'$-subgroup of $H$.
 
 The upper Fitting series of $G$ is defined recursively by $\F_0(G) := 1$, $\F_1(G) := \F(G)$, and $\F_k(G)/\F_{k-1}(G) := \F(G/\F_{k-1}(G))$ for $k \ge 2$. For every normal subgroup $N \triangleleft G$, each irreducible character of $G/N$ inflates to an irreducible character of $G$, and distinct conjugacy classes of $G/N$ lift to disjoint unions of conjugacy classes of $G$. Consequently,
 \begin{equation}\label{eq:quotient-mono}
@@ -998,7 +1001,7 @@ For any odd prime $d \ge 3$, recall the skew-power-series $2$-group $Q = \mathca
   height=6.0cm,
   xbar,
   bar width=15pt,
-  xmin=0, xmax=108,
+  xmin=0, xmax=120,
   xlabel={Share of Parseval total $\sum |\theta|^2 = |Q| = 2^{20}$ (\%)},
   title={\small\bfseries (a) Layers of $Q = \mathcal{F}_4(\mathbb{F}_{32})$ ($\theta(1)=64$)},
   title style={yshift=2pt},
@@ -1168,7 +1171,7 @@ Multiplication in $\FF_{2^d}[F]/(F^d)$ immediately gives $[K_t, K_t] \le K_{2t}$
 Because $d$ is prime and $1 \le j - t < d$, the fixed field of $a \mapsto a^{2^{j-t}}$ in $\FF_{2^d}$ is $\FF_2 \subsetneq \FF_{2^d}$; choosing $a \in \FF_{2^d} \setminus \FF_2$ yields a nonzero leading coefficient at degree $j$. Conjugating by $C_{2^d - 1}$ (which acts transitively on $\FF_{2^d}^\times$ at weight $2^j - 1$) produces every nonzero leading coefficient in $K_j/K_{j+1}$. Since $[K_t, K_t] \cap K_j$ surjects onto $K_j/K_{j+1}$ for every $2t \le j < d$ (with $[K_t, K_t] \le K_{2t}$) and $K_d = 1$, descending induction on $j$ from $d - 1$ down to $2t$ gives $K_{2t} \le [K_t, K_t]$. Thus $[K_t, K_t] = K_{2t}$, so by induction $Q^{(r)} = K_{2^r}$ for all $r \ge 0$, whence $\dl(Q) = \lceil \log_2 d \rceil$ (Figure~\ref{fig:frontier}(b)). Note also that for any $g = 1 + a_t F^t + \cdots \in K_t \setminus K_{t+1}$ with $1 \le t \le d - 2$, commuting $g$ with $1 + b F \in K_1$ gives leading commutator coefficient $a_t b^{2^t} + a_t^2 b$ at degree $t + 1$, a nonzero polynomial in $b$ of degree $2^t < 2^d$; hence $Z(Q) = K_{d-1} \cong \FF_{2^d}$ has order $2^d$ and $|G : Z(Q)| = (2^d - 1)\,2^{d(d-2)}$ (Table~\ref{tab:families}).
 \end{proof}
 
-\section{Discussion and open questions}\label{sec:discussion}
+\section{Discussion}\label{sec:discussion}
 
 Theorems~\ref{thm:part1} and~\ref{thm:part2} redraw the landscape of character-table zero bounds. Above the Fitting subgroup, $m(G)$ exerts complete control: $|G : \F(G)| \le f_1(m(G))$ holds for every finite group, breaking past the large-orbit $\F_8(G)$ barrier of~\cite{Yan09,M21} and settling both Part~I of Moret\'o's (2021) conjecture and the Fitting-index half of Moret\'o--Sangroniz~\cite[Conjecture~F]{MS04}. Below the Fitting subgroup, however, Landau-type finiteness fails even when $\F(G)$ is nonabelian: neither $|G|$ nor the central index $|G : Z(\F(G))|$ can be bounded by $m(G)$. Moreover, since every nonlinear irreducible character of $G_n^{(d)}$ vanishes on \emph{precisely} $2^d - 2$ conjugacy classes, the average number of zeros $\anz(\Irr_1(G_n^{(d)}))$ among nonlinear irreducibles also equals $2^d - 2$, simultaneously answering in the negative the stronger average-zeros variant of Part~II raised in~\cite[\S5]{M22}.
 

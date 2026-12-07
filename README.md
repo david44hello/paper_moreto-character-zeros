@@ -1,7 +1,7 @@
 # Moretó's (2021) conjecture on character-table zeros: Part I proven, Part II disproven
 
 **Author:** Dave Goel  
-**First version:** December 6, 2026 (20 pages)  
+**Version:** 2.00 (December 7, 2026; 20 pages; first version December 6, 2026)  
 **Lean 4 formalization & Palomar registration:** `v2.00` (December 7, 2026; `PALOMAR-2026-12-07-000021` v1)
 
 ## Abstract
@@ -15,13 +15,13 @@ We completely resolve Moretó's (2021) conjecture—proving the first part and d
 - **Palomar Registry Entry (`PALOMAR-2026-12-07-000021` v1, automated review: no blocking problems identified):** https://palomar-registry.org/entry?id=PALOMAR-2026-12-07-000021&version=1 (registered snapshot: tag [`v2.03`](https://github.com/david44hello/paper_moreto-character-zeros/tree/v2.03), commit `d724ea8cf2e55a1a9c644c5db31145e058f47d46`)
   - Registers all seven unconditional flagship theorems (`thm_1_2a_disproof_part2`, `thm_1_2a_part2_false`, `thm_1_2b_disproof_central_index`, `thm_1_2b_central_index_unbounded`, `thm_1_3bi_d5_benchmark`, `thm_1_3bii_derived_length`, and `lem_3_2_coprime_nc`) proved in Lean 4.35.0 from Lean's three standard axioms alone (`propext`, `Classical.choice`, `Quot.sound`) with zero custom axioms, zero `sorry`, and zero `native_decide`, checked with `lake comparator` using `nanoda 0.4.32` and `con-ron`.
   - For the odd-prime skew-power-series family of Theorem 1.3(b), the registered Palomar comparison establishes the character-zero count unconditionally for the self-contained `d = 5` benchmark (`thm_1_3bi_d5_benchmark`, `m(G) = 30`) and the derived-length and center-index formulas for all odd primes `d >= 3` (`thm_1_3bii_derived_length`); the general odd-prime character-zero formula `m(G) = 2^d - 2` (`thm_1_3bii_max_zeros`) is verified separately in the companion library conditional on the cited Hanaki–Okuyama (1997) input (`HanakiOkuyamaProp`).
-- **[lean/](lean/)** — Lean 4.35.0 formalization (library `MoretoZeros`, Mathlib `v4.35.0`): 25 mapped declarations (19 unconditional declarations from Lean's three standard axioms alone — including all seven registered theorems plus the explicit-family statements and supporting lemmas in Sections 2–6 — plus 6 companion declarations: Theorems 1.1 and 1.3(a), the general odd-prime zero count `thm_1_3bii_max_zeros` of Theorem 1.3(b)(ii), Lemma 3.4(2), Proposition 3.7, and Remark 1.4 / Conjecture 6.1 equivalences, proved given the cited published results in `MoretoZeros/Defs/ExternalInputs.lean` as explicit named `Prop` hypotheses). Start with [lean/README.md](lean/README.md) and [lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md).
+- **[lean/](lean/)** (tagged snapshot: [`v2.00/lean`](https://github.com/david44hello/paper_moreto-character-zeros/tree/v2.00/lean)) — Lean 4.35.0 formalization (library `MoretoZeros`, Mathlib `v4.35.0`): 25 mapped declarations (19 unconditional declarations from Lean's three standard axioms alone — including all seven registered theorems plus the explicit-family statements and supporting lemmas in Sections 2–6 — plus 6 companion declarations: Theorems 1.1 and 1.3(a), the general odd-prime zero count `thm_1_3bii_max_zeros` of Theorem 1.3(b)(ii), Lemma 3.4(2), Proposition 3.7, and Remark 1.4 / Conjecture 6.1 equivalences, proved given the cited published results in `MoretoZeros/Defs/ExternalInputs.lean` as explicit named `Prop` hypotheses). Start with [lean/README.md](lean/README.md) and [lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md).
 - **[comparator/](comparator/)** — 25-target full-library `lake comparator` challenge and configuration. See [comparator/README.md](comparator/README.md).
 
 ## Contents
 
-- `Goel_moreto_sangroniz_zeros.pdf` — standalone focused paper (version 1.00, 20 pages; Hexagon https://hexagonmath.org/2612.00628, Zenodo https://doi.org/10.5281/zenodo.24889286).
-- `moreto_sangroniz_zeros.tex` — self-contained LaTeX source (version 1.00; all TikZ/pgfplots figures inlined).
+- `Goel_moreto_sangroniz_zeros.pdf` — standalone focused paper (version 2.00, 20 pages; Hexagon https://hexagonmath.org/2612.00628, Zenodo https://doi.org/10.5281/zenodo.24889286).
+- `moreto_sangroniz_zeros.tex` — self-contained LaTeX source (version 2.00; all TikZ/pgfplots figures inlined).
 - `lean/` — Lean 4 formalization, Palomar registry challenge/solution pair (`RegistryChallenge.lean`, `RegistrySolution.lean`, `formalization.yaml`), and verification scripts.
 - `comparator/` — full 25-target `lake comparator` challenge and configuration.
 - `LICENSE` and `NOTICE` — Apache License 2.0 (applies to repository code, Lean 4 formalization, and comparator infrastructure).
