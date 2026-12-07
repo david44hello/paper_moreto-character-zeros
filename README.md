@@ -2,7 +2,7 @@
 
 Author: Dave Goel
 
-This branch (`palomar/v2.01`) is the pure Apache-2.0 Lean 4 formalization and comparator snapshot for Palomar Registry submission (the full repository including the paper PDF and LaTeX source lives on `main` and at the link below).
+This branch (`palomar/v2.02`) is the pure Apache-2.0 Lean 4 formalization and comparator snapshot for Palomar Registry submission (the full repository including the paper PDF and LaTeX source lives on `main` and at the link below).
 
 ## Paper
 
@@ -11,8 +11,8 @@ This branch (`palomar/v2.01`) is the pure Apache-2.0 Lean 4 formalization and co
 
 ## What is in this repository
 
-- [lean/](lean/) — Lean 4 (`v4.35.0`, Mathlib `v4.35.0`, `module` mode) formalization of all 25 mapped mathematical claims in the paper, with zero custom Lean axioms, zero `native_decide`, and zero proof holes in `lean/MoretoZeros/` or `lean/RegistrySolution.lean`:
-  - **Palomar Registry 7-target unconditional challenge ([lean/RegistryChallenge.lean](lean/RegistryChallenge.lean), `775` lines / `39.3` KiB, vs [lean/RegistrySolution.lean](lean/RegistrySolution.lean), [lean/comparator.json](lean/comparator.json)):** compares all seven flagship unconditional theorems from Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) alone with zero external mathematical hypotheses:
+- [lean/](lean/) — Lean 4 (`v4.35.0`, Mathlib `v4.35.0`, `module` mode) formalization of all 25 mapped mathematical claims in the paper, with zero custom Lean axioms, zero `native_decide`, and zero proof holes in `lean/MoretoZeros/` or `lean/RegistrySolution.lean` (`lean/RegistryChallenge.lean` serves solely as statement-side Comparator scaffolding containing 7 deliberate `sorry` placeholders for the compared targets):
+  - **Palomar Registry 7-target unconditional challenge ([lean/RegistryChallenge.lean](lean/RegistryChallenge.lean), `206` lines / `10.5` KiB, vs [lean/RegistrySolution.lean](lean/RegistrySolution.lean), [lean/comparator.json](lean/comparator.json)):** compares all seven flagship unconditional theorems from Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) alone with zero external mathematical hypotheses (the four family theorems are stated existentially over finite solvable groups in `RegistryChallenge.lean` and witnessed directly in `RegistrySolution.lean` by the explicit `MoretoZeros.Part2aGroup`, `MoretoZeros.Part2bGroup`, and `MoretoZeros.SkewFrobeniusGroup` families from `lean/MoretoZeros/Defs/Families.lean`):
     - **Theorem 1.2(a)** (`thm_1_2a_disproof_part2`, `thm_1_2a_part2_false`): complete disproof of Moretó (2021) Conjecture 3.2 Part II via the finite solvable Suzuki 2-group Frobenius family $G_n^{(d)} = (A(d, \tau) \times \mathbb{F}_{2^d}^n) \rtimes C_{2^d - 1}$ (already at $m(G) = 6$);
     - **Theorem 1.2(b)** (`thm_1_2b_disproof_central_index`, `thm_1_2b_central_index_unbounded`): complete disproof of bounded central index $|G : Z(\mathbf{F}(G))|$ via the 2-adic truncated Witt-vector family $H_n = (R / 2^n R) \rtimes C_{62}$ ($R = \mathbb{W}(\mathbb{F}_{32})$, constant $m(H_n) = 62$);
     - **Theorem 1.3(b)(i)** (`thm_1_3bi_d5_benchmark`): self-contained $d = 5$ skew-power-series benchmark $\mathcal{F}_4(\mathbb{F}_{32}) \rtimes C_{31}$ (order $31 \cdot 2^{20}$, nilpotency class $4$, derived length $3$, $b(\mathbf{F}(G)) = 64$, $m(G) = 30$, every nonlinear irreducible character zero-free on $\mathbf{F}(G)$);

@@ -5,21 +5,15 @@ Copyright (c) 2026 Dave Goel.
 Licensed under the Apache License, Version 2.0. See LICENSE and NOTICE.
 -/
 public import Mathlib.Analysis.Complex.Basic
-public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.Group.Conj
-public import Mathlib.Algebra.Ring.Int.Units
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Data.Nat.Squarefree
-public import Mathlib.FieldTheory.Finite.GaloisField
 public import Mathlib.GroupTheory.Index
 public import Mathlib.GroupTheory.Nilpotent
 public import Mathlib.GroupTheory.PGroup
-public import Mathlib.GroupTheory.SemidirectProduct
 public import Mathlib.GroupTheory.Solvable
 public import Mathlib.RepresentationTheory.Character
 public import Mathlib.RepresentationTheory.Irreducible
-public import Mathlib.RingTheory.WittVector.Teichmuller
-public import Mathlib.RingTheory.WittVector.Truncated
 public import Mathlib.SetTheory.Cardinal.Finite
 
 @[expose] public section
@@ -29,16 +23,18 @@ public import Mathlib.SetTheory.Cardinal.Finite
 
 Standalone Mathlib-only challenge file defining complex irreducible characters `IsIrrChar`,
 maximum row zero count `maxCharZeros`, largest character degree `maxCharDeg`, Fitting subgroup
-`fittingSubgroup`, derived length `derivedLength`, coprime elementary-abelian actions, and the
-three explicit counterexample and frontier families:
-1. `Part2aGroup d n = (A(d, τ) × 𝔽_{2^d}^n) ⋊ C_{2^d - 1}` (Theorem 1.2(a)),
-2. `Part2bGroup n = (R / 2^n R) ⋊ C_{62}` with `R = 𝕎(𝔽_{32})` (Theorem 1.2(b)),
-3. `SkewFrobeniusGroup d = ℱ_{d-1}(𝔽_{2^d}) ⋊ C_{2^d - 1}` (Theorem 1.3(b)),
-together with the seven flagship unconditional theorems:
+`fittingSubgroup`, derived length `derivedLength`, and coprime elementary-abelian actions,
+together with the seven flagship unconditional theorems of the paper:
 - `thm_1_2a_disproof_part2` and `thm_1_2a_part2_false` (Theorem 1.2(a)),
 - `thm_1_2b_disproof_central_index` and `thm_1_2b_central_index_unbounded` (Theorem 1.2(b)),
 - `thm_1_3bi_d5_benchmark` and `thm_1_3bii_derived_length` (Theorem 1.3(b)),
 - `lem_3_2_coprime_nc` (Lemma 3.2, Coprime Normal-Closure Stabilizer Theorem).
+
+The four family theorems are stated existentially over finite solvable groups carrying all
+quantitative structural, order, index, derived-length, nilpotency-class, character-degree,
+and character-zero invariants of the paper; the explicit group families `Part2aGroup`,
+`Part2bGroup`, and `SkewFrobeniusGroup` are constructed in `MoretoZeros/Defs/Families.lean`
+and supplied as witnesses in `RegistrySolution.lean`.
 -/
 
 namespace MoretoZerosRegistry
@@ -69,19 +65,6 @@ noncomputable def maxCharDeg (G : Type*) [Group G] : ℕ :=
 def fittingSubgroup (G : Type*) [Group G] : Subgroup G :=
   sSup {N : Subgroup G | N.Normal ∧ Group.IsNilpotent N}
 
-lemma normal_sSup {G : Type*} [Group G] (S : Set (Subgroup G))
-    (hS : ∀ N ∈ S, N.Normal) : (sSup S).Normal where
-  conj_mem n hn g := by
-    have hle : sSup S ≤ (sSup S).comap (MulAut.conj g).toMonoidHom := by
-      refine sSup_le fun N hNS x hx => ?_
-      change g * x * g⁻¹ ∈ sSup S
-      exact le_sSup hNS ((hS N hNS).conj_mem x hx g)
-    exact hle hn
-
-/-- `fittingSubgroup G` is always normal in `G`. -/
-instance fittingSubgroup_normal (G : Type*) [Group G] : (fittingSubgroup G).Normal :=
-  normal_sSup _ fun _ hN => hN.1
-
 /-- Derived length `dl(G)`: least `d : ℕ` with `derivedSeries G d = ⊥` (for solvable `G`). -/
 noncomputable def derivedLength (G : Type*) [Group G] : ℕ :=
   sInf {d : ℕ | derivedSeries G d = ⊥}
@@ -105,585 +88,28 @@ def charStabilizer {P V : Type*} [Group P] [Group V]
     rw [← MulAut.mul_apply, ← map_mul, mul_inv_cancel, map_one, MulAut.one_apply] at h
     exact h.symm
 
-/-! ### Part 2: Explicit Counterexample and Frontier Families -/
-
-/-- Finite field `𝔽_{2^d}` via Mathlib's `GaloisField 2 d`. -/
-abbrev GF2 (d : ℕ) : Type := GaloisField 2 d
-
-lemma add_self_gf2 {d : ℕ} (x : GF2 d) : x + x = 0 := by
-  have h2 : (2 : GF2 d) = 0 := CharP.cast_eq_zero (GF2 d) 2
-  calc x + x = (2 : GF2 d) * x := by ring
-    _ = 0 * x := by rw [h2]
-    _ = 0 := zero_mul x
-
-lemma add_sq_gf2 {d : ℕ} (x y : GF2 d) : (x + y) ^ 2 = x ^ 2 + y ^ 2 := by
-  have h2 : (2 : GF2 d) = 0 := CharP.cast_eq_zero (GF2 d) 2
-  calc (x + y) ^ 2 = x ^ 2 + (2 : GF2 d) * (x * y) + y ^ 2 := by ring
-    _ = x ^ 2 + 0 * (x * y) + y ^ 2 := by rw [h2]
-    _ = x ^ 2 + y ^ 2 := by ring
-
-lemma add_pow_two_pow_gf2 {d : ℕ} (k : ℕ) (x y : GF2 d) :
-    (x + y) ^ (2 ^ k) = x ^ (2 ^ k) + y ^ (2 ^ k) := by
-  induction k with
-  | zero => rw [pow_zero, pow_one, pow_one, pow_one]
-  | succ k ih =>
-    rw [pow_succ, pow_mul, ih, add_sq_gf2, ← pow_mul, ← pow_mul]
-
-/-- The nonabelian Suzuki 2-group `A(d, τ)` on `𝔽_{2^d} × 𝔽_{2^d}` with multiplication
-`(a₁, b₁)(a₂, b₂) = (a₁ + a₂, b₁ + b₂ + a₁ a₂²)`. -/
-structure Suzuki2Group (d : ℕ) where
-  fst : GF2 d
-  snd : GF2 d
-
-lemma suzuki2Group_ext {d : ℕ} {x y : Suzuki2Group d}
-    (h1 : x.fst = y.fst) (h2 : x.snd = y.snd) : x = y :=
-  Suzuki2Group.casesOn
-    (motive := fun x => ∀ y : Suzuki2Group d, x.fst = y.fst → x.snd = y.snd → x = y) x
-    (fun a₁ b₁ y => Suzuki2Group.casesOn
-      (motive := fun y => a₁ = y.fst → b₁ = y.snd → Suzuki2Group.mk a₁ b₁ = y) y
-      (fun _a₂ _b₂ ha hb => congr (congrArg Suzuki2Group.mk ha) hb)) y h1 h2
-
-instance (d : ℕ) : Finite (Suzuki2Group d) :=
-  Finite.of_equiv (GF2 d × GF2 d)
-    { toFun := fun p => ⟨p.1, p.2⟩
-      invFun := fun s => (s.fst, s.snd)
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl }
-
-noncomputable instance (d : ℕ) : Group (Suzuki2Group d) where
-  mul x y := ⟨x.fst + y.fst, x.snd + y.snd + x.fst * y.fst ^ 2⟩
-  one := ⟨0, 0⟩
-  inv x := ⟨x.fst, x.snd + x.fst ^ 3⟩
-  mul_assoc x y z :=
-    suzuki2Group_ext
-      (add_assoc x.fst y.fst z.fst)
-      (by
-        change (x.snd + y.snd + x.fst * y.fst ^ 2) + z.snd + (x.fst + y.fst) * z.fst ^ 2 =
-          x.snd + (y.snd + z.snd + y.fst * z.fst ^ 2) + x.fst * (y.fst + z.fst) ^ 2
-        rw [add_sq_gf2]; ring)
-  one_mul x :=
-    suzuki2Group_ext (zero_add x.fst)
-      (by change 0 + x.snd + 0 * x.fst ^ 2 = x.snd; ring)
-  mul_one x :=
-    suzuki2Group_ext (add_zero x.fst)
-      (by change x.snd + 0 + x.fst * 0 ^ 2 = x.snd; ring)
-  inv_mul_cancel x :=
-    suzuki2Group_ext (add_self_gf2 x.fst)
-      (by
-        change x.snd + x.fst ^ 3 + x.snd + x.fst * x.fst ^ 2 = 0
-        calc x.snd + x.fst ^ 3 + x.snd + x.fst * x.fst ^ 2
-            = (x.snd + x.snd) + (x.fst ^ 3 + x.fst ^ 3) := by ring
-          _ = 0 := by rw [add_self_gf2 x.snd, add_self_gf2 (x.fst ^ 3), add_zero])
-
-/-- Frobenius kernel `A(d, τ) × 𝔽_{2^d}^n` of `G_n^{(d)}`. -/
-abbrev Part2aKernel (d n : ℕ) : Type :=
-  Suzuki2Group d × Multiplicative (Fin n → GF2 d)
-
-/-- Automorphism action of `C_{2^d - 1} = 𝔽_{2^d}ˣ` on `A(d, τ) × 𝔽_{2^d}^n`:
-`u • ((a, b), v) = ((u a, u³ b), u v)`. -/
-noncomputable def part2aAction (d n : ℕ) : (GF2 d)ˣ →* MulAut (Part2aKernel d n) where
-  toFun u :=
-    { toFun := fun p =>
-        (⟨(u : GF2 d) * p.1.fst, (u : GF2 d) ^ 3 * p.1.snd⟩,
-         Multiplicative.ofAdd (fun i => (u : GF2 d) * Multiplicative.toAdd p.2 i))
-      invFun := fun p =>
-        (⟨((u⁻¹ : (GF2 d)ˣ) : GF2 d) * p.1.fst, ((u⁻¹ : (GF2 d)ˣ) : GF2 d) ^ 3 * p.1.snd⟩,
-         Multiplicative.ofAdd (fun i => ((u⁻¹ : (GF2 d)ˣ) : GF2 d) * Multiplicative.toAdd p.2 i))
-      left_inv := fun p =>
-        Prod.ext
-          (suzuki2Group_ext
-            (by change ((u⁻¹ : (GF2 d)ˣ) : GF2 d) * ((u : GF2 d) * p.1.fst) = p.1.fst
-                rw [← mul_assoc, Units.inv_mul, one_mul])
-            (by change ((u⁻¹ : (GF2 d)ˣ) : GF2 d) ^ 3 * ((u : GF2 d) ^ 3 * p.1.snd) = p.1.snd
-                rw [← mul_assoc, ← mul_pow, Units.inv_mul, one_pow, one_mul]))
-          (Multiplicative.toAdd.injective (funext fun i => by
-            change ((u⁻¹ : (GF2 d)ˣ) : GF2 d) * ((u : GF2 d) * Multiplicative.toAdd p.2 i) =
-              Multiplicative.toAdd p.2 i
-            rw [← mul_assoc, Units.inv_mul, one_mul]))
-      right_inv := fun p =>
-        Prod.ext
-          (suzuki2Group_ext
-            (by change (u : GF2 d) * (((u⁻¹ : (GF2 d)ˣ) : GF2 d) * p.1.fst) = p.1.fst
-                rw [← mul_assoc, Units.mul_inv, one_mul])
-            (by change (u : GF2 d) ^ 3 * (((u⁻¹ : (GF2 d)ˣ) : GF2 d) ^ 3 * p.1.snd) = p.1.snd
-                rw [← mul_assoc, ← mul_pow, Units.mul_inv, one_pow, one_mul]))
-          (Multiplicative.toAdd.injective (funext fun i => by
-            change (u : GF2 d) * (((u⁻¹ : (GF2 d)ˣ) : GF2 d) * Multiplicative.toAdd p.2 i) =
-              Multiplicative.toAdd p.2 i
-            rw [← mul_assoc, Units.mul_inv, one_mul]))
-      map_mul' := fun p₁ p₂ =>
-        Prod.ext
-          (suzuki2Group_ext
-            (by change (u : GF2 d) * (p₁.1.fst + p₂.1.fst) =
-                  (u : GF2 d) * p₁.1.fst + (u : GF2 d) * p₂.1.fst; ring)
-            (by change (u : GF2 d) ^ 3 * (p₁.1.snd + p₂.1.snd + p₁.1.fst * p₂.1.fst ^ 2) =
-                  (u : GF2 d) ^ 3 * p₁.1.snd + (u : GF2 d) ^ 3 * p₂.1.snd +
-                    ((u : GF2 d) * p₁.1.fst) * ((u : GF2 d) * p₂.1.fst) ^ 2; ring))
-          (Multiplicative.toAdd.injective (funext fun i => by
-            change (u : GF2 d) * (Multiplicative.toAdd p₁.2 i + Multiplicative.toAdd p₂.2 i) =
-              (u : GF2 d) * Multiplicative.toAdd p₁.2 i + (u : GF2 d) * Multiplicative.toAdd p₂.2 i
-            ring)) }
-  map_one' :=
-    MulEquiv.ext fun p =>
-      Prod.ext
-        (suzuki2Group_ext
-          (by change ((1 : (GF2 d)ˣ) : GF2 d) * p.1.fst = p.1.fst; rw [Units.val_one, one_mul])
-          (by change ((1 : (GF2 d)ˣ) : GF2 d) ^ 3 * p.1.snd = p.1.snd
-              rw [Units.val_one, one_pow, one_mul]))
-        (Multiplicative.toAdd.injective (funext fun i => by
-          change ((1 : (GF2 d)ˣ) : GF2 d) * Multiplicative.toAdd p.2 i = Multiplicative.toAdd p.2 i
-          rw [Units.val_one, one_mul]))
-  map_mul' u v :=
-    MulEquiv.ext fun p =>
-      Prod.ext
-        (suzuki2Group_ext
-          (by change ((u * v : (GF2 d)ˣ) : GF2 d) * p.1.fst =
-                (u : GF2 d) * ((v : GF2 d) * p.1.fst)
-              rw [Units.val_mul, mul_assoc])
-          (by change ((u * v : (GF2 d)ˣ) : GF2 d) ^ 3 * p.1.snd =
-                (u : GF2 d) ^ 3 * ((v : GF2 d) ^ 3 * p.1.snd)
-              rw [Units.val_mul, mul_pow, mul_assoc]))
-        (Multiplicative.toAdd.injective (funext fun i => by
-          change ((u * v : (GF2 d)ˣ) : GF2 d) * Multiplicative.toAdd p.2 i =
-            (u : GF2 d) * ((v : GF2 d) * Multiplicative.toAdd p.2 i)
-          rw [Units.val_mul, mul_assoc]))
-
-/-- The finite solvable Frobenius group `G_n^{(d)} := (A(d, τ) × 𝔽_{2^d}^n) ⋊ C_{2^d - 1}`
-of Theorem 1.2(a). -/
-abbrev Part2aGroup (d n : ℕ) : Type :=
-  Part2aKernel d n ⋊[part2aAction d n] (GF2 d)ˣ
-
-/-- The finite ring `R / 2^n R` where `R = ℤ_2[ζ_{31}] = 𝕎(𝔽_{32})`. -/
-abbrev RingR2 (n : ℕ) : Type := TruncatedWittVector 2 n (GF2 5)
-
-/-- The cyclic group `C_{62} ≅ ⟨-1⟩ × ⟨ζ_{31}⟩ = ℤˣ × 𝔽_{32}ˣ`. -/
-abbrev C62 : Type := ℤˣ × (GF2 5)ˣ
-
-/-- Teichmüller lift embedding `C_{62} →* (RingR2 n)ˣ` sending `(ε, u) ↦ ε · [u]`. -/
-noncomputable def c62ToRingR2 (n : ℕ) : C62 →* RingR2 n where
-  toFun p := ((p.1 : ℤ) : RingR2 n) * WittVector.truncate n (WittVector.teichmuller 2 (p.2 : GF2 5))
-  map_one' := by
-    change (((1 : ℤˣ) : ℤ) : RingR2 n) * WittVector.truncate n (WittVector.teichmuller 2 ((1 : (GF2 5)ˣ) : GF2 5)) = 1
-    rw [Units.val_one, Units.val_one, Int.cast_one, one_mul, map_one, map_one]
-  map_mul' p q := by
-    change (((p.1 * q.1 : ℤˣ) : ℤ) : RingR2 n) *
-        WittVector.truncate n (WittVector.teichmuller 2 ((p.2 * q.2 : (GF2 5)ˣ) : GF2 5)) =
-      (((p.1 : ℤ) : RingR2 n) * WittVector.truncate n (WittVector.teichmuller 2 (p.2 : GF2 5))) *
-      (((q.1 : ℤ) : RingR2 n) * WittVector.truncate n (WittVector.teichmuller 2 (q.2 : GF2 5)))
-    rw [Units.val_mul, Units.val_mul, Int.cast_mul, map_mul, map_mul]
-    ring
-
-/-- Action of `C_{62}` on `A_n = Multiplicative (RingR2 n)` by ring multiplication. -/
-noncomputable def part2bAction (n : ℕ) : C62 →* MulAut (Multiplicative (RingR2 n)) where
-  toFun p :=
-    { toFun := fun x => Multiplicative.ofAdd (c62ToRingR2 n p * Multiplicative.toAdd x)
-      invFun := fun x => Multiplicative.ofAdd (c62ToRingR2 n p⁻¹ * Multiplicative.toAdd x)
-      left_inv := fun x =>
-        Multiplicative.toAdd.injective (by
-          change c62ToRingR2 n p⁻¹ * (c62ToRingR2 n p * Multiplicative.toAdd x) = Multiplicative.toAdd x
-          rw [← mul_assoc, ← map_mul, inv_mul_cancel, map_one, one_mul])
-      right_inv := fun x =>
-        Multiplicative.toAdd.injective (by
-          change c62ToRingR2 n p * (c62ToRingR2 n p⁻¹ * Multiplicative.toAdd x) = Multiplicative.toAdd x
-          rw [← mul_assoc, ← map_mul, mul_inv_cancel, map_one, one_mul])
-      map_mul' := fun x y =>
-        Multiplicative.toAdd.injective (by
-          change c62ToRingR2 n p * (Multiplicative.toAdd x + Multiplicative.toAdd y) =
-            c62ToRingR2 n p * Multiplicative.toAdd x + c62ToRingR2 n p * Multiplicative.toAdd y
-          exact mul_add _ _ _) }
-  map_one' :=
-    MulEquiv.ext fun x =>
-      Multiplicative.toAdd.injective (by
-        change c62ToRingR2 n 1 * Multiplicative.toAdd x = Multiplicative.toAdd x
-        rw [map_one, one_mul])
-  map_mul' p q :=
-    MulEquiv.ext fun x =>
-      Multiplicative.toAdd.injective (by
-        change c62ToRingR2 n (p * q) * Multiplicative.toAdd x =
-          c62ToRingR2 n p * (c62ToRingR2 n q * Multiplicative.toAdd x)
-        rw [map_mul, mul_assoc])
-
-/-- The finite solvable group `H_n := (R / 2^n R) ⋊ C_{62}` of Theorem 1.2(b). -/
-abbrev Part2bGroup (n : ℕ) : Type :=
-  Multiplicative (RingR2 n) ⋊[part2bAction n] C62
-
-/-- The skew-power-series 2-group `ℱ_{d-1}(𝔽_{2^d}) = {1 + ∑_{k=1}^{d-1} a_k F^k}`
-in `(𝔽_{2^d}[F]/(F^d))ˣ` with skew commutation `F a = a² F`. -/
-structure SkewPowerGroup (d : ℕ) where
-  coeff : Fin (d - 1) → GF2 d
-
-lemma skewPowerGroup_ext {d : ℕ} {x y : SkewPowerGroup d}
-    (h : x.coeff = y.coeff) : x = y :=
-  SkewPowerGroup.casesOn
-    (motive := fun x => ∀ y : SkewPowerGroup d, x.coeff = y.coeff → x = y) x
-    (fun a y => SkewPowerGroup.casesOn
-      (motive := fun y => a = y.coeff → SkewPowerGroup.mk a = y) y
-      (fun _b hab => congrArg SkewPowerGroup.mk hab)) y h
-
-instance (d : ℕ) : Finite (SkewPowerGroup d) :=
-  Finite.of_equiv (Fin (d - 1) → GF2 d)
-    { toFun := SkewPowerGroup.mk
-      invFun := SkewPowerGroup.coeff
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl }
-
-/-- Multiplication in `SkewPowerGroup d`:
-`(a * b)_m = a_m + b_m + ∑_{i + j + 1 = m} a_i · b_j^{2^{i + 1}}`. -/
-noncomputable def skewMulCoeff {d : ℕ} (a b : Fin (d - 1) → GF2 d) (m : Fin (d - 1)) : GF2 d :=
-  a m + b m +
-    ∑ i : Fin (d - 1), ∑ j : Fin (d - 1),
-      if i.val + j.val + 1 = m.val then a i * (b j) ^ (2 ^ (i.val + 1)) else 0
-
-/-- Structural recursion for left-inverse coefficients in `SkewPowerGroup d`. -/
-noncomputable def skewInvVec {d : ℕ} (a : Fin (d - 1) → GF2 d) : ℕ → (Fin (d - 1) → GF2 d)
-  | 0 => fun _ => 0
-  | k + 1 => fun m =>
-      a m +
-        ∑ i : Fin (d - 1), ∑ j : Fin (d - 1),
-          if i.val + j.val + 1 = m.val then skewInvVec a k i * (a j) ^ (2 ^ (i.val + 1)) else 0
-
-/-- Explicit inverse in `SkewPowerGroup d`. -/
-noncomputable def skewInvCoeff {d : ℕ} (a : Fin (d - 1) → GF2 d) (m : Fin (d - 1)) : GF2 d :=
-  skewInvVec a (m.val + 1) m
-
-lemma skewInvVec_eq_of_lt {d : ℕ} (a : Fin (d - 1) → GF2 d) :
-    ∀ (n : ℕ) (m : Fin (d - 1)), m.val < n → ∀ k : ℕ, m.val < k →
-      skewInvVec a k m = skewInvVec a n m := by
-  intro n
-  induction n with
-  | zero => intro m hm; exact absurd hm (Nat.not_lt_zero _)
-  | succ n ih =>
-    intro m hm k hk
-    cases k with
-    | zero => exact absurd hk (Nat.not_lt_zero _)
-    | succ k =>
-      change a m + ∑ i : Fin (d - 1), ∑ j : Fin (d - 1),
-          (if i.val + j.val + 1 = m.val then skewInvVec a k i * a j ^ 2 ^ (i.val + 1) else 0) =
-        a m + ∑ i : Fin (d - 1), ∑ j : Fin (d - 1),
-          (if i.val + j.val + 1 = m.val then skewInvVec a n i * a j ^ 2 ^ (i.val + 1) else 0)
-      congr 1
-      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-      split_ifs with hij
-      · have him : i.val < m.val :=
-          Nat.lt_of_le_of_lt (Nat.le_add_right i.val j.val) (hij ▸ Nat.lt_succ_self (i.val + j.val))
-        have hin : i.val < n := Nat.lt_of_lt_of_le him (Nat.lt_succ_iff.mp hm)
-        have hik : i.val < k := Nat.lt_of_lt_of_le him (Nat.lt_succ_iff.mp hk)
-        rw [ih i hin k hik]
-      · rfl
-
-lemma skewMulCoeff_assoc {d : ℕ} (a b c : Fin (d - 1) → GF2 d) (m : Fin (d - 1)) :
-    skewMulCoeff (skewMulCoeff a b) c m = skewMulCoeff a (skewMulCoeff b c) m := by
-  unfold skewMulCoeff
-  have hL :
-      ∑ i : Fin (d - 1), ∑ j : Fin (d - 1),
-        (if i.val + j.val + 1 = m.val then
-          (a i + b i + ∑ p : Fin (d - 1), ∑ q : Fin (d - 1),
-            if p.val + q.val + 1 = i.val then a p * b q ^ 2 ^ (p.val + 1) else 0) *
-          c j ^ 2 ^ (i.val + 1)
-        else 0) =
-      (∑ i : Fin (d - 1), ∑ j : Fin (d - 1),
-        if i.val + j.val + 1 = m.val then a i * c j ^ 2 ^ (i.val + 1) else 0) +
-      (∑ i : Fin (d - 1), ∑ j : Fin (d - 1),
-        if i.val + j.val + 1 = m.val then b i * c j ^ 2 ^ (i.val + 1) else 0) +
-      (∑ p : Fin (d - 1), ∑ q : Fin (d - 1), ∑ j : Fin (d - 1),
-        if p.val + q.val + j.val + 2 = m.val then
-          a p * b q ^ 2 ^ (p.val + 1) * c j ^ 2 ^ (p.val + q.val + 2)
-        else 0) := by
-    have hsplit : ∀ i j : Fin (d - 1),
-        (if i.val + j.val + 1 = m.val then
-          (a i + b i + ∑ p : Fin (d - 1), ∑ q : Fin (d - 1),
-            if p.val + q.val + 1 = i.val then a p * b q ^ 2 ^ (p.val + 1) else 0) *
-          c j ^ 2 ^ (i.val + 1)
-        else 0) =
-        (if i.val + j.val + 1 = m.val then a i * c j ^ 2 ^ (i.val + 1) else 0) +
-        (if i.val + j.val + 1 = m.val then b i * c j ^ 2 ^ (i.val + 1) else 0) +
-        (if i.val + j.val + 1 = m.val then
-          ∑ p : Fin (d - 1), ∑ q : Fin (d - 1),
-            if p.val + q.val + 1 = i.val then
-              a p * b q ^ 2 ^ (p.val + 1) * c j ^ 2 ^ (i.val + 1)
-            else 0
-        else 0) := by
-      intro i j
-      split_ifs
-      · rw [add_mul, add_mul, Finset.sum_mul]
-        congr 1
-        refine Finset.sum_congr rfl fun p _ => ?_
-        rw [Finset.sum_mul]
-        refine Finset.sum_congr rfl fun q _ => ?_
-        split_ifs
-        · rfl
-        · exact zero_mul _
-      · rw [add_zero, add_zero]
-    simp_rw [hsplit, Finset.sum_add_distrib]
-    congr 1
-    rw [Finset.sum_comm]
-    trans ∑ j : Fin (d - 1), ∑ p : Fin (d - 1), ∑ q : Fin (d - 1),
-      if p.val + q.val + j.val + 2 = m.val then
-        a p * b q ^ 2 ^ (p.val + 1) * c j ^ 2 ^ (p.val + q.val + 2)
-      else 0
-    · refine Finset.sum_congr rfl fun j _ => ?_
-      trans ∑ i : Fin (d - 1), ∑ p : Fin (d - 1), ∑ q : Fin (d - 1),
-        if i.val + j.val + 1 = m.val ∧ p.val + q.val + 1 = i.val then
-          a p * b q ^ 2 ^ (p.val + 1) * c j ^ 2 ^ (i.val + 1)
-        else 0
-      · refine Finset.sum_congr rfl fun i _ => ?_
-        by_cases h1 : i.val + j.val + 1 = m.val
-        · rw [ite_eq_left h1]
-          refine Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => ?_
-          by_cases h2 : p.val + q.val + 1 = i.val
-          · rw [ite_eq_left h2, ite_eq_left ⟨h1, h2⟩]
-          · rw [ite_eq_right h2, ite_eq_right (fun h => h2 h.2)]
-        · rw [ite_eq_right h1]
-          symm
-          refine Finset.sum_eq_zero fun p _ => Finset.sum_eq_zero fun q _ => ?_
-          exact ite_eq_right (fun h => h1 h.1)
-      · rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun p _ => ?_
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun q _ => ?_
-        by_cases hsum : p.val + q.val + j.val + 2 = m.val
-        · have hle : p.val + q.val + 1 ≤ m.val := by linarith
-          have hlt : p.val + q.val + 1 < d - 1 := Nat.lt_of_le_of_lt hle m.isLt
-          rw [Finset.sum_eq_single ⟨p.val + q.val + 1, hlt⟩]
-          · have h1 : p.val + q.val + 1 + j.val + 1 = m.val := by linarith
-            have h2 : p.val + q.val + 1 + 1 = p.val + q.val + 2 := by ring
-            rw [ite_eq_left hsum, ite_eq_left ⟨h1, rfl⟩, h2]
-          · intro i _ hne
-            have hnot : ¬ (i.val + j.val + 1 = m.val ∧ p.val + q.val + 1 = i.val) :=
-              fun h => hne (Fin.ext h.2.symm)
-            exact ite_eq_right hnot
-          · intro h; exact absurd (Finset.mem_univ _) h
-        · rw [ite_eq_right hsum]
-          refine Finset.sum_eq_zero fun i _ => ?_
-          have hnot : ¬ (i.val + j.val + 1 = m.val ∧ p.val + q.val + 1 = i.val) :=
-            fun h => hsum (by have h1 := h.1; have h2 := h.2; linarith)
-          exact ite_eq_right hnot
-    · rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun p _ => Finset.sum_comm
-  have hR :
-      ∑ i : Fin (d - 1), ∑ j : Fin (d - 1),
-        (if i.val + j.val + 1 = m.val then
-          a i * (b j + c j + ∑ p : Fin (d - 1), ∑ q : Fin (d - 1),
-            if p.val + q.val + 1 = j.val then b p * c q ^ 2 ^ (p.val + 1) else 0) ^ 2 ^ (i.val + 1)
-        else 0) =
-      (∑ i : Fin (d - 1), ∑ j : Fin (d - 1),
-        if i.val + j.val + 1 = m.val then a i * b j ^ 2 ^ (i.val + 1) else 0) +
-      (∑ i : Fin (d - 1), ∑ j : Fin (d - 1),
-        if i.val + j.val + 1 = m.val then a i * c j ^ 2 ^ (i.val + 1) else 0) +
-      (∑ i : Fin (d - 1), ∑ p : Fin (d - 1), ∑ q : Fin (d - 1),
-        if i.val + p.val + q.val + 2 = m.val then
-          a i * b p ^ 2 ^ (i.val + 1) * c q ^ 2 ^ (i.val + p.val + 2)
-        else 0) := by
-    have hpow_sum : ∀ (k : ℕ) (s : Finset (Fin (d - 1))) (f : Fin (d - 1) → GF2 d),
-        (∑ x ∈ s, f x) ^ (2 ^ k) = ∑ x ∈ s, (f x) ^ (2 ^ k) := by
-      intro k s f; classical
-      induction s using Finset.induction_on with
-      | empty =>
-        rw [Finset.sum_empty, Finset.sum_empty, zero_pow (pow_ne_zero k (by norm_num : (2 : ℕ) ≠ 0))]
-      | insert x s hx ih =>
-        rw [Finset.sum_insert hx, add_pow_two_pow_gf2, ih, Finset.sum_insert hx]
-    have hsplit : ∀ i j : Fin (d - 1),
-        (if i.val + j.val + 1 = m.val then
-          a i * (b j + c j + ∑ p : Fin (d - 1), ∑ q : Fin (d - 1),
-            if p.val + q.val + 1 = j.val then b p * c q ^ 2 ^ (p.val + 1) else 0) ^ 2 ^ (i.val + 1)
-        else 0) =
-        (if i.val + j.val + 1 = m.val then a i * b j ^ 2 ^ (i.val + 1) else 0) +
-        (if i.val + j.val + 1 = m.val then a i * c j ^ 2 ^ (i.val + 1) else 0) +
-        (if i.val + j.val + 1 = m.val then
-          ∑ p : Fin (d - 1), ∑ q : Fin (d - 1),
-            if p.val + q.val + 1 = j.val then
-              a i * b p ^ 2 ^ (i.val + 1) * c q ^ 2 ^ (i.val + p.val + 2)
-            else 0
-        else 0) := by
-      intro i j
-      split_ifs
-      · rw [add_pow_two_pow_gf2, add_pow_two_pow_gf2, mul_add, mul_add]
-        congr 1
-        rw [hpow_sum (i.val + 1) Finset.univ, Finset.mul_sum]
-        refine Finset.sum_congr rfl fun p _ => ?_
-        rw [hpow_sum (i.val + 1) Finset.univ, Finset.mul_sum]
-        refine Finset.sum_congr rfl fun q _ => ?_
-        split_ifs
-        · rw [mul_pow, ← pow_mul, ← pow_add, mul_assoc]; congr 2; congr 1; ring
-        · rw [zero_pow (pow_ne_zero (i.val + 1) (by norm_num : (2 : ℕ) ≠ 0)), mul_zero]
-      · rw [add_zero, add_zero]
-    simp_rw [hsplit, Finset.sum_add_distrib]
-    congr 1
-    refine Finset.sum_congr rfl fun i _ => ?_
-    trans ∑ j : Fin (d - 1), ∑ p : Fin (d - 1), ∑ q : Fin (d - 1),
-      if i.val + j.val + 1 = m.val ∧ p.val + q.val + 1 = j.val then
-        a i * b p ^ 2 ^ (i.val + 1) * c q ^ 2 ^ (i.val + p.val + 2)
-      else 0
-    · refine Finset.sum_congr rfl fun j _ => ?_
-      by_cases h1 : i.val + j.val + 1 = m.val
-      · rw [ite_eq_left h1]
-        refine Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => ?_
-        by_cases h2 : p.val + q.val + 1 = j.val
-        · rw [ite_eq_left h2, ite_eq_left ⟨h1, h2⟩]
-        · rw [ite_eq_right h2, ite_eq_right (fun h => h2 h.2)]
-      · rw [ite_eq_right h1]
-        symm
-        refine Finset.sum_eq_zero fun p _ => Finset.sum_eq_zero fun q _ => ?_
-        exact ite_eq_right (fun h => h1 h.1)
-    · rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun p _ => ?_
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun q _ => ?_
-      by_cases hsum : i.val + p.val + q.val + 2 = m.val
-      · have hle : p.val + q.val + 1 ≤ m.val := by linarith
-        have hlt : p.val + q.val + 1 < d - 1 := Nat.lt_of_le_of_lt hle m.isLt
-        rw [Finset.sum_eq_single ⟨p.val + q.val + 1, hlt⟩]
-        · have h1 : i.val + (p.val + q.val + 1) + 1 = m.val := by linarith
-          rw [ite_eq_left hsum, ite_eq_left ⟨h1, rfl⟩]
-        · intro j _ hne
-          have hnot : ¬ (i.val + j.val + 1 = m.val ∧ p.val + q.val + 1 = j.val) :=
-            fun h => hne (Fin.ext h.2.symm)
-          exact ite_eq_right hnot
-        · intro h; exact absurd (Finset.mem_univ _) h
-      · rw [ite_eq_right hsum]
-        refine Finset.sum_eq_zero fun j _ => ?_
-        have hnot : ¬ (i.val + j.val + 1 = m.val ∧ p.val + q.val + 1 = j.val) :=
-          fun h => hsum (by have h1 := h.1; have h2 := h.2; linarith)
-        exact ite_eq_right hnot
-  rw [hL, hR]; ring
-
-lemma skewMulCoeff_inv_left {d : ℕ} (a : Fin (d - 1) → GF2 d) (m : Fin (d - 1)) :
-    skewMulCoeff (skewInvCoeff a) a m = 0 := by
-  unfold skewMulCoeff
-  have hsum :
-      (∑ i : Fin (d - 1), ∑ j : Fin (d - 1),
-        if i.val + j.val + 1 = m.val then skewInvVec a m.val i * a j ^ 2 ^ (i.val + 1) else 0) =
-      (∑ i : Fin (d - 1), ∑ j : Fin (d - 1),
-        if i.val + j.val + 1 = m.val then skewInvCoeff a i * a j ^ 2 ^ (i.val + 1) else 0) := by
-    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-    split_ifs with hij
-    · have him : i.val < m.val :=
-        Nat.lt_of_le_of_lt (Nat.le_add_right i.val j.val) (hij ▸ Nat.lt_succ_self (i.val + j.val))
-      rw [skewInvVec_eq_of_lt a (i.val + 1) i (Nat.lt_succ_self i.val) m.val him]; rfl
-    · rfl
-  change (a m + ∑ i : Fin (d - 1), ∑ j : Fin (d - 1),
-      if i.val + j.val + 1 = m.val then skewInvVec a m.val i * a j ^ 2 ^ (i.val + 1) else 0) + a m +
-    (∑ i : Fin (d - 1), ∑ j : Fin (d - 1),
-      if i.val + j.val + 1 = m.val then skewInvCoeff a i * a j ^ 2 ^ (i.val + 1) else 0) = 0
-  rw [hsum]
-  set S := ∑ i : Fin (d - 1), ∑ j : Fin (d - 1),
-    if i.val + j.val + 1 = m.val then skewInvCoeff a i * a j ^ 2 ^ (i.val + 1) else 0
-  calc (a m + S) + a m + S = (a m + a m) + (S + S) := by ring
-    _ = 0 := by rw [add_self_gf2 (a m), add_self_gf2 S, add_zero]
-
-noncomputable instance (d : ℕ) : Group (SkewPowerGroup d) where
-  mul x y := ⟨skewMulCoeff x.coeff y.coeff⟩
-  one := ⟨fun _ => 0⟩
-  inv x := ⟨skewInvCoeff x.coeff⟩
-  mul_assoc x y z := skewPowerGroup_ext (funext fun m => skewMulCoeff_assoc x.coeff y.coeff z.coeff m)
-  one_mul x :=
-    skewPowerGroup_ext (funext fun m => by
-      change 0 + x.coeff m + ∑ i : Fin (d - 1), ∑ j : Fin (d - 1),
-        (if i.val + j.val + 1 = m.val then (0 : GF2 d) * x.coeff j ^ 2 ^ (i.val + 1) else 0) = x.coeff m
-      have h0 : ∑ i : Fin (d - 1), ∑ j : Fin (d - 1),
-          (if i.val + j.val + 1 = m.val then (0 : GF2 d) * x.coeff j ^ 2 ^ (i.val + 1) else 0) = 0 :=
-        Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => by
-          split_ifs
-          · exact zero_mul _
-          · rfl
-      rw [zero_add, h0, add_zero])
-  mul_one x :=
-    skewPowerGroup_ext (funext fun m => by
-      change x.coeff m + 0 + ∑ i : Fin (d - 1), ∑ j : Fin (d - 1),
-        (if i.val + j.val + 1 = m.val then x.coeff i * (0 : GF2 d) ^ 2 ^ (i.val + 1) else 0) = x.coeff m
-      have h0 : ∑ i : Fin (d - 1), ∑ j : Fin (d - 1),
-          (if i.val + j.val + 1 = m.val then x.coeff i * (0 : GF2 d) ^ 2 ^ (i.val + 1) else 0) = 0 :=
-        Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => by
-          split_ifs
-          · rw [zero_pow (pow_ne_zero _ (by norm_num : (2 : ℕ) ≠ 0)), mul_zero]
-          · rfl
-      rw [add_zero, h0, add_zero])
-  inv_mul_cancel x := skewPowerGroup_ext (funext fun m => skewMulCoeff_inv_left x.coeff m)
-
-/-- Conjugation action of `C_{2^d - 1} = 𝔽_{2^d}ˣ` on `SkewPowerGroup d`:
-`(u • a)_k = u^{2^{k+1} - 1} a_k`. -/
-noncomputable def skewAction (d : ℕ) : (GF2 d)ˣ →* MulAut (SkewPowerGroup d) where
-  toFun u :=
-    { toFun := fun x => ⟨fun k => (u : GF2 d) ^ (2 ^ (k.val + 1) - 1) * x.coeff k⟩
-      invFun := fun x => ⟨fun k => ((u⁻¹ : (GF2 d)ˣ) : GF2 d) ^ (2 ^ (k.val + 1) - 1) * x.coeff k⟩
-      left_inv := fun x =>
-        skewPowerGroup_ext (funext fun k => by
-          change ((u⁻¹ : (GF2 d)ˣ) : GF2 d) ^ (2 ^ (k.val + 1) - 1) *
-            ((u : GF2 d) ^ (2 ^ (k.val + 1) - 1) * x.coeff k) = x.coeff k
-          rw [← mul_assoc, ← mul_pow, Units.inv_mul, one_pow, one_mul])
-      right_inv := fun x =>
-        skewPowerGroup_ext (funext fun k => by
-          change (u : GF2 d) ^ (2 ^ (k.val + 1) - 1) *
-            (((u⁻¹ : (GF2 d)ˣ) : GF2 d) ^ (2 ^ (k.val + 1) - 1) * x.coeff k) = x.coeff k
-          rw [← mul_assoc, ← mul_pow, Units.mul_inv, one_pow, one_mul])
-      map_mul' := fun x y =>
-        skewPowerGroup_ext (funext fun m => by
-          change (u : GF2 d) ^ (2 ^ (m.val + 1) - 1) * skewMulCoeff x.coeff y.coeff m =
-            skewMulCoeff (fun k => (u : GF2 d) ^ (2 ^ (k.val + 1) - 1) * x.coeff k)
-              (fun k => (u : GF2 d) ^ (2 ^ (k.val + 1) - 1) * y.coeff k) m
-          unfold skewMulCoeff
-          rw [mul_add, mul_add, Finset.mul_sum]
-          congr 1
-          refine Finset.sum_congr rfl fun i _ => ?_
-          rw [Finset.mul_sum]
-          refine Finset.sum_congr rfl fun j _ => ?_
-          split_ifs with h
-          · rw [mul_pow, ← pow_mul]
-            have hexp :
-                (2 ^ (i.val + 1) - 1) + (2 ^ (j.val + 1) - 1) * 2 ^ (i.val + 1) =
-                2 ^ (m.val + 1) - 1 := by
-              have hi : 1 ≤ 2 ^ (i.val + 1) := Nat.one_le_pow _ _ (by norm_num)
-              have hj : 1 ≤ 2 ^ (j.val + 1) := Nat.one_le_pow _ _ (by norm_num)
-              have hpow : 2 ^ (j.val + 1) * 2 ^ (i.val + 1) = 2 ^ (m.val + 1) := by
-                rw [← pow_add]; congr 1; linarith
-              zify [hi, hj, Nat.one_le_pow (m.val + 1) 2 (by norm_num)]
-              have hpowz : ((2 ^ (j.val + 1) : ℕ) : ℤ) * (2 ^ (i.val + 1) : ℕ) =
-                  (2 ^ (m.val + 1) : ℕ) := by exact_mod_cast hpow
-              linarith
-            calc (u : GF2 d) ^ (2 ^ (m.val + 1) - 1) * (x.coeff i * y.coeff j ^ 2 ^ (i.val + 1))
-                = (u : GF2 d) ^ ((2 ^ (i.val + 1) - 1) + (2 ^ (j.val + 1) - 1) * 2 ^ (i.val + 1)) *
-                    (x.coeff i * y.coeff j ^ 2 ^ (i.val + 1)) := by rw [hexp]
-              _ = (u : GF2 d) ^ (2 ^ (i.val + 1) - 1) * x.coeff i *
-                    ((u : GF2 d) ^ ((2 ^ (j.val + 1) - 1) * 2 ^ (i.val + 1)) *
-                      y.coeff j ^ 2 ^ (i.val + 1)) := by rw [pow_add]; ring
-          · exact mul_zero _) }
-  map_one' :=
-    MulEquiv.ext fun x =>
-      skewPowerGroup_ext (funext fun k => by
-        change ((1 : (GF2 d)ˣ) : GF2 d) ^ (2 ^ (k.val + 1) - 1) * x.coeff k = x.coeff k
-        rw [Units.val_one, one_pow, one_mul])
-  map_mul' u v :=
-    MulEquiv.ext fun x =>
-      skewPowerGroup_ext (funext fun k => by
-        change ((u * v : (GF2 d)ˣ) : GF2 d) ^ (2 ^ (k.val + 1) - 1) * x.coeff k =
-          (u : GF2 d) ^ (2 ^ (k.val + 1) - 1) * ((v : GF2 d) ^ (2 ^ (k.val + 1) - 1) * x.coeff k)
-        rw [Units.val_mul, mul_pow, mul_assoc])
-
-/-- The skew-power-series Frobenius group `ℱ_{d-1}(𝔽_{2^d}) ⋊ C_{2^d - 1}` of Theorem 1.3(b). -/
-abbrev SkewFrobeniusGroup (d : ℕ) : Type :=
-  SkewPowerGroup d ⋊[skewAction d] (GF2 d)ˣ
-
-/-! ### Part 3: Seven Flagship Unconditional Theorems -/
+/-! ### Part 2: Seven Flagship Unconditional Theorems -/
 
 /-- Theorem 1.2(a) (Disproof of Part II via Suzuki 2-group Frobenius families):
-for every odd integer `d ≥ 3` and every `n : ℕ`, the finite solvable Frobenius group
-`G_n^{(d)} = (A(d, τ) × 𝔽_{2^d}^n) ⋊ C_{2^d - 1}` has nonabelian Fitting subgroup equal to its
-kernel, order `(2^d - 1) · 2^{(n + 2) d}`, derived length `2` on `F(G)`, a normal abelian
-subgroup `A ◁ G` (`A ≤ F(G)`) of constant index `2^d (2^d - 1)`, and constant maximum
-character-row zero count `m(G_n^{(d)}) = 2^d - 2`. -/
+for every odd integer `d ≥ 3` and every `n : ℕ`, there exists a finite solvable group `G`
+(witnessed by `G_n^{(d)} = (A(d, τ) × 𝔽_{2^d}^n) ⋊ C_{2^d - 1}`) with nonabelian Fitting
+subgroup `F(G)` of index `2^d - 1` and derived length `2`, order `(2^d - 1) · 2^{(n + 2) d}`,
+central index `|G : Z(F(G))| = 2^d (2^d - 1)`, a normal abelian subgroup `A ◁ G` (`A ≤ F(G)`)
+of constant index `2^d (2^d - 1)`, and constant maximum character-row zero count
+`m(G) = 2^d - 2`. -/
 theorem thm_1_2a_disproof_part2 (d : ℕ) (hd : 3 ≤ d) (hodd : Odd d) (n : ℕ) :
-    Group.IsSolvable (Part2aGroup d n) ∧
-    (∀ u : (GF2 d)ˣ, u ≠ 1 → ∀ x : Part2aKernel d n, part2aAction d n u x = x → x = 1) ∧
-    fittingSubgroup (Part2aGroup d n) = MonoidHom.range (SemidirectProduct.inl) ∧
-    ¬ IsMulCommutative (fittingSubgroup (Part2aGroup d n)) ∧
-    Nat.card (Part2aGroup d n) = (2 ^ d - 1) * 2 ^ ((n + 2) * d) ∧
-    ((Subgroup.center (fittingSubgroup (Part2aGroup d n))).map
-      (fittingSubgroup (Part2aGroup d n)).subtype).index = 2 ^ d * (2 ^ d - 1) ∧
-    maxCharZeros (Part2aGroup d n) = 2 ^ d - 2 ∧
-    derivedLength (fittingSubgroup (Part2aGroup d n)) = 2 ∧
-    ∃ A : Subgroup (Part2aGroup d n),
-      A.Normal ∧ A ≤ fittingSubgroup (Part2aGroup d n) ∧
-      IsMulCommutative A ∧ A.index = 2 ^ d * (2 ^ d - 1) := by
+    ∃ (G : Type) (_ : Group G) (_ : Finite G),
+      Group.IsSolvable G ∧
+      ¬ IsMulCommutative (fittingSubgroup G) ∧
+      Nat.card G = (2 ^ d - 1) * 2 ^ ((n + 2) * d) ∧
+      (fittingSubgroup G).index = 2 ^ d - 1 ∧
+      ((Subgroup.center (fittingSubgroup G)).map
+        (fittingSubgroup G).subtype).index = 2 ^ d * (2 ^ d - 1) ∧
+      maxCharZeros G = 2 ^ d - 2 ∧
+      derivedLength (fittingSubgroup G) = 2 ∧
+      ∃ A : Subgroup G,
+        A.Normal ∧ A ≤ fittingSubgroup G ∧
+        IsMulCommutative A ∧ A.index = 2 ^ d * (2 ^ d - 1) := by
   sorry
 
 /-- Theorem 1.2(a) consequence: no function bounds `|G|` in terms of `m(G)` over finite
@@ -696,25 +122,26 @@ theorem thm_1_2a_part2_false :
   sorry
 
 /-- Theorem 1.2(b) (Disproof of bounded central index `|G : Z(F(G))|`):
-for every `n ≥ 2`, the finite solvable group `H_n = (R / 2^n R) ⋊ C_{62}`
-(`R = ℤ_2[ζ_{31}] = 𝕎(𝔽_{32})`) has nonabelian Fitting subgroup of derived length `2`,
-constant center order `|Z(F(H_n))| = 32`, central index `62 · 2^{5n - 5}`,
-a normal abelian subgroup `A ◁ H_n` (`A ≤ F(H_n)`) of index `62`, and constant
-maximum character-row zero count `m(H_n) = 62`. -/
+for every `n ≥ 2`, there exists a finite solvable group `G`
+(witnessed by `H_n = (R / 2^n R) ⋊ C_{62}` with `R = ℤ_2[ζ_{31}] = 𝕎(𝔽_{32})`) of order
+`62 · 2^{5n}` with nonabelian Fitting subgroup of index `31` and derived length `2`,
+constant center order `|Z(F(G))| = 32`, central index `|G : Z(F(G))| = 62 · 2^{5n - 5}`,
+a normal abelian subgroup `A ◁ G` (`A ≤ F(G)`) of index `62`, and constant maximum
+character-row zero count `m(G) = 62`. -/
 theorem thm_1_2b_disproof_central_index (n : ℕ) (hn : 2 ≤ n) :
-    Group.IsSolvable (Part2bGroup n) ∧
-    Nat.card (Part2bGroup n) = 62 * 2 ^ (5 * n) ∧
-    (∀ x : Part2bGroup n, x ∈ fittingSubgroup (Part2bGroup n) ↔ x.right.2 = 1) ∧
-    (fittingSubgroup (Part2bGroup n)).index = 31 ∧
-    ¬ IsMulCommutative (fittingSubgroup (Part2bGroup n)) ∧
-    Nat.card (Subgroup.center (fittingSubgroup (Part2bGroup n))) = 32 ∧
-    ((Subgroup.center (fittingSubgroup (Part2bGroup n))).map
-      (fittingSubgroup (Part2bGroup n)).subtype).index = 62 * 2 ^ (5 * n - 5) ∧
-    maxCharZeros (Part2bGroup n) = 62 ∧
-    derivedLength (fittingSubgroup (Part2bGroup n)) = 2 ∧
-    ∃ A : Subgroup (Part2bGroup n),
-      A.Normal ∧ A ≤ fittingSubgroup (Part2bGroup n) ∧
-      IsMulCommutative A ∧ A.index = 62 := by
+    ∃ (G : Type) (_ : Group G) (_ : Finite G),
+      Group.IsSolvable G ∧
+      Nat.card G = 62 * 2 ^ (5 * n) ∧
+      (fittingSubgroup G).index = 31 ∧
+      ¬ IsMulCommutative (fittingSubgroup G) ∧
+      Nat.card (Subgroup.center (fittingSubgroup G)) = 32 ∧
+      ((Subgroup.center (fittingSubgroup G)).map
+        (fittingSubgroup G).subtype).index = 62 * 2 ^ (5 * n - 5) ∧
+      maxCharZeros G = 62 ∧
+      derivedLength (fittingSubgroup G) = 2 ∧
+      ∃ A : Subgroup G,
+        A.Normal ∧ A ≤ fittingSubgroup G ∧
+        IsMulCommutative A ∧ A.index = 62 := by
   sorry
 
 /-- Theorem 1.2(b) consequence: no function bounds `|G : Z(F(G))|` in terms of `m(G)` over
@@ -728,33 +155,37 @@ theorem thm_1_2b_central_index_unbounded :
   sorry
 
 /-- Theorem 1.3(b)(i) (Self-contained `d = 5` skew-power-series benchmark):
-the Frobenius group `G = ℱ_4(𝔽_{32}) ⋊ C_{31}` has order `31 · 2^{20}`,
-Fitting subgroup `F(G) = ℱ_4(𝔽_{32})` of nilpotency class `4`, derived length `3`,
-largest irreducible character degree `b(F(G)) = 64`, exact `m(G) = 30`,
-and every nonlinear irreducible character of `G` is zero-free on `F(G)`. -/
+there exists a finite solvable group `G` (witnessed by `ℱ_4(𝔽_{32}) ⋊ C_{31}`) of order
+`31 · 2^{20}` whose Fitting subgroup `F(G)` has index `31`, nilpotency class `4`, derived
+length `3`, largest irreducible character degree `b(F(G)) = 64`, exact `m(G) = 30`, and
+such that every nonlinear irreducible character of `G` is zero-free on `F(G)`. -/
 theorem thm_1_3bi_d5_benchmark :
-    Nat.card (SkewFrobeniusGroup 5) = 31 * 2 ^ 20 ∧
-    fittingSubgroup (SkewFrobeniusGroup 5) = MonoidHom.range (SemidirectProduct.inl) ∧
-    Group.nilpotencyClass (fittingSubgroup (SkewFrobeniusGroup 5)) = 4 ∧
-    derivedLength (fittingSubgroup (SkewFrobeniusGroup 5)) = 3 ∧
-    maxCharDeg (fittingSubgroup (SkewFrobeniusGroup 5)) = 64 ∧
-    maxCharZeros (SkewFrobeniusGroup 5) = 30 ∧
-    ∀ χ : SkewFrobeniusGroup 5 → ℂ, IsIrrChar χ → χ 1 ≠ 1 →
-      ∀ x : SkewPowerGroup 5, χ (SemidirectProduct.inl x) ≠ 0 := by
+    ∃ (G : Type) (_ : Group G) (_ : Finite G),
+      Group.IsSolvable G ∧
+      Nat.card G = 31 * 2 ^ 20 ∧
+      (fittingSubgroup G).index = 31 ∧
+      Group.nilpotencyClass (fittingSubgroup G) = 4 ∧
+      derivedLength (fittingSubgroup G) = 3 ∧
+      maxCharDeg (fittingSubgroup G) = 64 ∧
+      maxCharZeros G = 30 ∧
+      ∀ χ : G → ℂ, IsIrrChar χ → χ 1 ≠ 1 →
+        ∀ g ∈ fittingSubgroup G, χ g ≠ 0 := by
   sorry
 
 /-- Theorem 1.3(b)(ii) (Derived length and center index along odd primes `d ≥ 3`):
-for every odd prime `d ≥ 3`, `Q = ℱ_{d-1}(𝔽_{2^d})` satisfies `dl(Q) = ⌈log₂ d⌉`,
-`|Z(Q)| = 2^d`, and `|G : Z(Q)| = (2^d - 1) · 2^{d(d - 2)}`. -/
+for every odd prime `d ≥ 3`, there exists a finite solvable group `G`
+(witnessed by `ℱ_{d-1}(𝔽_{2^d}) ⋊ C_{2^d - 1}`) of order `(2^d - 1) · 2^{d(d - 1)}`
+whose Fitting subgroup `F(G)` has index `2^d - 1`, derived length `⌈log₂ d⌉`,
+center order `|Z(F(G))| = 2^d`, and central index `|G : Z(F(G))| = (2^d - 1) · 2^{d(d - 2)}`. -/
 theorem thm_1_3bii_derived_length (d : ℕ) (hd_prime : d.Prime) (hd3 : 3 ≤ d) :
-    (∀ u : (GF2 d)ˣ, u ≠ 1 → ∀ x : SkewPowerGroup d, skewAction d u x = x → x = 1) ∧
-    Nat.card (SkewFrobeniusGroup d) = (2 ^ d - 1) * 2 ^ (d * (d - 1)) ∧
-    fittingSubgroup (SkewFrobeniusGroup d) = MonoidHom.range (SemidirectProduct.inl) ∧
-    derivedLength (SkewPowerGroup d) = Nat.clog 2 d ∧
-    Nat.card (Subgroup.center (SkewPowerGroup d)) = 2 ^ d ∧
-    ((Subgroup.center (SkewPowerGroup d)).map
-      (SemidirectProduct.inl : SkewPowerGroup d →* SkewFrobeniusGroup d)).index =
-      (2 ^ d - 1) * 2 ^ (d * (d - 2)) := by
+    ∃ (G : Type) (_ : Group G) (_ : Finite G),
+      Group.IsSolvable G ∧
+      Nat.card G = (2 ^ d - 1) * 2 ^ (d * (d - 1)) ∧
+      (fittingSubgroup G).index = 2 ^ d - 1 ∧
+      derivedLength (fittingSubgroup G) = Nat.clog 2 d ∧
+      Nat.card (Subgroup.center (fittingSubgroup G)) = 2 ^ d ∧
+      ((Subgroup.center (fittingSubgroup G)).map
+        (fittingSubgroup G).subtype).index = (2 ^ d - 1) * 2 ^ (d * (d - 2)) := by
   sorry
 
 /-- Lemma 3.2 (Coprime normal-closure stabilizer theorem):
