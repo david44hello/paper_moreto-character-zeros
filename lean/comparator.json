@@ -1,0 +1,19 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "MoretoZerosRegistry.thm_1_2a_disproof_part2",
+    "MoretoZerosRegistry.thm_1_2a_part2_false",
+    "MoretoZerosRegistry.thm_1_2b_disproof_central_index",
+    "MoretoZerosRegistry.thm_1_2b_central_index_unbounded",
+    "MoretoZerosRegistry.thm_1_3bi_d5_benchmark",
+    "MoretoZerosRegistry.thm_1_3bii_derived_length",
+    "MoretoZerosRegistry.lem_3_2_coprime_nc"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

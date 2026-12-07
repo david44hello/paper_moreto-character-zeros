@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "MoretoZeros",
+  "theorem_names": [
+    "MoretoZeros.Paper.thm_1_1_part1",
+    "MoretoZeros.Paper.thm_1_2a_disproof_part2",
+    "MoretoZeros.Paper.thm_1_2a_part2_false",
+    "MoretoZeros.Paper.thm_1_2b_disproof_central_index",
+    "MoretoZeros.Paper.thm_1_2b_central_index_unbounded",
+    "MoretoZeros.Paper.thm_1_3a_normal_abelian_index",
+    "MoretoZeros.Paper.thm_1_3bi_d5_benchmark",
+    "MoretoZeros.Paper.thm_1_3bii_derived_length",
+    "MoretoZeros.Paper.thm_1_3bii_max_zeros",
+    "MoretoZeros.Paper.eq_2_1_quotient_mono",
+    "MoretoZeros.Paper.lem_3_1_tree_odd",
+    "MoretoZeros.Paper.lem_3_1_tree_two",
+    "MoretoZeros.Paper.lem_3_2_coprime_nc",
+    "MoretoZeros.Paper.lem_3_3_metabelian_supp",
+    "MoretoZeros.Paper.lem_3_3_metabelian_cent",
+    "MoretoZeros.Paper.lem_3_4_bdl_metabelian",
+    "MoretoZeros.Paper.lem_3_4_bdl_general",
+    "MoretoZeros.Paper.lem_3_5_prime_bound",
+    "MoretoZeros.Paper.lem_3_6_abelian_collapse",
+    "MoretoZeros.Paper.prop_3_7_descent",
+    "MoretoZeros.Paper.eq_4_1_quad_sum",
+    "MoretoZeros.Paper.sec_6_D0_le_4",
+    "MoretoZeros.Paper.sec_6_anz_part2a",
+    "MoretoZeros.Paper.rem_1_4_conj_6_1_equiv",
+    "MoretoZeros.Paper.tab_1_normal_abelian_lower_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
