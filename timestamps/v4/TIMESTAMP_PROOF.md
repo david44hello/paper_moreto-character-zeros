@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-23 14:25:05 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `54c0a8c53cbd738287b3b5edfc35f15c9abe3e7999e9871f98d375e74e443903`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-23 14:25:04 UTC** (signed by DigiCert, serial `0x8D835587BCC508C8C259F50DB3544970`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-23 14:25 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981317 at 2026-12-23 15:06:02 UTC** (block hash `00000000000000000000f6f691593b5877f0e4f1554dcc3bc6882e725949902d`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -20,8 +20,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `54c0a8c53cbd738287b3b5edfc35f15c9abe3e7999e9871f98d375e74e443903`) at **`2026-12-23 14:25:04 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `Goel_moreto_sangroniz_zeros_v4.pdf.tsr` certifies `Goel_moreto_sangroniz_zeros_v4.pdf` (SHA-256 `0fd1095791abfa1f6d6c57b47cfb9fe514b4e77d190d5e4a82fc3a297a982c7f`) at **`2026-12-23 14:25:04 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `54c0a8c53cbd738287b3b5edfc35f15c9abe3e7999e9871f98d375e74e443903`) — **Pending Bitcoin confirmation — submitted 2026-12-23 14:25 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `Goel_moreto_sangroniz_zeros_v4.pdf.ots` certifies `Goel_moreto_sangroniz_zeros_v4.pdf` (SHA-256 `0fd1095791abfa1f6d6c57b47cfb9fe514b4e77d190d5e4a82fc3a297a982c7f`) — **Pending Bitcoin confirmation — submitted 2026-12-23 14:25 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `54c0a8c53cbd738287b3b5edfc35f15c9abe3e7999e9871f98d375e74e443903`) — **Confirmed in Bitcoin block #981317 at `2026-12-23 15:06:02 UTC`** (block `00000000000000000000f6f691593b5877f0e4f1554dcc3bc6882e725949902d`).
+- **OpenTimestamps (`.ots`):** `Goel_moreto_sangroniz_zeros_v4.pdf.ots` certifies `Goel_moreto_sangroniz_zeros_v4.pdf` (SHA-256 `0fd1095791abfa1f6d6c57b47cfb9fe514b4e77d190d5e4a82fc3a297a982c7f`) — **Confirmed in Bitcoin block #981317 at `2026-12-23 15:06:02 UTC`** (block `00000000000000000000f6f691593b5877f0e4f1554dcc3bc6882e725949902d`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25569597
